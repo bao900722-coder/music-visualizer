@@ -1,0 +1,131 @@
+{
+  "title": "How to Make a Music Visualizer (Free, Online, No Watermark)",
+  "description": "Make a music visualizer video free online: upload your song, pick a style, export a watermark-free mp4. A step-by-step guide with export tips per platform.",
+  "h1": "How to Make a Music Visualizer (Step-by-Step, Free Online)",
+  "heroText": "You have a finished song. You need a video to post with it — something that moves with the music and looks deliberate in the feed. That is the whole job, and there are four ways to do it. This guide walks the fastest one end to end: a browser tool that runs right on this site, with your audio never leaving your device. Follow the three steps, pick the right export settings for your platform, and you have a watermark-free mp4 ready to upload.",
+  "ctas": [
+    {
+      "label": "Open the free visualizer",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Browse visualization styles",
+      "href": "/#styles-preview"
+    }
+  ],
+  "sections": [
+    {
+      "id": "four-ways",
+      "title": "Four ways to make a visualizer, and when each fits",
+      "body": "Pick your route before you pick your style. The four main options differ in how much time they cost you and what you have to install or learn.",
+      "items": [
+        {
+          "title": "Online tool",
+          "body": "Upload your track, choose a look, export. Nothing to install, works on a phone, and the free route here needs no account. This is the fit for most releases — and the route this guide walks."
+        },
+        {
+          "title": "Desktop app",
+          "body": "More manual control over camera moves and timing, at the cost of a download, a learning curve and a machine that can handle the render. Worth it only if visualizers are a standing part of a heavy production workflow."
+        },
+        {
+          "title": "Code",
+          "body": "Libraries and scripts give you total control and a bespoke look, but they assume you can read and debug code. For developers who want the visualizer itself to be the art."
+        },
+        {
+          "title": "Video editor",
+          "body": "You can layer effects over your track in a general editor, but you are hand-animating what a dedicated tool generates in one click. Sensible only when the visualizer is one element inside a larger edit."
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "title": "Make your visualizer in three steps",
+      "body": "The tool lives on the home page of this site and follows a simple flow: load the audio, choose a style, export the video. Everything runs in your browser — the audio is read locally on your device and is never uploaded to a server, which is also why there is no sign-up in the way. Open the tool in one tab and keep this page in another if you like; the whole thing takes a few minutes.",
+      "items": [
+        {
+          "title": "Step 1 — Load your song",
+          "body": "Open the visualizer and add your audio file. Any finished master works: wav or mp3, full track or snippet. The moment the file loads, it plays through the current style so you can hear and see that everything is working before you touch anything else. If the song will repeat in your posts, note the moment it fades — you will want that in mind for the loop later."
+        },
+        {
+          "title": "Step 2 — Pick a style with the live preview",
+          "body": "This is the fun part, and the preview is real time: switch styles and the visuals react to your actual audio immediately, not a sample clip. Cycle through the options while the track plays and watch how each one reads at a glance. Spectrum bars suit rhythmic genres, a waveform suits vocal-forward material, and a cover-art style puts your single's artwork front and center. The full gallery with previews of every look lives on the [styles page](/#styles-preview), and twelve of the twenty-four styles are open on the free tier."
+        },
+        {
+          "title": "Step 3 — Export your video",
+          "body": "When the preview looks right, hit export. The tool records the styled visuals together with your audio into an mp4, rendered locally in your browser. There is no watermark on the export and nothing to register for — the file lands in your downloads ready to post. The render runs with a friendly wait and a progress indicator, so leave the tab open until it finishes, then watch the result once through before you upload it anywhere."
+        }
+      ]
+    },
+    {
+      "id": "export-settings",
+      "title": "Export settings per platform",
+      "body": "One export rarely fits every feed. Match the shape of the video to where it is going before you render, so you do not have to redo it. The free export tops out at 1080p, which covers every setting below; the [paid plans on the pricing page](/pricing/) unlock 4K if you want the higher ceiling.",
+      "items": [
+        {
+          "title": "YouTube",
+          "body": "Use the standard landscape frame. A full-track visualizer in 16:9 sits naturally on a channel page and works as a premiere or an audio release video. Keep the length equal to the song and let the style do the work — YouTube viewers expect the full track, not a teaser."
+        },
+        {
+          "title": "TikTok",
+          "body": "Export vertical. The 9:16 frame fills the whole screen, and a style with strong central motion — bars, pulses, cover art — reads best in it. Cut to a hook-length slice of the song rather than the full track; the loop should land back where it started."
+        },
+        {
+          "title": "Instagram Reels",
+          "body": "Vertical here too — Reels uses the same 9:16 shape as TikTok, so one vertical export serves both. For a square or portrait feed post instead, re-render in the square frame; the preview makes it a thirty-second change, not a redo."
+        }
+      ]
+    },
+    {
+      "id": "quality-tips",
+      "title": "Three tips that lift the result",
+      "body": "The steps above get you a finished video. These three habits are what separate a visualizer that looks thrown-together from one that looks like part of the release.",
+      "items": [
+        {
+          "title": "Match the style to the genre",
+          "body": "Spectrum bars fit electronic and hip-hop, a waveform suits singer-songwriter and vocal-heavy tracks, and a cover-art style suits lo-fi and moody releases where the artwork carries the mood. Trust the genre your listeners already know — browse the full style gallery on [the styles page](/#styles-preview) to see each look against real motion before you commit."
+        },
+        {
+          "title": "Keep loops clean",
+          "body": "Short-form feeds replay videos automatically, so pick a section of the song that starts and ends on a stable beat. A loop that snaps back cleanly gets replays; one that cuts mid-phrase gets scrolled past."
+        },
+        {
+          "title": "Export at the platform's settings",
+          "body": "Render once per platform at the shape and length that platform expects — landscape and full-length for YouTube, vertical and hook-length for TikTok and Reels. It is the cheapest quality win there is: no re-uploading, no letterboxing, no cropped edges in the feed."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions before you start",
+      "body": "The things people ask right before opening the tool, answered in one place. Anything the guide and these answers leave open, the tool itself will settle in the first minute of trying it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does it cost anything, and is the export really watermark-free?",
+      "answer": "The free tier is genuinely free: no account, no card, and the exported mp4 carries no watermark. Paid plans exist for creators who want 4K resolution and the full style library — the export itself is never locked behind them."
+    },
+    {
+      "question": "How long does rendering take?",
+      "answer": "Long enough for a comfortable wait, not a coffee break. You get a progress indicator while the render runs and the page stays usable; how long exactly depends on your device, since the work happens in your browser."
+    },
+    {
+      "question": "Can I do this on a phone?",
+      "answer": "Yes. The tool is built to complete the full flow — load, style, export — on a mobile browser, so you can make and post a visualizer without a laptop."
+    },
+    {
+      "question": "Where does my audio go?",
+      "answer": "Nowhere. The song is read and processed locally on your device and is never uploaded to a server, which is also why no sign-up is needed. When you close the tab, it is gone."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Make a Music Visualizer (Step-by-Step, Free Online)",
+    "description": "Make a music visualizer video free online: upload your song, pick a style, export a watermark-free mp4. A step-by-step guide with export tips per platform.",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "author": { "@type": "Organization", "name": "Music Visualizer" }
+  }
+}

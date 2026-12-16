@@ -118,6 +118,12 @@ export default function HomePage({ content }: NativeRouteProps) {
                     </tbody>
                   </table>
                 </div>
+                {sec.id === "styles-preview" ? (
+                  <p>
+                    New to visualizers? The guide walks the whole flow:{" "}
+                    <a href="/how-to-make-a-music-visualizer/">How to make a music visualizer</a>.
+                  </p>
+                ) : null}
               </Section>
             );
           }
