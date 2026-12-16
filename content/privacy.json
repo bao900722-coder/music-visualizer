@@ -1,0 +1,35 @@
+{
+  "title": "Privacy Policy — Music Visualizer",
+  "description": "How this music visualizer handles your data: audio files never leave your device, and contact form messages are kept only so the site's owner can reply.",
+  "h1": "Privacy policy",
+  "heroText": "This site is an audio tool that runs in your browser. The short version: your music files never leave your device, and the only data the site keeps is a message you send us on purpose.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-process",
+      "title": "What the site processes",
+      "body": "The visualizer decodes your audio file locally, in your browser, and records the video on your device. The file is never uploaded to a server. The site has no file storage for your audio, no account database for the free tool, and no analytics profile tied to a name."
+    },
+    {
+      "id": "what-we-keep",
+      "title": "What the site keeps",
+      "body": "A message sent through the contact form is kept so the owner can read it and reply. If you ask for a paid plan, the payment provider (Stripe) processes the payment and keeps the records a business must keep; the site itself does not store card numbers. Cancellation and deletion requests go through the same contact form."
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "The free tool needs no cookies to work. Any cookie the site sets serves sign-in or payment for a paid plan, and nothing else. Details are on the [cookies page](/cookies/)."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If the policy changes, the updated date on this page changes with it. Questions about anything here: send them through the contact form."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy — Music Visualizer",
+    "url": "https://site.example/privacy/"
+  }
+}

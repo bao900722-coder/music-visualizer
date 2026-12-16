@@ -1,0 +1,993 @@
+{
+  "title": "Music Visualizer — Free Online Music Video Visualizer",
+  "description": "Turn any song into a music visualizer video — free, no watermark, no sign-up. Pick a style, preview in real time, export MP4. Audio never leaves your device.",
+  "brandName": "Music Visualizer",
+  "domain": "music-visualizer.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Music Visualizer — Free, No Watermark, No Sign-Up",
+    "description": "Turn a song into a music visualizer video in your browser — free, no watermark, no sign-up, nothing uploaded. Full-length 1080p export on the free plan.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Music Visualizer",
+    "role": "tool",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "8bec9bee5563031f467d58ea48d8a75689d3858ea1b3d63dc772dd4f8278c1fa",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:e90c4fb53ab928a425d2cf2568e2098c51a2408825cfa767c57fc69fb950c684",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-16"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Music Visualizer Pricing — Free Tool & Paid Plans",
+    "description": "The music visualizer is free with no watermark export and no sign-up. Paid plans add 4K, 60 fps and more monthly exports, from $5. Cancel anytime.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "645d64698b7108be48a561f7dea308a1226967cc4c58973fd4f5f4ff51cdf1bf",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:6ca626d4bc9fc6f9b70f911f37484b34daa09993d80c8bc0b000404af2d2f7cb",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-16"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy — Music Visualizer",
+    "description": "How this music visualizer handles your data: audio files never leave your device, and contact form messages are kept only so the site's owner can reply.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "f6fe0bcf15f4a4c1cdd7a3b146f20ceb1225c2d90cce6a316bb521b1fe8e3a13",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:e73e45e98c709ba7434294a15423e49c4d0d0f3b4aedfe251fef6c131186362a",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-16"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Service — Music Visualizer",
+    "description": "The terms of service for this music visualizer site: acceptable use, billing terms for paid plans, and what happens if a user breaches the terms.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "9f4b9f1c000a28c69d59167c911a1526642c99c021475a6bf0e5f57bfb6ef068",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:2040fc3830e2808138f73e4af602815ff90102cf1b472ce1236d6511aa104fa1",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-16"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact — Music Visualizer",
+    "description": "Write to the owner of this music visualizer site through the message form: a result that looks wrong, a missing feature, a billing question or a privacy request.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "fd90d19289509c3a8b8da2693f71c5095375fb2da48762c3a60ceb405660050c",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:cf94335f52c287e1e848adb4877d1313c66be91d3d06e222969700498d2f4f68",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-16"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy — Music Visualizer",
+    "description": "What Music Visualizer stores on your device: no tracking cookies, no advertising, and no uploads. How your browser keeps visualizer preferences between visits.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookie Policy — Music Visualizer",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "5fceeec1077cc30111d44b493d769909debfaf64d4ea159c29bee5e10eaa36d7",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:83b19f728e90628b000faeb43cab6fed46cc9d3a96f01337a69bb3f4e4a5714d",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-16"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refund Policy — Music Visualizer",
+    "description": "When a Music Visualizer purchase is refunded: failed video exports, duplicate charges and cancellations. Subscriptions can be cancelled anytime.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Refund Policy — Music Visualizer",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "8413f28f7030c01e098b216495181d96ef64c5431852eac860fba267c29e7113",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:4c3433addd8abe99ccab11330f1d8652bd6427f3a206a855633f709feff0bd6a",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-16"
+  }
+],
+  "nav": [
+  {
+    "label": "Music Visualizer",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#0f1a17",
+  "surface": "#182420",
+  "text": "#eef4ef",
+  "accent": "#f2a33c",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "",
+  "navigationModel": "",
+  "heroComposition": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "backgroundTexture": "",
+  "dataDisplay": "",
+  "iconLanguage": "",
+  "sectionSequence": [
+    "what-is",
+    "why-free",
+    "how-it-works",
+    "use-cases",
+    "styles-preview",
+    "faq",
+    "actions"
+  ],
+  "density": "comfortable",
+  "motion": "responsive",
+  "motionMotifs": [
+    "",
+    "",
+    ""
+  ],
+  "typeScale": 1.35,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 70,
+  "maxWidth": 1160,
+  "colors": {
+    "background": "#0f1a17",
+    "surface": "#182420",
+    "text": "#eef4ef",
+    "accent": "#f2a33c",
+    "secondary": "#6f837a",
+    "gradient": {
+      "angle": 180,
+      "from": "#2a2a1b",
+      "to": "#534322"
+    },
+    "font": "'Sora',ui-sans-serif,system-ui,sans-serif",
+    "headingFont": "'Bricolage Grotesque','Sora',ui-sans-serif,sans-serif"
+  },
+  "variantDefaults": {
+    "hero": "",
+    "tool": "one bounded studio panel: drop well, style tiles, transport"
+  },
+  "aestheticDirection": "studio tape amber",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.05,
+      "section": 1.15
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1.05,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.9,
+      "distance": 1,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Your track, moving.",
+    "lede": "Pick a song, choose a style, and export a watermark-free video — right in your browser, nothing uploaded."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "stack",
+        "variant": "tool stage: title line, then the working visualizer filling",
+        "children": [
+          {
+            "type": "hero",
+            "variant": "one compact title line only, nothing else above the tool",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "one bounded studio panel: drop well, three style tiles, one",
+            "capability": "visualizer-studio",
+            "motion": "canvas bars ease to each frame; the REC tag fades in when re"
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-is",
+                "emphasis": "normal"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "variant": "three plain numbered steps at reading measure",
+        "source": "how-it-works"
+      },
+      {
+        "type": "cards",
+        "variant": "three use-case cards, the first carrying the studio photogra",
+        "source": "use-cases"
+      },
+      {
+        "type": "cards",
+        "variant": "style tiles drawn in code: each tile a miniature spectrum sk",
+        "source": "styles-preview"
+      },
+      {
+        "type": "faq",
+        "variant": "collapsed questions, one answer each",
+        "source": "faq"
+      },
+      {
+        "type": "actions",
+        "variant": "one closing line whose single button reads the tool's own ve"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one-line headline with the monthly/yearly billing toggle bes",
+          "emphasis": "lead"
+        },
+        {
+          "type": "cards",
+          "variant": "four plan cards side by side: Free, Release Pass, Plus (high",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "variant": "grouped comparison rows, the Plus column tinted",
+          "source": "comparison",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "actions",
+          "variant": "one trust line: secure checkout, cancel anytime, refund term"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "limits"
+                },
+                {
+                  "type": "prose",
+                  "source": "form-note"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-process"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-keep"
+        },
+        {
+          "type": "prose",
+          "source": "cookies"
+        },
+        {
+          "type": "prose",
+          "source": "changes"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "the-service"
+        },
+        {
+          "type": "prose",
+          "source": "your-content"
+        },
+        {
+          "type": "prose",
+          "source": "acceptable-use"
+        },
+        {
+          "type": "prose",
+          "source": "billing"
+        },
+        {
+          "type": "prose",
+          "source": "term-and-termination"
+        },
+        {
+          "type": "prose",
+          "source": "liability"
+        },
+        {
+          "type": "prose",
+          "source": "contact-clause"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-store"
+        },
+        {
+          "type": "prose",
+          "source": "no-tracking"
+        },
+        {
+          "type": "prose",
+          "source": "local-data"
+        },
+        {
+          "type": "prose",
+          "source": "changes"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "when-we-refund"
+        },
+        {
+          "type": "prose",
+          "source": "duplicates-and-errors"
+        },
+        {
+          "type": "prose",
+          "source": "cancellations"
+        },
+        {
+          "type": "prose",
+          "source": "release-pass"
+        },
+        {
+          "type": "prose",
+          "source": "how-refunds-arrive"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "variant": "tool stage: title line, then the working visualizer filling",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "one compact title line only, nothing else above the tool",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "one bounded studio panel: drop well, three style tiles, one",
+              "capability": "visualizer-studio",
+              "motion": "canvas bars ease to each frame; the REC tag fades in when re"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-is",
+                  "emphasis": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "variant": "three plain numbered steps at reading measure",
+          "source": "how-it-works"
+        },
+        {
+          "type": "cards",
+          "variant": "three use-case cards, the first carrying the studio photogra",
+          "source": "use-cases"
+        },
+        {
+          "type": "cards",
+          "variant": "style tiles drawn in code: each tile a miniature spectrum sk",
+          "source": "styles-preview"
+        },
+        {
+          "type": "faq",
+          "variant": "collapsed questions, one answer each",
+          "source": "faq"
+        },
+        {
+          "type": "actions",
+          "variant": "one closing line whose single button reads the tool's own ve"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "visualizer-studio",
+    "title": "Music Visualizer",
+    "jtbd": "Renders an audio file chosen by the visitor into a watermark-free video entirely on their device: local audio decode, a chosen visual style synced to the music in real time, canvas recorded to a downloadable MP4 (webm fallback), no upload.",
+    "inputs": [
+      {
+        "id": "source",
+        "kind": "file",
+        "label": "Audio file",
+        "required": true
+      }
+    ],
+    "output": {
+      "label": "Visualizer video — a watermark-free MP4 (webm fallback), 1080p, the full length"
+    },
+    "acceptance": [
+      {
+        "id": "play-and-switch-style",
+        "given": {},
+        "expect": [],
+        "actions": [
+          {
+            "do": "upload",
+            "target": "source",
+            "fixture": "music-wav"
+          },
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "expect-audio"
+          },
+          {
+            "do": "expect-canvas-change"
+          },
+          {
+            "do": "select",
+            "target": "style",
+            "value": "Waveform"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "Waveform"
+          },
+          {
+            "do": "expect-canvas-change"
+          }
+        ]
+      },
+      {
+        "id": "record-and-download",
+        "given": {},
+        "expect": [],
+        "actions": [
+          {
+            "do": "upload",
+            "target": "source",
+            "fixture": "music-wav"
+          },
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "click",
+            "target": "Record video"
+          },
+          {
+            "do": "wait",
+            "ms": 4000
+          },
+          {
+            "do": "click",
+            "target": "Stop"
+          },
+          {
+            "do": "download",
+            "target": "Download video",
+            "type": "mp4",
+            "minSeconds": 1
+          }
+        ]
+      },
+      {
+        "id": "no-file-not-ready",
+        "given": {},
+        "expect": [],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "Choose an audio file"
+          }
+        ]
+      },
+      {
+        "id": "source-test-music",
+        "given": {},
+        "expect": [
+          {
+            "kind": "non-empty"
+          }
+        ],
+        "files": {
+          "source": {
+            "name": "shipsite-test-music.wav",
+            "mimeType": "audio/wav",
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+          }
+        },
+        "expectedState": "success",
+        "platformNote": "Added by Shipsite: no successful case uploaded a file to source, so this one plays the platform's test music, known answer C major, Camelot 8B, 120 BPM, 4 s; its .wav bytes are a placeholder the platform replaces with that music."
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "No server call exists for rendering; recording uses the browser's MediaRecorder on the local canvas. The style select offers Frequency bars, Waveform and Radial circle."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Renders an audio file chosen by the visitor into a watermark-free video entirely on their device: local audio decode, a chosen visual style synced to the music in real time, canvas recorded to a downloadable MP4 (webm fallback), no upload."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","live_payment_keys"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "2f4d3811c34abd5b9489da26a0b66cf10de15fd29623f4591a728f256e53a36b",
+  "assetPlan": [
+  {
+    "path": "/images/creator-exporting-video.png",
+    "subject": "A creator at a laptop rendering and uploading a music video",
+    "purpose": "",
+    "alt": "A music creator working at a laptop in a dim home studio, headphones on",
+    "source": "https://images.pexels.com/photos/13792279/pexels-photo-13792279.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/close-up-photo-of-headphones-on-top-of-silver-laptop-13792279/",
+    "license": "pexels-license",
+    "attribution": "whos selected via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "use-cases",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Set as the first use-case card's wide figure: a thin amber top rule, the photo slightly desaturated toward the pine-ink palette so it reads as this site's own p",
+    "caption": "The last step of every release: the visualizer video, rendered and ready to upload."
+  },
+  {
+    "path": "/images/entities/free-styles-12.svg",
+    "subject": "12 of the 24 styles",
+    "purpose": "",
+    "alt": "12 of the 24 styles",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "free-styles-12",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plans-price.svg",
+    "subject": "Price",
+    "purpose": "",
+    "alt": "Price",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plans-price",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plans-exports.svg",
+    "subject": "Exports per month",
+    "purpose": "",
+    "alt": "Exports per month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plans-exports",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plans-resolution.svg",
+    "subject": "Maximum resolution",
+    "purpose": "",
+    "alt": "Maximum resolution",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plans-resolution",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plans-fps.svg",
+    "subject": "Frame rates",
+    "purpose": "",
+    "alt": "Frame rates",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plans-fps",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plans-styles.svg",
+    "subject": "Styles",
+    "purpose": "",
+    "alt": "Styles",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plans-styles",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plans-billing.svg",
+    "subject": "Billing",
+    "purpose": "",
+    "alt": "Billing",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plans-billing",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{\n  --background:#0f1a17;       \n  --surface:#182420;          \n  --surface-alt:#1d2c26;      \n  --text:#eef4ef;             \n  --text-muted:#a8b8ad;       \n  --accent:#f2a33c;           \n  --on-accent:#211305;        \n  --accent-deep:#d98d2b;      \n  --line:#3d4c46;             \n  --line-ctl:#6f837a;         \n  --radius:8px;\n  --radius-lg:14px;\n}\nhtml{background:var(--background);color:var(--text)}\nbody{font-family:'Sora',ui-sans-serif,system-ui,sans-serif;line-height:1.6;font-size:16px}\nh1,h2,h3{font-family:'Bricolage Grotesque','Sora',sans-serif;font-weight:600;letter-spacing:-0.01em}\n::selection{background:var(--accent);color:var(--on-accent)}\na{color:var(--accent);text-decoration-color:color-mix(in srgb,var(--accent) 40%,transparent)}\na:hover{text-decoration-color:var(--accent)}\n\n \n.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius);min-height:44px;font-weight:600}\n.ss-primary:hover{background:#f7b258}\n.ss-primary:active{background:var(--accent-deep)}\n.ss-primary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}\n.ss-primary[aria-disabled=\"true\"]{opacity:.45;cursor:not-allowed;background:var(--accent)}\n.ss-primary:disabled{background:#5a4626;color:#a89a86;cursor:not-allowed}\n\n \n.ss-secondary{background:transparent;color:var(--text);border:1px solid var(--line-ctl);border-radius:var(--radius);min-height:44px}\n.ss-secondary:hover{border-color:var(--accent);border-width:2px;padding:calc(.6em - 1px) calc(1.1em - 1px)}\n.ss-secondary:active{background:#14201b}\n.ss-secondary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}\n.ss-quiet{color:var(--accent);text-decoration:underline;text-underline-offset:3px;min-height:24px;display:inline-flex;align-items:center}\n.ss-quiet:hover{color:#f7b258}\n\n \n.ss-choose{background:#24352e;color:var(--text);border:1px solid var(--line-ctl);border-radius:var(--radius);min-height:44px;font-weight:600}\n.ss-choose:hover{background:#2c4038}\n.ss-choose:active{background:#1a2822}\n.ss-choose:focus-visible{outline:2px solid var(--accent);outline-offset:2px}\n\n \n.style-tile{background:var(--surface-alt);border:1px solid var(--line-ctl);border-radius:var(--radius);color:var(--text);min-height:44px}\n.style-tile:hover{border-color:#8ba192;background:#24352e}\n.style-tile:active{background:#152119}\n.style-tile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}\n.style-tile[aria-pressed=\"true\"],.style-tile.is-selected{border:2px solid var(--accent);color:var(--accent)}\n\n \nselect,input,textarea{appearance:none;background:var(--surface-alt);color:var(--text);border:1px solid var(--line-ctl);border-radius:var(--radius);min-height:44px;font:inherit}\nselect:hover,input:hover{border-color:#8ba192}\nselect:focus-visible,input:focus-visible,textarea:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}\nselect:disabled,input:disabled{opacity:.45;cursor:not-allowed}\n.select-wrap::after{content:'';width:9px;height:9px;border-right:2px solid var(--text-muted);border-bottom:2px solid var(--text-muted);transform:rotate(45deg);position:absolute;right:14px;top:calc(50% - 6px);pointer-events:none}\ninput[type=range]{accent-color:var(--accent);border:0;background:transparent}\ninput[type=checkbox],input[type=radio]{accent-color:var(--accent)}\n\n \n.ss-drop{border:1px solid var(--line-ctl);border-radius:var(--radius-lg);background:var(--surface)}\n.ss-drop.is-dragover{border:2px solid var(--accent);background:#14201b}\n.ss-drop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}\n\n \n#playBtn{border:1px solid var(--line-ctl);background:var(--surface-alt);color:var(--text);border-radius:var(--radius);min-height:44px}\n#playBtn:hover{background:#24352e}\n#playBtn:active{background:#152119}\n#playBtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}\n#playBtn.is-playing{background:var(--accent-deep);border-color:var(--accent-deep);color:var(--on-accent)}  \n#recordBtn{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius);min-height:44px;font-weight:600}\n#recordBtn:hover{background:#f7b258}\n#recordBtn:active{background:#b8761f}\n#recordBtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}\n#recordBtn[aria-disabled=\"true\"],#recordBtn:disabled{background:#5a4626;color:#a89a86;cursor:not-allowed}\n#recordBtn.is-recording{background:var(--accent-deep)}\n.rec-tag{color:var(--accent);font-weight:600}\n\n \n.ss-section{border:0}  \n.ss-section+.ss-section{margin-top:0}  \n\n \n.ss-prose{max-width:70ch}\n.ss-prose p+p{margin-top:.9em}\n\n \n@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "visualizer-studio"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Sora:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap"],
+  "ogImage": "/images/creator-exporting-video.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "Music Visualizer",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
+    ]
+  },
+  {
+    "title": "Support",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookie Policy",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refund Policy",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "Music Visualizer is an independent site run by its owner. Your audio never leaves your device, and every video export is watermark-free."
+}

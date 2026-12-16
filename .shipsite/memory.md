@@ -1,0 +1,23 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+_(none yet)_
+
+## Product decisions
+_(none yet)_
+
+## Open issues
+_(none yet)_
+
+## Lessons
+- 2026-12-16 · Music Visualizer 设计契约已完成并通过校验：控件描边用 --line-ctl #6f837a（对工具面板约 3.9:1）、全站禁 1px 细分隔线、手机 390 主动作须在 422px 以上、风格总数只有 24（免费 12）一处可写。 — why: 首页渲染实测出 1.3:1 控件描边、9 处 hairline、手机横向溢出与首动作越半屏四类缺陷；数字不一致会让各页事实互相矛盾被质检拦下。 (from run_ed97a0f1-a00-design)

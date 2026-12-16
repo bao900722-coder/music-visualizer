@@ -1,0 +1,29 @@
+{
+  "title": "Cookie Policy — Music Visualizer",
+  "description": "What Music Visualizer stores on your device: no tracking cookies, no advertising, and no uploads. How your browser keeps visualizer preferences between visits.",
+  "h1": "Cookie Policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-store",
+      "title": "What this site stores",
+      "body": "Music Visualizer runs in your browser. When you pick a visual style or open the waveform visualizer, your browser keeps those choices on your own device so the site remembers them on your next visit. Nothing is uploaded to a server, so there is no account database and no profile to build about you."
+    },
+    {
+      "id": "no-tracking",
+      "title": "No tracking cookies, no advertising",
+      "body": "This site sets no advertising cookies and runs no third-party trackers. The audio reactive visuals you watch are drawn from your own audio file on your device, so the site never receives your music, and browsing the pages leaves no trail on our side beyond standard server logs."
+    },
+    {
+      "id": "local-data",
+      "title": "Files and video exports stay local",
+      "body": "A video export is recorded in your browser and saved straight to your downloads. If you close the tab before saving, the export is gone; we cannot recover it, because we never had a copy. The same is true for your audio file: it is decoded locally and never transmitted."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If the site ever adds a feature that needs to store something new, this page will describe it before that feature goes live. Questions are welcome through the [contact form](/contact/)."
+    }
+  ]
+}

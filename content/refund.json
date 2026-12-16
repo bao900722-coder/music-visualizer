@@ -1,0 +1,34 @@
+{
+  "title": "Refund Policy — Music Visualizer",
+  "description": "When a Music Visualizer purchase is refunded: failed video exports, duplicate charges and cancellations. Subscriptions can be cancelled anytime.",
+  "h1": "Refund Policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "when-we-refund",
+      "title": "When you get a refund",
+      "body": "Paid plans exist for one result: a finished, watermark-free video export. If the tool fails to produce yours — the export breaks, the file is corrupt, or a style that renders fine in the real-time preview will not export — write through the [contact form](/contact/) within 14 days of the charge with the date, the amount and what went wrong, and we refund it in full."
+    },
+    {
+      "id": "duplicates-and-errors",
+      "title": "Duplicate or wrong charges",
+      "body": "A charge you did not make, or the same charge taken twice, is refunded in full, no questions asked. Tell us the date and amount through the contact form and we fix it first, then look into the cause."
+    },
+    {
+      "id": "cancellations",
+      "title": "Cancelling a subscription",
+      "body": "Monthly and yearly plans can be cancelled anytime. Cancelling stops the next renewal; the plan you already paid for stays active until the end of that period, and that period is not refunded, because the exports it allows are available to you the whole time. How to cancel and what each plan includes is on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "release-pass",
+      "title": "The Release Pass",
+      "body": "The $5 Release Pass is a one-time purchase, not a subscription, so there is nothing to cancel. It covers the days listed at purchase, and it is refunded on the same terms as everything else: if the exports do not work, tell us within 14 days and we refund it."
+    },
+    {
+      "id": "how-refunds-arrive",
+      "title": "How a refund arrives",
+      "body": "Refunds go back to the card or account the payment came from, through the payment provider. Banks take a few days to show them. One refund request per purchase is enough; we confirm every refund by reply through the contact form."
+    }
+  ]
+}

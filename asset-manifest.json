@@ -1,0 +1,14 @@
+{
+  "available": [
+    "/images/creator-exporting-video.png",
+    "/images/vision-manifest.json",
+    "/images/entities/free-styles-12.svg",
+    "/images/entities/plans-price.svg",
+    "/images/entities/plans-exports.svg",
+    "/images/entities/plans-resolution.svg",
+    "/images/entities/plans-fps.svg",
+    "/images/entities/plans-styles.svg",
+    "/images/entities/plans-billing.svg"
+  ],
+  "missing": []
+}

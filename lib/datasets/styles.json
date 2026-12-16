@@ -1,0 +1,297 @@
+{
+ "collection": "styles",
+ "observedAt": "2026-12-16T15:24:46.040Z",
+ "recordCount": 28,
+ "records": [
+  {
+   "name": "Classic Bars",
+   "fields": {
+    "look": "Quintessential equalizer look — vertical bars rising from the bottom of the screen",
+    "how-it-reacts": "Each bar represents a frequency range, with height driven by that frequency's amplitude",
+    "best-for": "Music with clear bass hits and melodic elements",
+    "character": "Simple, immediately recognizable",
+    "genre-fit": "Works with every genre",
+    "availability": "Universal style, available on all devices",
+    "structure": "Vertical frequency bars"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Mirrored Bars",
+   "fields": {
+    "look": "Takes Classic Bars and mirrors them top-to-bottom, creating a symmetric diamond effect",
+    "how-it-reacts": "The bars expand from the center outward",
+    "character": "More visually polished than Classic",
+    "best-for": "Showcase videos where you want a professional look",
+    "availability": "Universal style, available on all devices",
+    "structure": "Symmetric mirrored frequency bars"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Circular Spectrum",
+   "fields": {
+    "look": "Frequency bars arranged in a circle, spikes radiating outward",
+    "how-it-reacts": "The center pulses with the bass",
+    "color-behavior": "The rotating hue makes it hypnotic",
+    "best-for": "The style that makes people stop scrolling on TikTok",
+    "availability": "Universal style, available on all devices",
+    "character": "The crowd-pleaser"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Waveform Line",
+   "fields": {
+    "look": "Draws the raw audio waveform like an oscilloscope — a smooth line",
+    "how-it-reacts": "The line wobbles and snaps to the audio",
+    "low-sensitivity": "Gives a subtle, minimal look",
+    "high-sensitivity": "Creates dramatic oscillation",
+    "best-for": "Excellent for ambient and electronic music",
+    "availability": "Universal style, available on all devices"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Ring of Fire",
+   "fields": {
+    "look": "Combines the circular concept with glow effects and dramatic spikes",
+    "how-it-reacts": "The inner circle pulses, the outer spikes shoot outward, and the entire ring glows with the bass energy",
+    "best-for": "Energetic music — hip-hop, EDM, rock",
+    "availability": "Universal style, available on all devices",
+    "structure": "Glowing circular pulses"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Terrain",
+   "fields": {
+    "look": "Renders a 3D mesh landscape — like flying over alien mountains sculpted by the beat",
+    "how-it-reacts": "Rises and falls with frequency data; the terrain deforms in real-time as the audio plays",
+    "effect": "Creates a dramatic sense of movement",
+    "best-for": "Bass-heavy or cinematic tracks",
+    "availability": "Desktop-only WebGL style"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Galaxy",
+   "fields": {
+    "look": "A 3D rotating particle cloud",
+    "how-it-reacts": "Pulses and glows with audio energy; stars orbit and shift density as the music plays",
+    "atmosphere": "A deep-space atmosphere that breathes with the beat",
+    "availability": "Desktop-only WebGL style"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Blob",
+   "fields": {
+    "look": "A 3D icosphere",
+    "how-it-reacts": "Deforms and morphs in response to audio frequencies; the surface ripples and stretches as different frequency bands drive different vertices",
+    "character": "Organic, alien, and hypnotic",
+    "availability": "Desktop-only WebGL style"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Particles",
+   "fields": {
+    "look": "A sphere of particles driven by curl-noise",
+    "how-it-reacts": "Particles swirl, expand, and contract with the audio",
+    "calm-music": "Creates smooth flowing motion",
+    "loud-drops": "Send particles scattering outward in dramatic bursts",
+    "availability": "Desktop-only WebGL style"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Starfield",
+   "fields": {
+    "look": "Places you at the center of 50,000 glowing star sprites flying through deep space",
+    "how-it-reacts": "Quiet audio produces a gentle drift; loud bass sends stars surging toward you and the field tilts and rotates with the energy",
+    "availability": "Desktop-only WebGL style"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Glow Pills",
+   "fields": {
+    "look": "Thousands of soft, glowing particle orbs that form a luminous cloud shape",
+    "how-it-reacts": "Each orb listens to its own frequency band and brightens or blooms when that frequency peaks; the whole cloud breathes and shifts as an audio-driven orbital point moves through it",
+    "bass-behavior": "Louder bass expands the orbit, pushing particles outward",
+    "availability": "Desktop-only WebGL style"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Free, no watermark",
+   "fields": {
+    "soundtools": "✅ Always free",
+    "renderforest": "❌ Watermark on free",
+    "echowave": "⚠️ Limited free",
+    "veed": "❌ Watermark on free"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "No account required",
+   "fields": {
+    "soundtools": "✅",
+    "renderforest": "❌",
+    "echowave": "❌",
+    "veed": "❌"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Privacy (no server upload)",
+   "fields": {
+    "soundtools": "✅ Browser-only",
+    "renderforest": "❌ Server upload",
+    "echowave": "❌ Server upload",
+    "veed": "❌ Server upload"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Live microphone input",
+   "fields": {
+    "soundtools": "✅",
+    "renderforest": "❌",
+    "echowave": "❌",
+    "veed": "❌"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Instant (no server wait)",
+   "fields": {
+    "soundtools": "✅ Real-time",
+    "renderforest": "❌ Server render",
+    "echowave": "❌ Server render",
+    "veed": "❌ Server render"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Video export",
+   "fields": {
+    "soundtools": "✅ Desktop",
+    "renderforest": "✅",
+    "echowave": "✅",
+    "veed": "✅"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Custom background image",
+   "fields": {
+    "soundtools": "✅",
+    "renderforest": "✅",
+    "echowave": "✅",
+    "veed": "✅"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "TikTok / Reels portrait mode",
+   "fields": {
+    "soundtools": "✅",
+    "renderforest": "⚠️",
+    "echowave": "⚠️",
+    "veed": "✅"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Watermark on editor exports",
+   "fields": {
+    "free-0": "Small watermark",
+    "creator-19-9-mo": "None",
+    "popular-pro-39-17-mo": "None",
+    "ultra-99-69-mo": "None"
+   },
+   "sourceUrl": "https://echowave.io/pricing/"
+  },
+  {
+   "name": "End card on editor exports",
+   "fields": {
+    "free-0": "4 seconds",
+    "creator-19-9-mo": "None",
+    "popular-pro-39-17-mo": "None",
+    "ultra-99-69-mo": "None"
+   },
+   "sourceUrl": "https://echowave.io/pricing/"
+  },
+  {
+   "name": "Maximum resolution",
+   "fields": {
+    "free-0": "720p",
+    "creator-19-9-mo": "1080p Full HD",
+    "popular-pro-39-17-mo": "4K Ultra HD",
+    "ultra-99-69-mo": "8K"
+   },
+   "sourceUrl": "https://echowave.io/pricing/"
+  },
+  {
+   "name": "Frame rates",
+   "fields": {
+    "free-0": "Up to 30 fps",
+    "creator-19-9-mo": "Up to 30 fps",
+    "popular-pro-39-17-mo": "Up to 60 fps",
+    "ultra-99-69-mo": "Up to 120 fps"
+   },
+   "sourceUrl": "https://echowave.io/pricing/"
+  },
+  {
+   "name": "Video formats",
+   "fields": {
+    "free-0": "MP4",
+    "creator-19-9-mo": "MP4, WebM",
+    "popular-pro-39-17-mo": "MP4, WebM, MOV, MKV, GIF",
+    "ultra-99-69-mo": "MP4, WebM, MOV, MKV, GIF"
+   },
+   "sourceUrl": "https://echowave.io/pricing/"
+  },
+  {
+   "name": "Audio-only exports",
+   "fields": {
+    "creator-19-9-mo": "MP3, M4A",
+    "popular-pro-39-17-mo": "MP3, M4A, WAV, FLAC",
+    "ultra-99-69-mo": "MP3, M4A, WAV, FLAC"
+   },
+   "sourceUrl": "https://echowave.io/pricing/"
+  },
+  {
+   "name": "Place in the render queue",
+   "fields": {
+    "free-0": "Standard",
+    "creator-19-9-mo": "Priority",
+    "popular-pro-39-17-mo": "Higher",
+    "ultra-99-69-mo": "Highest"
+   },
+   "sourceUrl": "https://echowave.io/pricing/"
+  },
+  {
+   "name": "Finished videos kept for download",
+   "fields": {
+    "free-0": "At least 24 hours",
+    "creator-19-9-mo": "30 days",
+    "popular-pro-39-17-mo": "30 days",
+    "ultra-99-69-mo": "30 days"
+   },
+   "sourceUrl": "https://echowave.io/pricing/"
+  },
+  {
+   "name": "Team workspaces",
+   "fields": {
+    "free-0": "Up to 3 seats",
+    "creator-19-9-mo": "Billed per seat",
+    "popular-pro-39-17-mo": "Billed per seat",
+    "ultra-99-69-mo": "Billed per seat"
+   },
+   "sourceUrl": "https://echowave.io/pricing/"
+  }
+ ]
+}

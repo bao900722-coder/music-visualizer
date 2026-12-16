@@ -1,0 +1,16 @@
+{
+  "name": "Music Visualizer",
+  "short_name": "Music Visualizer",
+  "description": "Turn any song into a music visualizer video — free, no watermark, no sign-up. Pick a style, preview in real time, export MP4. Audio never leaves your device.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0f1a17",
+  "theme_color": "#0f1a17",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

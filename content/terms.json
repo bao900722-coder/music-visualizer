@@ -1,0 +1,50 @@
+{
+  "title": "Terms of Service — Music Visualizer",
+  "description": "The terms of service for this music visualizer site: acceptable use, billing terms for paid plans, and what happens if a user breaches the terms.",
+  "h1": "Terms of service",
+  "heroText": "By using this site you agree to these terms. They cover the free browser tool, the paid plans, and what happens when either side ends the agreement.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "The service",
+      "body": "The site turns an audio file you choose into a video, rendered on your own device, and offers paid plans that raise export limits. The site is independent and is not affiliated with any platform its exports are used on, including Spotify, YouTube or TikTok; their names are used descriptively."
+    },
+    {
+      "id": "your-content",
+      "title": "Your content and your rights",
+      "body": "You keep all rights to the audio you load and the video you export. You confirm you hold the rights to the material you use. Exporting a video built from music you have no right to use is a copyright matter between you and the rights holder, not a license this site grants."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Do not use the site to produce unlawful content, to infringe others' rights, or to interfere with the service or its payment flow. One account per person on paid plans; do not resell access."
+    },
+    {
+      "id": "billing",
+      "title": "Paid plans and billing",
+      "body": "Paid plans renew on the schedule shown on the pricing page until cancelled. Cancelling stops future charges and keeps the plan's allowance until the end of the paid period. Refunds follow the refund policy page. Prices are shown in US dollars; the payment provider may charge your card in your currency."
+    },
+    {
+      "id": "term-and-termination",
+      "title": "Term and termination",
+      "body": "These terms apply while you use the site. If you breach them — for example by unlawful use, payment abuse or interfering with the service — the consequences are: suspension of your access, termination of the service to you, cancellation of a purchased plan or pass without refund, and refusal of further support. You can stop using the site at any time; paid periods already paid for run their course unless the breach clause applies."
+    },
+    {
+      "id": "liability",
+      "title": "No warranty, limits of liability",
+      "body": "The site is provided as is. Because rendering runs on your device, results depend on your browser and hardware. To the extent the law allows, the site is not liable for indirect or consequential losses, and its total liability for any claim is limited to what you paid the site in the previous twelve months."
+    },
+    {
+      "id": "contact-clause",
+      "title": "Questions",
+      "body": "Questions about these terms go through the contact form. The laws of the site owner's place of business apply; nothing here takes away rights consumer law gives you."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Service — Music Visualizer",
+    "url": "https://site.example/terms/"
+  }
+}

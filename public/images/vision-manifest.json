@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-16T15:24:35.221Z",
+  "assets": {
+    "/images/creator-exporting-video.png": {
+      "path": "/images/creator-exporting-video.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#bac4c6",
+        "#b2bab8",
+        "#abb5b5",
+        "#626766",
+        "#373937"
+      ],
+      "contentDescription": "Purple Audio-Technica headphones resting on a closed silver laptop on a gray blanket, with an acoustic guitar and wooden stool blurred in the background of a bright room.",
+      "subjectTags": [
+        "headphones",
+        "laptop",
+        "music",
+        "guitar",
+        "home-studio",
+        "workspace"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-16T15:24:35.221Z",
+      "sourceEtag": "9d41c809ef1035023e3f0b7388bb5ebf"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-16T15:24:35.221Z"
+  }
+}
