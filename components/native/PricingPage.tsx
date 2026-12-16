@@ -1,3 +1,4 @@
+import { siteConfig } from "../../lib/site-config";
 import { Closing, Faq, PlanCard, Plans, Section, inline } from "@/components/Layout";
 import { PageIntro, SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import PriceView from "@/components/site/PriceView";
@@ -68,7 +69,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
 
   return (
     <>
-      <SiteHeader current="/pricing/" />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <PriceView />
         <div className="ss-doc ss-doc-pricing">
@@ -141,7 +142,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
           action={cta ? <a className="ss-primary" href={cta.href}>{cta.label}</a> : undefined}
         />
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

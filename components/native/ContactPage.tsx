@@ -1,3 +1,4 @@
+import { siteConfig } from "../../lib/site-config";
 import { Section, inline } from "@/components/Layout";
 import { PageIntro, SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import ContactForm from "@/components/site/ContactForm";
@@ -19,7 +20,7 @@ export default function ContactPage({ content }: NativeRouteProps) {
 
   return (
     <>
-      <SiteHeader current="/contact/" />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <div className="ss-doc ss-doc-contact">
           <article>
@@ -50,7 +51,7 @@ export default function ContactPage({ content }: NativeRouteProps) {
           </article>
         </div>
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { siteConfig } from "../../lib/site-config";
 import type { ReactNode } from "react";
 import { HeroTool, Section, Points, Cards, Faq, Closing, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
@@ -52,7 +53,7 @@ export default function HomePage({ content }: NativeRouteProps) {
 
   return (
     <>
-      <SiteHeader current="/" />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <HeroTool title={content.h1} intro={content.heroText ?? ""}>
           <VisualizerStudio ui={t} lang="en" />
@@ -173,7 +174,7 @@ export default function HomePage({ content }: NativeRouteProps) {
           action={<a className="ss-primary" href="#tool">{cta?.label ?? t.headerCta}</a>}
         />
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

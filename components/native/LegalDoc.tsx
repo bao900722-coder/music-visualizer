@@ -1,3 +1,4 @@
+import { siteConfig } from "../../lib/site-config";
 import { Section, inline } from "@/components/Layout";
 import { PageIntro, SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
@@ -31,7 +32,7 @@ export default function LegalDoc({
   const lede = content.heroText ? inline(content.heroText) : null;
   return (
     <>
-      <SiteHeader current={current} />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <div className="ss-doc">
           <PageIntro h1={content.h1} lede={lede} />
@@ -42,7 +43,7 @@ export default function LegalDoc({
           ))}
         </div>
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

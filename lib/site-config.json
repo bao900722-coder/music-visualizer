@@ -223,6 +223,24 @@
   }
 ],
   "navGroups": [],
+  "footerGroups": [
+    {
+      "title": "Product",
+      "links": [
+        { "label": "Pricing", "href": "/pricing/" },
+        { "label": "Contact", "href": "/contact/" }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        { "label": "Privacy Policy", "href": "/privacy/" },
+        { "label": "Terms of Service", "href": "/terms/" },
+        { "label": "Cookie Policy", "href": "/cookies/" },
+        { "label": "Refund Policy", "href": "/refund/" }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
   "background": "#0f1a17",

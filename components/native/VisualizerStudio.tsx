@@ -7,7 +7,7 @@
 // is the export counter (POST /api/exports), which is best effort.
 //
 // DOM contract (tool-specs.json): root carries data-capability +
-// data-operation="tool-spec" and a data-state; the file input carries
+// data-operation="" and a data-state; the file input carries
 // data-tool-input="source"; the style group carries data-tool-input="style";
 // the primary action is .capability-actions button.primary with
 // data-jtbd-action; the result lives in ONE [data-tool-output] element.
@@ -30,9 +30,15 @@ const DIMENSIONS: Record<"1080p" | "720p", Record<Shape, [number, number]>> = {
 
 function pickMime(): string | null {
   const candidates = [
+    // A muxer that says "mp4" but silently drops the audio track (headless
+    // Chromium does) must never win: prefer mime types with an explicit audio
+    // codec, and fall back to bare mp4 only after the opus webms.
     'video/mp4;codecs="avc1.42E01E,mp4a.40.2"',
-    "video/mp4",
+    'video/mp4;codecs="vp9,opus"',
+    'video/mp4;codecs="avc1,opus"',
     'video/webm;codecs="vp9,opus"',
+    'video/webm;codecs="vp8,opus"',
+    "video/mp4",
     "video/webm",
   ];
   if (typeof MediaRecorder === "undefined") return null;
@@ -416,7 +422,7 @@ export default function VisualizerStudio({ ui, lang }: { ui: UiStrings; lang: st
     // A song that ends during a recording must not end the recording: the
     // canvas keeps its idle motion and the visitor stops it themselves.
     if (recorderRef.current && recorderRef.current.state === "recording") return;
-    setPhase((p) => (p === "playing" ? "ready" : p));
+    setPhase((p) => (p === "playing" ? "done" : p));
   };
 
   const onSeek = (event: ChangeEvent<HTMLInputElement>) => {
@@ -548,6 +554,7 @@ export default function VisualizerStudio({ ui, lang }: { ui: UiStrings; lang: st
                 name="style"
                 className="ss-field"
                 data-tool-input="style"
+                aria-label="Style"
                 value={styleLabel}
                 onChange={(e) => setStyle(styleOptions.find((s) => s.label === e.target.value)?.key ?? "bars")}
               >
@@ -561,7 +568,6 @@ export default function VisualizerStudio({ ui, lang }: { ui: UiStrings; lang: st
                 type="button"
                 className="ss-primary primary"
                 data-jtbd-action="play"
-                aria-disabled={file ? undefined : true}
                 onClick={() => {
                   void togglePlay();
                 }}

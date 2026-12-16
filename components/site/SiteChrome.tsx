@@ -1,41 +1,33 @@
+"use client";
+
 import { Header, Footer, Brand } from "@/components/Layout";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, normalizeRoutePath, type SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-
-type NavLink = { label: string; href: string };
-
-type ChromeConfig = {
-  nav?: NavLink[];
-  brandName?: string;
-  brandLogo?: string;
-  footerGroups?: { title: string; links: NavLink[] }[];
-  footerNote?: string;
-};
 
 /**
  * The site's chrome: the skip link, the header row and the footer columns.
  * Every word it writes comes from lib/ui-strings.ts; every route it links
  * comes from lib/site-config.json (nav, footerGroups, footerNote).
  */
-export function SiteHeader({ current }: { current?: string }) {
-  const cfg = siteConfig as unknown as ChromeConfig;
+export function SiteHeader({ config = siteConfig, currentPath }: { config: SiteConfig; currentPath?: string }) {
+  const pathname = usePathname();
   const t = uiStringsFor("en");
-  const nav = (cfg.nav ?? []).filter((l) => l.href !== "/");
-  const brand = (
-    <Brand
-      name={cfg.brandName ?? "Music Visualizer"}
-      logo={<img src={cfg.brandLogo ?? "/brand/logo.svg"} alt="" width={26} height={26} />}
-      href="/"
-    />
-  );
+  const here = normalizeRoutePath(currentPath ?? pathname ?? "/");
   return (
     <>
       <a className="ss-skip" href="#main">{t.skipToContent}</a>
       <Header
-        brand={brand}
-        links={nav.map((l) => (
-          <a key={l.href} href={l.href} aria-current={current && l.href === current ? "page" : undefined}>
+        brand={
+          <Brand
+            name={config.brandName}
+            logo={config.brandLogo ? <img className="brand-logo" src={config.brandLogo} alt="" width={26} height={26} /> : null}
+            href="/"
+          />
+        }
+        links={config.nav.map((l) => (
+          <a key={l.href} href={l.href} aria-current={normalizeRoutePath(l.href) === here ? "page" : undefined}>
             {l.label}
           </a>
         ))}
@@ -46,16 +38,14 @@ export function SiteHeader({ current }: { current?: string }) {
   );
 }
 
-export function SiteFooter() {
-  const cfg = siteConfig as unknown as ChromeConfig;
-  const groups = cfg.footerGroups ?? [];
+export function SiteFooter({ config = siteConfig }: { config: SiteConfig }) {
   return (
     <Footer smallprint={
       <div className="ss-smallprint">
-        <span>{cfg.footerNote}</span>
+        <span>{config.footerNote}</span>
       </div>
     }>
-      {groups.map((g) => (
+      {config.footerGroups?.map((g) => (
         <div key={g.title}>
           <h3>{g.title}</h3>
           <ul>
