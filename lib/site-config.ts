@@ -137,7 +137,20 @@ export type ToolSpec = {
   privacyNote: string;
 };
 
+/** The owner's measurement tags, kept current by Shipsite. The site's
+ * components/AnalyticsTags.tsx loads each one on the production build only;
+ * worker.mjs allows their hosts in the CSP. */
+export type AnalyticsTags = {
+  ga4?: string;
+  gtm?: string;
+  clarity?: string;
+  cloudflare?: string;
+  plausible?: { src?: string; domain?: string };
+};
+
 export type SiteConfig = {
+  /** Absent when the owner has connected no measurement yet. */
+  analyticsTags?: AnalyticsTags;
   title: string;
   description: string;
   brandName: string;
