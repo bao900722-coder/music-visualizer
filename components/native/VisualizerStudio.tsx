@@ -643,7 +643,7 @@ export default function VisualizerStudio({
                 {remaining ? (
                   <p className="viz-note">{formatMessage(t.toolStatusExported, { n: String(remaining.left), m: String(remaining.limit) })}</p>
                 ) : null}
-                <p className="viz-note" dangerouslySetInnerHTML={{ __html: t.exportAsk }} />
+                <p className="viz-note">{t.askPre} <a href="/contact/">{t.askContactLink}</a>{t.trustEnd}</p>
               </div>
             ) : null}
             {video && !quotaHit && payLive ? (
@@ -653,7 +653,7 @@ export default function VisualizerStudio({
                 title={t.offerExportTitle}
                 bullets={[t.offerExportB1, t.offerExportB2, t.offerExportB3]}
                 workaround={t.offerExportAside}
-                trust={t.offerTrustLine}
+                trust={<>{t.trustRefundPre} <a href="/refund/">{t.trustRefundLink}</a> {t.trustRefundPost} <a href="/contact/">{t.trustContactLink}</a>{t.trustEnd}</>}
                 headingLevel={3}
               />
             ) : null}
@@ -670,7 +670,7 @@ export default function VisualizerStudio({
               />
             ) : null}
             {video && !payLive ? (
-              <p className="viz-note" dangerouslySetInnerHTML={{ __html: t.offerTrustLine }} />
+              <p className="viz-note">{t.trustRefundPre} <a href="/refund/">{t.trustRefundLink}</a> {t.trustRefundPost} <a href="/contact/">{t.trustContactLink}</a>{t.trustEnd}</p>
             ) : null}
           </div>
         </div>

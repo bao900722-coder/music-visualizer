@@ -238,8 +238,8 @@ export type OfferCardProps = Marks & {
   bullets: readonly string[];
   /** The free path that still works (one secondary line). */
   workaround?: string | null;
-  /** The honest trust line under the card: refund policy + contact links (HTML, from the ui strings). */
-  trust?: string | null;
+  /** The honest trust line under the card: refund policy + contact links (rendered as children). */
+  trust?: ReactNode;
   headingLevel?: HeadingLevel;
 };
 
@@ -255,7 +255,7 @@ export function OfferCard({ moment = "result", offer: source, title, bullets, wo
       {shown.length ? <ul style={look.list}>{shown.map((line) => <li key={line}>{line}</li>)}</ul> : null}
       <Checkout moment={moment} offer={offer} marks={marks} />
       {workaround?.trim() ? <p style={look.aside}>{workaround}</p> : null}
-      {trust?.trim() ? <p style={look.aside} dangerouslySetInnerHTML={{ __html: trust }} /> : null}
+      {trust ? <p style={look.aside}>{trust}</p> : null}
     </section>
   );
 }
