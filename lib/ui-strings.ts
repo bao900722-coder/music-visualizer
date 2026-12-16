@@ -102,6 +102,8 @@ const primary = {
   offerExportB2: "Every style in the library",
   offerExportB3: "Batch export up to 5 files in one pass",
   offerExportAside: "The free plan keeps working: full-length 1080p, 30 exports a month, no watermark.",
+  offerTrustLine: "If an export fails, our <a href=\"/refund/\">refund policy</a> applies — questions go to the <a href=\"/contact/\">contact page</a>.",
+  exportAsk: "Did this work for you? <a href=\"/contact/\">Tell us via the contact page</a>.",
   limitFreeLabel: "Free",
   limitPaidLabel: "Plus",
   limit4kTitle: "4K export is part of the paid plans",

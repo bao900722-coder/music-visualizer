@@ -56,7 +56,9 @@ export default function HomePage({ content }: NativeRouteProps) {
       <SiteHeader config={siteConfig} />
       <main id="main">
         <HeroTool title={content.h1} intro={content.heroText ?? ""}>
-          <VisualizerStudio ui={t} lang="en" />
+          {/* Free-first launch: no page links into /api/pay, so the tool's
+              offer cards wait on the owner's payment keys. */}
+          <VisualizerStudio ui={t} lang="en" payLive={siteConfig.publicSalesAllowed === true} />
         </HeroTool>
 
         {sections.map((sec, index) => {

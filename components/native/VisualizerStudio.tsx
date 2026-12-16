@@ -162,7 +162,18 @@ function drawFrame(ctx: CanvasRenderingContext2D, w: number, h: number, style: S
   }
 }
 
-export default function VisualizerStudio({ ui, lang }: { ui: UiStrings; lang: string }) {
+export default function VisualizerStudio({
+  ui,
+  lang,
+  // The page's own decision (lib/site-config.json: publicSalesAllowed).
+  // False at the free-first launch: the offer cards below never render, so
+  // nothing links into /api/pay, and a quiet trust line takes their place.
+  payLive = false,
+}: {
+  ui: UiStrings;
+  lang: string;
+  payLive?: boolean;
+}) {
   const t = ui;
   const [phase, setPhase] = useState<Phase>("idle");
   const [error, setError] = useState<{ kind: ErrorKind; message: string } | null>(null);
@@ -632,19 +643,21 @@ export default function VisualizerStudio({ ui, lang }: { ui: UiStrings; lang: st
                 {remaining ? (
                   <p className="viz-note">{formatMessage(t.toolStatusExported, { n: String(remaining.left), m: String(remaining.limit) })}</p>
                 ) : null}
+                <p className="viz-note" dangerouslySetInnerHTML={{ __html: t.exportAsk }} />
               </div>
             ) : null}
-            {video && !quotaHit ? (
+            {video && !quotaHit && payLive ? (
               <OfferCard
                 moment="export"
                 offer={OFFER}
                 title={t.offerExportTitle}
                 bullets={[t.offerExportB1, t.offerExportB2, t.offerExportB3]}
                 workaround={t.offerExportAside}
+                trust={t.offerTrustLine}
                 headingLevel={3}
               />
             ) : null}
-            {video && quotaHit ? (
+            {video && quotaHit && payLive ? (
               <LimitCard
                 offer={OFFER}
                 title={t.limitQuotaTitle}
@@ -655,6 +668,9 @@ export default function VisualizerStudio({ ui, lang }: { ui: UiStrings; lang: st
                 workaround={t.limitQuotaWorkaround}
                 lang={lang}
               />
+            ) : null}
+            {video && !payLive ? (
+              <p className="viz-note" dangerouslySetInnerHTML={{ __html: t.offerTrustLine }} />
             ) : null}
           </div>
         </div>
