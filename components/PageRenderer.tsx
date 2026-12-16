@@ -5,6 +5,7 @@ import { recipeStyles } from "./native/recipe-styles";
 import { staticAssetHref } from "../lib/static-assets";
 import { mergeJsonLdGraph } from "../lib/json-ld-graph";
 import { shareCard } from "../lib/share-card";
+import { AnalyticsTags } from "./AnalyticsTags";
 // Static import by construction: the registry template always ships (empty by
 // default), so a static export can resolve it at build time. The native
 // authoring agent registers its route components there; this platform file
@@ -425,6 +426,9 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             notice, sign-in, checkout, analytics and ads are the site's own
             code (owner 2026-11-20); QA measures each outcome. */}
         {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
+        {/* The owner's analytics tags (lib/site-config.json, analyticsTags): rendered
+            on the production build only; no-op and invisible on every preview. */}
+        <AnalyticsTags />
       </body>
     </html>
   );
