@@ -21,6 +21,7 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-a7548662-ccf-music-visualize.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_a7548662-ccf"
 
 [env.preview]
 name = "music-visualizer-preview"
@@ -41,6 +42,13 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-a7548662-ccf-music-visualize.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_a7548662-ccf"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "music-visualizer-db-preview"
+database_id = "0efbb1ce-7dca-40b9-8d16-1a0f8cb3fde3"
+migrations_dir = "migrations"
 
 [env.production]
 name = "music-visualizer"
@@ -61,3 +69,10 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-a7548662-ccf-music-visualize.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_a7548662-ccf"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "music-visualizer-db-production"
+database_id = "27a1e7ad-465b-4546-a1e2-aa78a3a04bdb"
+migrations_dir = "migrations"

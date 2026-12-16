@@ -20,7 +20,7 @@
         },
         {
           "title": "A billing or plan question",
-          "body": "Name the plan and the date of the charge. Payment runs through Stripe; the owner can look up a charge and answer against the refund terms."
+          "body": "Name the plan and the date of the charge. Payment runs through our payment provider; the owner can look up a charge and answer against the refund terms."
         },
         {
           "title": "A privacy or deletion request",

@@ -213,8 +213,9 @@ a:hover { text-decoration-color: var(--accent); }
   background: var(--surface-deep);
 }
 
-/* ---------- fields: select, text, textarea ---------- */
-.ss-field, .ss-input {
+/* ---------- fields: select, text, textarea (the control itself; a .ss-field
+   wrapper div is the layout kit's grid, never a filled box) ---------- */
+input.ss-field, select.ss-field, textarea.ss-field, .ss-input {
   appearance: none;
   background: #1d2c26;
   color: var(--text);
@@ -232,8 +233,8 @@ select.ss-field {
   background-position: right 14px center;
   padding-right: 38px;
 }
-.ss-field:hover, .ss-input:hover { border-color: var(--line-ctl-bright); }
-.ss-field:focus-visible, .ss-input:focus-visible {
+input.ss-field:hover, select.ss-field:hover, textarea.ss-field:hover, .ss-input:hover { border-color: var(--line-ctl-bright); }
+input.ss-field:focus-visible, select.ss-field:focus-visible, textarea.ss-field:focus-visible, .ss-input:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
   border-color: var(--accent);
@@ -515,3 +516,140 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- tool extras: drop well, tiles, transport, result ---------- */
+:root { --text-muted: var(--muted); --type-heading: 1.3rem; }
+
+.ss-file-input { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0; pointer-events: none; }
+.ss-drop { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 24px; }
+.ss-drop strong { font-family: var(--font-display); font-size: 18px; line-height: 1.3; }
+.ss-drop-hint { color: var(--muted); font-size: 14px; max-width: 46ch; }
+.file-chip {
+  display: inline-flex; align-items: center; gap: 8px; max-width: 100%;
+  background: var(--surface-deep); border: 1px solid var(--line); border-radius: 999px;
+  padding: 6px 12px; font-size: 13px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+
+.ss-field-label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 7px; letter-spacing: 0.01em; }
+.style-tiles { display: flex; gap: 10px; flex-wrap: wrap; }
+.style-tile:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.mvz-body { display: grid; grid-template-columns: minmax(0, 10fr) minmax(0, 13fr); gap: 20px; align-items: start; }
+.mvz-more { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.ss-transport { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.viz-rec-secs { font-variant-numeric: tabular-nums; }
+.viz-seek-row { display: flex; align-items: center; gap: 12px; margin-block-start: 14px; }
+.opt-note { color: var(--muted); font-size: 14px; margin: 0; }
+
+.viz-canvas {
+  display: block; width: auto; height: auto; max-width: 100%; max-height: 430px;
+  margin-inline: auto; background: var(--canvas-bg); border-radius: var(--radius);
+}
+
+/* steps */
+.ss-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+.ss-steps li { display: flex; gap: 14px; align-items: flex-start; }
+.ss-step-num {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  min-width: 30px; height: 30px; margin-top: 1px; border-radius: 999px;
+  background: var(--surface-alt); border: 1px solid var(--line-ctl); color: var(--accent);
+  font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums;
+}
+.ss-steps h3 { margin: 0 0 5px; font-size: 17px; }
+.ss-steps p { margin: 0; max-width: 62ch; }
+
+/* use-case cards */
+.uc-card { background: var(--surface); border-radius: var(--radius-lg); padding: 20px 22px; }
+.uc-card h3 { margin: 0 0 6px; font-size: 17px; }
+.uc-card p { margin: 0; color: var(--muted); font-size: 15px; }
+.uc-card.wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 3fr); gap: 20px; align-items: start; }
+.uc-card.wide > div { display: grid; gap: 6px; align-content: start; }
+.uc-figure { margin: 0; overflow: hidden; border-radius: var(--radius); border-top: 3px solid var(--accent); }
+.uc-figure img { display: block; width: 100%; height: auto; filter: saturate(0.82); }
+.uc-figure figcaption { padding: 10px 14px; font-size: 13px; color: var(--muted); background: var(--surface-alt); }
+
+/* style-library sketches and the plan table */
+.mini-tile { background: var(--surface-alt); border-radius: var(--radius); padding: 18px 20px; }
+.mini-tile-sketch { display: block; color: var(--accent); margin-bottom: 12px; }
+.mini-tile h3 { margin: 0 0 6px; font-size: 16px; }
+.mini-tile p { margin: 0; color: var(--muted); font-size: 15px; }
+
+.ss-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.ss-table caption { text-align: left; color: var(--muted); font-size: 14px; padding-block: 0 10px; }
+.ss-table caption time { color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ss-table th, .ss-table td { border: 1px solid var(--line); padding: 10px 14px; text-align: left; vertical-align: top; }
+.ss-table th { background: var(--surface-alt); }
+.ss-table td { color: var(--muted); }
+
+/* ---------- inner pages: intro and document column ---------- */
+.ss-pageintro { max-width: 900px; margin-inline: auto; padding-block: clamp(30px, 5vw, 56px) 10px; }
+.ss-pageintro h1 { font-size: clamp(30px, 4.5vw, 42px); margin: 0 0 12px; }
+.ss-pageintro .ss-lede { margin: 0; }
+.ss-doc { max-width: 780px; margin-inline: auto; padding-block: 4px clamp(36px, 6vw, 72px); }
+
+@media (max-width: 900px) {
+  .mvz-body { grid-template-columns: 1fr; }
+  .viz-canvas { max-height: 340px; }
+}
+@media (max-width: 640px) {
+  .ss-drop { padding: 18px; }
+  .style-tile { flex: 1 1 30%; min-width: 0; }
+  .viz-canvas { max-height: 300px; }
+  .ss-transport { gap: 10px; }
+  .ss-transport .ss-primary, .ss-transport .ss-secondary { flex: 1 1 auto; }
+}
+
+/* ---------- pricing page ---------- */
+.ss-doc-pricing { max-width: 1160px; }
+.ss-th-label { color: var(--muted); font-size: 13px; font-weight: 500; }
+.ss-table-plans tbody td { color: var(--text); }
+.ss-table-plans tbody th { color: var(--muted); font-weight: 500; }
+.ss-cell-hl { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+
+/* ---------- contact page ---------- */
+.ss-doc-contact { max-width: 1060px; }
+.ss-contact-row {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 36px;
+  align-items: start;
+}
+.ss-contact-field { margin-bottom: 16px; }
+.ss-contact-field:last-of-type { margin-bottom: 20px; }
+.ss-contact-label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+.ss-optional { color: var(--muted); font-weight: 400; font-size: 12.5px; }
+.ss-input::placeholder { color: var(--muted); opacity: 1; }
+.ss-contact-send { width: 100%; min-height: 48px; margin-top: 4px; }
+.ss-contact-status { min-height: 22px; margin-top: 12px; font-size: 14.5px; color: var(--muted); }
+.ss-contact-status:not(:empty) { color: var(--text); }
+.ss-contact-aside h2 { font-size: 20px; margin: 0 0 14px; }
+.ss-write-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.ss-write-list h3 { font-size: 15px; margin: 0 0 4px; color: var(--text); }
+.ss-write-list p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+@media (max-width: 900px) {
+  .ss-contact-row { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .ss-contact-main, .ss-contact-aside, .ss-contact-form, .ss-contact-field { min-width: 0; max-width: 100%; }
+}
+
+/* ---------- reading measure: paragraphs never span the whole column ---------- */
+main p { max-width: 80ch; }
+main li p { max-width: 80ch; }
+
+/* ---------- pricing: filled plan cards, no 1px outlines, no FAQ hairlines ---------- */
+.ss-plan { border: 0; box-shadow: none; }
+.ss-plan[data-featured="true"] { border: 2px solid var(--accent); background: var(--surface-alt); box-shadow: none; }
+.ss-doc-pricing .ss-faq { border: 0; }
+.ss-doc-pricing .ss-faq-item { border: 0; }
+.ss-doc-pricing .ss-scroll { border: 0; }
+
+/* ---------- contact page: readable sizes, no overflow ---------- */
+.ss-contact-aside h3 { font-size: 16px; margin: 0 0 4px; color: var(--text); }
+.ss-write-list p { font-size: 16px; line-height: 1.55; color: var(--muted); max-width: 80ch; }
+.ss-contact-status { font-size: 15px; }
+.ss-contact-label { font-size: 14px; }

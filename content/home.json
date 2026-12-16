@@ -47,6 +47,11 @@
     },
     {
       "id": "use-cases",
+      "image": {
+        "src": "/images/creator-exporting-video.png",
+        "alt": "A music creator working at a laptop in a dim home studio, headphones on",
+        "caption": "The last step of every release: the visualizer video, rendered and ready to upload."
+      },
       "title": "Who uses this",
       "body": "The same three steps serve a small set of very similar jobs. If yours is on this list, the free plan already finishes it.",
       "items": [

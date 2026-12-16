@@ -61,7 +61,16 @@ const primary = {
   toolAudioPlayLabel: "Play the visualizer",
   toolAudioPauseLabel: "Pause the visualizer",
 
+  // pricing page
+  billingMonthly: "Monthly",
+  billingYearly: "Yearly",
+  billingPeriodLabel: "Billing period",
+  pricingClosing: "Start with the free plan",
+
   // contact form
+  contactNameLabel: "Your name",
+  contactNamePlaceholder: "So the reply knows who it is for",
+  contactOptional: "optional",
   contactEmailLabel: "Your email",
   contactEmailPlaceholder: "you@example.com",
   contactMessageLabel: "Your message",
@@ -73,6 +82,33 @@ const primary = {
   contactRateLimited: "A few messages have just gone through from this browser. Please wait a while and try again.",
   contactInvalid: "Write a message and add the email to reply to.",
   contactNetworkError: "No connection to the site's server. Try again, or check your network.",
+
+  // visualizer tool: drop well, statuses, more options, paywall moments, closing
+  toolDropTitle: "Drop a song here",
+  toolDropFormats: "MP3, WAV, M4A or FLAC — decoded on your device, never uploaded.",
+  toolStatusEmpty: "Choose an audio file to see your song move on the canvas.",
+  toolStatusReady: "Ready — {name}, {duration}. Press Play and the {style} style moves with your song.",
+  toolStatusPlaying: "Playing live — {style}. Press Pause anytime, or record straight from the preview.",
+  toolOptNote: "Free plan exports 1080p at 30 fps, full length, no watermark. Paid plans raise resolution and frame rate.",
+  toolShapeLandscape: "16:9 — YouTube",
+  toolShapeVertical: "9:16 — TikTok, Reels, Shorts",
+  toolShapeSquare: "1:1 — Spotify Canvas",
+  toolRes4k: "4K",
+  toolCanvasLabel: "Live visualizer canvas",
+  offerReleaseButton: "Unlock 7 days of Pro — $5",
+  offerReleaseTerms: "$5 once — no subscription. Plus is $9/month when you ship often.",
+  offerExportTitle: "Export done — go sharper next time",
+  offerExportB1: "4K exports at 60 fps",
+  offerExportB2: "Every style in the library",
+  offerExportB3: "Batch export up to 5 files in one pass",
+  offerExportAside: "The free plan keeps working: full-length 1080p, 30 exports a month, no watermark.",
+  limitFreeLabel: "Free",
+  limitPaidLabel: "Plus",
+  limit4kTitle: "4K export is part of the paid plans",
+  limit4kWorkaround: "Stay on 1080p — it's free, full length and watermark-free.",
+  limitQuotaTitle: "This month's 30 free exports are used up",
+  limitQuotaWorkaround: "They reset next month — Plus gives 120 exports a month.",
+  closingLine: "Your song deserves a video that moves with it.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

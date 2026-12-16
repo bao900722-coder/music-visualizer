@@ -13,7 +13,7 @@
     {
       "id": "what-we-keep",
       "title": "What the site keeps",
-      "body": "A message sent through the contact form is kept so the owner can read it and reply. If you ask for a paid plan, the payment provider (Stripe) processes the payment and keeps the records a business must keep; the site itself does not store card numbers. Cancellation and deletion requests go through the same contact form."
+      "body": "A message sent through the contact form is kept so the owner can read it and reply. If you ask for a paid plan, the payment provider processes the payment and keeps the records a business must keep; the site itself does not store card numbers. Cancellation and deletion requests go through the same contact form."
     },
     {
       "id": "cookies",

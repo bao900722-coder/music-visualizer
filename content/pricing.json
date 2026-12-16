@@ -49,6 +49,7 @@
       "table": {
         "caption": "Plan limits at a glance",
         "columns": [
+          "Plan",
           "Free",
           "Plus",
           "Pro",
@@ -60,7 +61,8 @@
               "Price",
               "$0",
               "$9/mo",
-              "$19/mo"
+              "$19/mo",
+              "$5 once"
             ],
             "status": "working",
             "recordKey": "plans-price",
@@ -69,9 +71,10 @@
           {
             "cells": [
               "Exports per month",
-              "Browser tool",
+              "30",
               "120",
-              "400"
+              "400",
+              "10"
             ],
             "status": "working",
             "recordKey": "plans-exports",
@@ -80,7 +83,8 @@
           {
             "cells": [
               "Maximum resolution",
-              "—",
+              "1080p",
+              "4K",
               "4K",
               "4K"
             ],
@@ -91,8 +95,9 @@
           {
             "cells": [
               "Frame rates",
-              "—",
               "Up to 30 fps",
+              "Up to 30 fps",
+              "Up to 60 fps",
               "Up to 60 fps"
             ],
             "status": "working",
@@ -102,6 +107,7 @@
           {
             "cells": [
               "Styles",
+              "12 of 24 styles",
               "All 24 styles",
               "All 24 styles",
               "All 24 styles"
@@ -115,7 +121,8 @@
               "Billing",
               "—",
               "Monthly or yearly",
-              "Monthly or yearly"
+              "Monthly or yearly",
+              "One-time"
             ],
             "status": "working",
             "recordKey": "plans-billing",

@@ -20,7 +20,7 @@ type ChromeConfig = {
  */
 export function SiteHeader({ current }: { current?: string }) {
   const cfg = siteConfig as unknown as ChromeConfig;
-  const t = uiStringsFor(cfg.brandName ? "en" : "en");
+  const t = uiStringsFor("en");
   const nav = (cfg.nav ?? []).filter((l) => l.href !== "/");
   const brand = (
     <Brand
@@ -39,7 +39,7 @@ export function SiteHeader({ current }: { current?: string }) {
             {l.label}
           </a>
         ))}
-        actions={<a className="ss-header-cta" href="/#make-your-video">{t.headerCta}</a>}
+        actions={<a className="ss-header-cta" href="/#tool">{t.headerCta}</a>}
         menuLabel={t.menu}
       />
     </>
