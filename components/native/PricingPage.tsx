@@ -136,10 +136,6 @@ export default function PricingPage({ content }: NativeRouteProps) {
               </Section>
             );
           })}
-          <p>
-            Planning your first video before you pick a plan? The step-by-step guide{" "}
-            <a href="/how-to-make-a-music-visualizer/">How to make a music visualizer</a> walks the whole flow, free.
-          </p>
         </div>
         <Closing
           title={t.pricingClosing}
