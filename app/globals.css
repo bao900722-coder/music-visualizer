@@ -438,6 +438,18 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
 .ss-table th { color: var(--muted); font-weight: 500; }
 
 /* ---------- plans / pricing cards ---------- */
+/* Reading measure: a plan card's terms text must run 45–90 characters a line
+   on desktop, so the grid keeps a card at least 24rem wide before it splits
+   into more columns (the kit's 16rem minimum left the terms at ~25 chars;
+   22rem still measured 44 on the narrowest card, so 24rem = 2 columns). */
+.ss-plans { grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); }
+/* Desktop: the plans wrap sits in a container nested inside the doc's
+   measure (80ch ≈ 952px), and the container's gutters left cards at 422px,
+   terms at ~44 chars a line. Span the grid to the doc's own content width
+   with the kit's gutter token; narrower widths keep the container's padding. */
+@media (min-width: 64rem) {
+  .ss-plans-wrap { margin-inline: calc(-1 * var(--ss-gutter)); }
+}
 .ss-plan {
   background: var(--surface);
   border-radius: var(--radius-lg);
