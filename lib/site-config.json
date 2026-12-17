@@ -1023,11 +1023,9 @@
   "brandLogo": "/brand/logo.svg",
   "footerNote": "Music Visualizer is an independent site run by its owner. Your audio never leaves your device, and every video export is watermark-free.",
   "freeFirstLaunch": {
-    "reason": "no_domain",
+    "reason": "accounts_missing",
     "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "live_payment_keys"
+      "google_sign_in"
     ]
   },
   "analyticsTags": {

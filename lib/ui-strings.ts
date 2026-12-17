@@ -86,6 +86,7 @@ const primary = {
   // visualizer tool: drop well, statuses, more options, paywall moments, closing
   toolDropTitle: "Drop a song here",
   toolDropFormats: "MP3, WAV, M4A or FLAC — decoded on your device, never uploaded.",
+  toolExample: "Try the sample track",
   toolStatusEmpty: "Choose an audio file to see your song move on the canvas.",
   toolStatusReady: "Ready — {name}, {duration}. Press Play and the {style} style moves with your song.",
   toolStatusPlaying: "Playing live — {style}. Press Pause anytime, or record straight from the preview.",
