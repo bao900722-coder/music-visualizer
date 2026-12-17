@@ -1022,6 +1022,8 @@
   "ogImage": "/images/creator-exporting-video.png",
   "brandLogo": "/brand/logo.svg",
   "footerNote": "Music Visualizer is an independent site run by its owner. Your audio never leaves your device, and every video export is watermark-free.",
+  "contactEmail": "hello@visualizer.yizuolab.com",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "accounts_missing",
     "deferred": [
@@ -1029,6 +1031,7 @@
     ]
   },
   "analyticsTags": {
-    "ga4": "G-CVB57JYT2N"
+    "ga4": "G-CVB57JYT2N",
+    "gtm": "GTM-KHBGLL7K"
   }
 }
