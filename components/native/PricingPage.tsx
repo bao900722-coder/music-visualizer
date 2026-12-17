@@ -99,11 +99,11 @@ export default function PricingPage({ content }: NativeRouteProps) {
       <main id="main">
         <PriceView />
         <div className="ss-doc ss-doc-pricing">
-          <PageIntro h1={content.h1} lede={inline(content.heroText ?? "")} />
+          <PageIntro h1={content.h1} />
           {sections.map((sec) => {
             if (sec.id === "plans") {
               return (
-                <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>
+                <Section key={sec.id} id={sec.id} title={sec.title}>
                   <Plans periods={{ month: t.billingMonthly, year: t.billingYearly, label: t.billingPeriodLabel }}>
                     {card("Free")}
                     {card("Release Pass")}
@@ -112,6 +112,8 @@ export default function PricingPage({ content }: NativeRouteProps) {
                     {card("Plus yearly", "year", true)}
                     {card("Pro yearly", "year")}
                   </Plans>
+                  <p className="ss-lede lead">{inline(content.heroText ?? "")}</p>
+                  <p>{inline(sec.body)}</p>
                   <p className="ss-plan-terms">
                     Already subscribed?{" "}
                     <a href="/api/pay/portal" data-shipsite-billing-portal>

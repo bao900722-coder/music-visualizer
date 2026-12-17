@@ -34,7 +34,7 @@
         },
         {
           "title": "Pro yearly",
-          "body": "$15.83 per month, billed $190 a year — 17% below the regular monthly rate ($19 a month is $228 a year)."
+          "body": "$15.83 per month, billed $190 a year. You pay once at checkout, and a year from that date the plan renews at the same $190 unless you cancel first."
         },
         {
           "title": "Release Pass",
@@ -140,11 +140,11 @@
   "faq": [
     {
       "question": "When am I charged?",
-      "answer": "Monthly and yearly plans charge at checkout and renew on the same date each period. The Release Pass is a one-time $5 payment for 7 days of use; nothing renews after it ends."
+      "answer": "Monthly and yearly plans charge at checkout and renew on the same date each period. The Release Pass charges once, at checkout; nothing renews after it ends."
     },
     {
       "question": "How do I cancel?",
-      "answer": "Cancellation works to a date, not to a moment: the plan and its export allowance keep running until the period you already paid for ends, and nothing is charged after that. Example: you start Plus on 3 March and cancel on 20 March — the plan and its 120 exports run until 3 April, and your card is not charged again. The Release Pass needs no cancelling: it ends by itself after its 7 days."
+      "answer": "Cancellation works to a date, not to a moment: the plan and its export allowance keep running until the period you already paid for ends, and nothing is charged after that. Example: you start Plus on 3 March and cancel on 20 March — the plan and its 120 exports run until 3 April, and your card is not charged again. The Release Pass needs no cancelling: it ends on its own once the days you paid for are over."
     },
     {
       "question": "Do I get a refund?",
@@ -152,7 +152,7 @@
     },
     {
       "question": "What happens when my exports run out?",
-      "answer": "The monthly count resets at the start of your next billing period. If you need more before then, the Pro plan carries a larger allowance, or the Release Pass adds 10 exports per month for 7 days."
+      "answer": "The monthly count resets at the start of your next billing period. If you need more before then, the Pro plan carries a larger allowance, or the Release Pass covers a short push around a release."
     },
     {
       "question": "Can I export without paying at all?",

@@ -622,6 +622,11 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
 
 /* ---------- pricing page ---------- */
 .ss-doc-pricing { max-width: 1160px; }
+/* At desktop width the plan cards sit side by side in one row, so every
+   price is on the first screen; narrower widths keep the kit's auto-fit. */
+@media (min-width: 72rem) {
+  .ss-doc-pricing .ss-plans { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 .ss-th-label { color: var(--muted); font-size: 13px; font-weight: 500; }
 .ss-table-plans tbody td { color: var(--text); }
 .ss-table-plans tbody th { color: var(--muted); font-weight: 500; }
