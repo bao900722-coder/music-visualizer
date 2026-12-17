@@ -36,6 +36,7 @@
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
+import { track } from "@/lib/shipsite-events";
 
 export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
 
@@ -247,6 +248,10 @@ export function OfferCard({ moment = "result", offer: source, title, bullets, wo
   const offer = checkoutOffer(source);
   const mine = useMomentSlot(moment, marks.experiment, !!offer && !!title?.trim());
   const titleId = useTitleId();
+  // The card shows a price: one price_view for the funnel record (A24).
+  useEffect(() => {
+    if (mine && offer) track("price_view", { where: `offer:${moment}` });
+  }, [mine, offer, moment]);
   if (!mine || !offer) return null;
   const shown = bullets.map((line) => line.trim()).filter(Boolean).slice(0, 3);
   return (
@@ -383,6 +388,10 @@ export function LimitCard({ offer: source, title, limit, freeLabel, paidLabel, u
   const mine = useMomentSlot("limit", marks.experiment, !!offer && !!title?.trim()
     && allowanceIsComparable(limit) && (limit.paid !== null || !!unlimitedLabel?.trim()));
   const titleId = useTitleId();
+  // The card shows a price: one price_view for the funnel record (A24).
+  useEffect(() => {
+    if (mine && offer) track("price_view", { where: "limit" });
+  }, [mine, offer]);
   if (!mine || !offer) return null;
   const say = formatValue ?? ((value: number) => formatAllowance(value, limit.unit, lang));
   return (

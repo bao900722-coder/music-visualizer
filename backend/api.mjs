@@ -10,6 +10,7 @@ import { PLAN_LIMITS, PLAN_PRICES, tierAllowance, periodNow, nextPeriodStart, up
 
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
 const SESSION_COOKIE = "shipsite_session";
+const SESSION_HINT_COOKIE = "shipsite_session_hint";
 const VISITOR_COOKIE = "mvz_visitor";
 const STATE_COOKIE = "mvz_oauth_state";
 const EXPORTS_PER_MINUTE = 60;
@@ -165,7 +166,7 @@ async function handleGoogleCallback(request, env) {
     await env.DB.prepare("INSERT INTO shipsite_sessions (id, token_hash, user_sub, user_email, expires_at, created_at) VALUES (?, ?, ?, ?, ?, ?)").bind(randomHex(8), await sha256Hex(token), sub, email, expires, Date.now()).run();
     return new Response(null, {
       status: 302,
-      headers: { Location: `${url.origin}${nextPath}`, "Set-Cookie": `${SESSION_COOKIE}=${token}; Max-Age=2592000; Path=/; HttpOnly;${isSecure(request) ? " Secure;" : ""} SameSite=Lax` },
+      headers: { Location: `${url.origin}${nextPath}`, "Set-Cookie": [`${SESSION_COOKIE}=${token}; Max-Age=2592000; Path=/; HttpOnly;${isSecure(request) ? " Secure;" : ""} SameSite=Lax`, `${SESSION_HINT_COOKIE}=1; Max-Age=2592000; Path=/;${isSecure(request) ? " Secure;" : ""} SameSite=Lax`] },
     });
   } catch {
     return oauthFailure(request);
@@ -174,7 +175,15 @@ async function handleGoogleCallback(request, env) {
 
 async function handleAuthMe(request, env) {
   const user = await currentUser(env, request);
-  return json({ signed_in: Boolean(user), email: user?.email ?? null, tier: user?.tier || "free" });
+  if (!user) return json({ signedIn: false, signed_in: false }, 401, { "Cache-Control": "no-store, private" });
+  // Signed-in shape AccountArea reads: signedIn, user, plan, subscription.
+  // The readable hint cookie is refreshed here too, so a session that lost
+  // its hint (e.g. signed in before it existed) self-heals on this call.
+  return json(
+    { signedIn: true, signed_in: true, email: user.email ?? null, tier: user.tier || "free", plan: user.tier || "free", subscription: (user.tier || "free") !== "free", user: { email: user.email ?? null, name: user.name ?? null, picture: user.picture ?? null } },
+    200,
+    { "Cache-Control": "no-store, private", "Set-Cookie": `${SESSION_HINT_COOKIE}=1; Max-Age=2592000; Path=/;${isSecure(request) ? " Secure;" : ""} SameSite=Lax` }
+  );
 }
 
 async function handleLogout(request, env) {
@@ -182,7 +191,7 @@ async function handleLogout(request, env) {
   if (token && env.DB) {
     try { await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?").bind(await sha256Hex(token)).run(); } catch { /* best effort */ }
   }
-  return json({ ok: true }, 200, { "Set-Cookie": `${SESSION_COOKIE}=; Max-Age=0; Path=/; HttpOnly;${isSecure(request) ? " Secure;" : ""} SameSite=Lax` });
+  return json({ ok: true }, 200, { "Set-Cookie": [`${SESSION_COOKIE}=; Max-Age=0; Path=/; HttpOnly;${isSecure(request) ? " Secure;" : ""} SameSite=Lax`, `${SESSION_HINT_COOKIE}=; Max-Age=0; Path=/;${isSecure(request) ? " Secure;" : ""} SameSite=Lax`] });
 }
 
 // ---------------------------------------------------------------- pay
