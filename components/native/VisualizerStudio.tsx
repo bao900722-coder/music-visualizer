@@ -28,6 +28,11 @@ const DIMENSIONS: Record<"1080p" | "720p", Record<Shape, [number, number]>> = {
   "720p": { landscape: [1280, 720], vertical: [720, 1280], square: [720, 720] },
 };
 
+// A real, beat-driven track visitors can try the tool with without having a
+// file at hand: "Delusion 32" by Jason Shaw (audionautix.com), CC BY 3.0,
+// served from public/audio/. Credited beside the button that loads it.
+const EXAMPLE_URL = "/audio/sample-delusion32.mp3";
+
 function pickMime(): string | null {
   const candidates = [
     // A muxer that says "mp4" but silently drops the audio track (headless
@@ -260,6 +265,19 @@ export default function VisualizerStudio({
     setDuration(0);
     setPhase("ready");
   }, []);
+
+  // Loads the site's own CC BY sample into the same pipeline a picked file
+  // takes, so the tool shows a real result to a visitor who arrived empty-handed.
+  const loadExample = useCallback(async () => {
+    try {
+      const res = await fetch(EXAMPLE_URL);
+      if (!res.ok) return fail("decode_failed", t.toolErrorDecode);
+      const blob = await res.blob();
+      pickFile(new File([blob], "Delusion 32 (sample).mp3", { type: "audio/mpeg" }));
+    } catch {
+      fail("decode_failed", t.toolErrorDecode);
+    }
+  }, [fail, pickFile, t.toolErrorDecode]);
 
   const ensureGraph = useCallback(async (): Promise<boolean> => {
     const a = audioRef.current;
@@ -557,6 +575,18 @@ export default function VisualizerStudio({
               <button type="button" ref={chooseRef} className="ss-choose" onClick={() => fileInputRef.current?.click()}>
                 {file ? t.toolReplace : t.toolChooseFile}
               </button>
+              <div className="ss-example-row">
+                <button type="button" className="ss-example" data-shipsite-example data-shipsite-sample onClick={() => void loadExample()}>
+                  {t.toolExample}
+                </button>
+                <span className="ss-example-credit" data-shipsite-example-credit>
+                  Sample:{" "}
+                  <a href="https://commons.wikimedia.org/wiki/File:Audionautix-com-ccby-delusion32.mp3" target="_blank" rel="noopener noreferrer">“Delusion 32”</a>
+                  {" "}by{" "}
+                  <a href="https://audionautix.com" target="_blank" rel="noopener noreferrer">Jason Shaw</a>,{" "}
+                  <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>
+                </span>
+              </div>
             </div>
             <div className="ss-field">
               <label className="ss-field-label" htmlFor="mvz-style">{t.toolStyleLabel}</label>

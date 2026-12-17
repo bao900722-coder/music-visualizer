@@ -313,6 +313,35 @@ async function handleExports(request, env) {
   );
 }
 
+const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
+
+function eventAck() {
+  return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+}
+
+async function handleEvents(request, env) {
+  if (request.method === "GET" || !env.DB) return eventAck();
+  let body;
+  try { body = await request.json(); } catch { return eventAck(); }
+  const name = typeof body?.name === "string" ? body.name : "";
+  if (!EVENT_NAME.test(name)) return eventAck();
+  const path = typeof body?.path === "string" && body.path.length <= 512 ? body.path : "/";
+  const sid = typeof body?.sid === "string" && body.sid.length <= 64 ? body.sid : "";
+  let props = body?.props;
+  if (!props || typeof props !== "object" || Array.isArray(props)) props = {};
+  let propsJson;
+  try { propsJson = JSON.stringify(props).slice(0, 2000); } catch { propsJson = "{}"; }
+  const probe = props.probe === 1 || props.probe === true ? 1 : 0;
+  try {
+    await env.DB.prepare(
+      "INSERT INTO site_events (name, path, props, sid, probe, at, received_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+    ).bind(name, path, propsJson, sid, probe, new Date().toISOString(), Date.now()).run();
+  } catch (err) {
+    console.error("event_store_failed", name, err && err.message);
+  }
+  return eventAck();
+}
+
 async function handleContact(request, env) {
   if (!env.DB) return json({ error: "database_unavailable" }, 503);
   const { key } = await visitorKey(request);
@@ -351,8 +380,12 @@ export async function handleApi(request, env, ctx) {
     if (path === "/api/exports" && method === "POST") return await handleExports(request, env);
     if (path === "/api/_site/contact" && method === "POST") return await handleContact(request, env);
     // The measurement kit's one aggregate endpoint: {name, path, props, sid}, empty sid
-    // allowed (aggregate mode). Nothing is stored or linked; identifiers never kept.
-    if (path === "/api/_site/events" && (method === "POST" || method === "GET")) return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+    // allowed (aggregate mode). Owner 2026-12 (conversion check step 1, measurement
+    // truth): the "visit" step is recorded server-side, so every event is stored in D1.
+    // An automated browser's events carry probe: 1 — kept for QA, never counted as
+    // visits. Storage is best effort: the kit never reads the response, so a full or
+    // missing database still answers 204.
+    if (path === "/api/_site/events" && (method === "POST" || method === "GET")) return await handleEvents(request, env);
     return json({ error: "not_found" }, 404);
   } catch (err) {
     console.error("api_error", path, err && err.message);

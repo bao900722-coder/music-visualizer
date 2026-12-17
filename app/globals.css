@@ -524,6 +524,14 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
 .ss-drop { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 24px; }
 .ss-drop strong { font-family: var(--font-display); font-size: 18px; line-height: 1.3; }
 .ss-drop-hint { color: var(--muted); font-size: 14px; max-width: 46ch; }
+.ss-example-row { display: flex; align-items: baseline; gap: 8px 12px; flex-wrap: wrap; margin-top: 2px; }
+.ss-example {
+  background: none; border: none; padding: 0; cursor: pointer;
+  color: var(--accent); font: inherit; font-size: 14px; font-weight: 600;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.ss-example-credit { color: var(--muted); font-size: 12px; }
+.ss-example-credit a { color: inherit; }
 .file-chip {
   display: inline-flex; align-items: center; gap: 8px; max-width: 100%;
   background: var(--surface-deep); border: 1px solid var(--line); border-radius: 999px;
