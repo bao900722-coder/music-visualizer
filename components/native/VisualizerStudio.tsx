@@ -17,6 +17,8 @@ import type { ChangeEvent } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 import { formatMessage } from "@/lib/ui-strings";
 import { LimitCard, OfferCard, PaywallMoments, type PaywallOffer } from "@/components/Paywall";
+import { mayReport, trackSeen } from "@/lib/shipsite-events";
+import { accountNow } from "@/components/AccountArea";
 
 type Phase = "idle" | "ready" | "playing" | "recording" | "done";
 type Shape = "landscape" | "vertical" | "square";
@@ -239,14 +241,30 @@ export default function VisualizerStudio({
     href: "/api/pay/checkout?plan=release-pass",
   };
 
+  // Funnel measurement (exp-20261217-measure-trust): this tool reports its own
+  // task steps — its root carries data-shipsite-manual-tasks, so the kit's
+  // automatic state watcher stays out of the way. task_start when an audio
+  // file is chosen, task_complete on a successful export, task_error when a
+  // started run fails.
+  const taskOpenRef = useRef(false);
+  const taskStartedRef = useRef(false);
   const fail = useCallback((kind: ErrorKind, message: string) => {
+    if (mayReport() && taskOpenRef.current) {
+      taskOpenRef.current = false;
+      trackSeen("task_error", { reason: kind });
+    }
     setError({ kind, message });
   }, []);
 
-  const pickFile = useCallback((picked: File | undefined | null) => {
+  const pickFile = useCallback((picked: File | undefined | null, sample = false) => {
     if (!picked || !picked.size) return;
     setError(null);
     setQuotaHit(false);
+    if (mayReport() && !sample) {
+      taskOpenRef.current = true;
+      trackSeen("task_start", taskStartedRef.current ? { retry: true } : {});
+      taskStartedRef.current = true;
+    }
     setRemaining(null);
     setVideo((v) => {
       if (v) URL.revokeObjectURL(v.url);
@@ -272,7 +290,7 @@ export default function VisualizerStudio({
       const res = await fetch(EXAMPLE_URL);
       if (!res.ok) return fail("decode_failed", t.toolErrorDecode);
       const blob = await res.blob();
-      pickFile(new File([blob], "Delusion 32 (sample).mp3", { type: "audio/mpeg" }));
+      pickFile(new File([blob], "Delusion 32 (sample).mp3", { type: "audio/mpeg" }), true);
     } catch {
       fail("decode_failed", t.toolErrorDecode);
     }
@@ -368,6 +386,13 @@ export default function VisualizerStudio({
     const elapsed = recStartRef.current ? Math.max(1, Math.round((Date.now() - recStartRef.current) / 1000)) : 1;
     setVideo({ url, name: `${base}-visualizer.${ext}`, bytes: blob.size, ext, seconds: elapsed });
     setPhase("done");
+    if (mayReport()) {
+      taskOpenRef.current = false;
+      trackSeen("task_complete", {});
+      // The paid lane first runs (A24): a paying visitor's first successful export.
+      const account = accountNow();
+      if (account.status === "signed-in" && account.plan !== "free") trackSeen("first_paid_use", { plan: account.plan });
+    }
     logExport(ext);
   }, [fail, logExport, t.toolErrorRecord]);
 
@@ -535,6 +560,7 @@ export default function VisualizerStudio({
       className="ss-tool"
       data-capability="visualizer-studio"
       data-operation="tool-spec"
+      data-shipsite-manual-tasks="true"
       data-state={kitState}
       data-error={error ? error.kind : undefined}
       data-task-reason={error ? error.kind : undefined}
