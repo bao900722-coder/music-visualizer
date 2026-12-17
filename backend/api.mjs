@@ -474,27 +474,41 @@ async function handleExports(request, env) {
 
 const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
 
+/** The Worker's own purchase and checkout rows (owner-accounts.md, "Events"):
+ * only the Worker's code writes them straight into shipsite_events with an
+ * "evs_" id, so the browser's event route refuses these names with a 400. */
+const SERVER_EVENT_NAMES = new Set([
+  "purchase", "refund", "paid_task", "checkout_started", "checkout_completed",
+]);
+const EVENTS_PER_HOUR = 240;
+
 function eventAck() {
   return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
 }
 
 async function handleEvents(request, env) {
   if (request.method === "GET" || !env.DB) return eventAck();
+  const { key } = await visitorKey(request);
+  const fresh = !cookieValue(request, VISITOR_COOKIE);
+  const headers = fresh ? { "Set-Cookie": visitorCookie(request) } : {};
+  const allowed = await rateLimit(env.DB, `events:${key}`, EVENTS_PER_HOUR, 3600_000);
+  if (!allowed) return json({ error: "rate_limited" }, 429, headers);
   let body;
-  try { body = await request.json(); } catch { return eventAck(); }
+  try { body = await request.json(); } catch { return json({ error: "invalid_event" }, 400, headers); }
   const name = typeof body?.name === "string" ? body.name : "";
-  if (!EVENT_NAME.test(name)) return eventAck();
+  if (SERVER_EVENT_NAMES.has(name)) return json({ error: "server_event_only" }, 400, headers);
+  if (!EVENT_NAME.test(name)) return json({ error: "invalid_event" }, 400, headers);
   const path = typeof body?.path === "string" && body.path.length <= 512 ? body.path : "/";
   const sid = typeof body?.sid === "string" && body.sid.length <= 64 ? body.sid : "";
   let props = body?.props;
   if (!props || typeof props !== "object" || Array.isArray(props)) props = {};
   let propsJson;
   try { propsJson = JSON.stringify(props).slice(0, 2000); } catch { propsJson = "{}"; }
-  const probe = props.probe === 1 || props.probe === true ? 1 : 0;
+  const id = `evt_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
   try {
     await env.DB.prepare(
-      "INSERT INTO site_events (name, path, props, sid, probe, at, received_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
-    ).bind(name, path, propsJson, sid, probe, new Date().toISOString(), Date.now()).run();
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
+    ).bind(id, name, path, propsJson, new Date().toISOString(), sid).run();
   } catch (err) {
     console.error("event_store_failed", name, err && err.message);
   }

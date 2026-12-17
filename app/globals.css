@@ -591,10 +591,10 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
 .ss-table td { color: var(--muted); }
 
 /* ---------- inner pages: intro and document column ---------- */
-.ss-pageintro { max-width: 900px; margin-inline: auto; padding-block: clamp(30px, 5vw, 56px) 10px; }
+.ss-pageintro { max-width: 900px; margin-inline: auto; padding-block: clamp(30px, 5vw, 56px) var(--ss-section); }
 .ss-pageintro h1 { font-size: clamp(30px, 4.5vw, 42px); margin: 0 0 12px; }
 .ss-pageintro .ss-lede { margin: 0; }
-.ss-doc { max-width: 780px; margin-inline: auto; padding-block: 4px clamp(36px, 6vw, 72px); }
+.ss-doc { max-width: 780px; margin-inline: auto; padding-block: 0 clamp(36px, 6vw, 72px); }
 
 @media (max-width: 900px) {
   .mvz-body { grid-template-columns: 1fr; }
