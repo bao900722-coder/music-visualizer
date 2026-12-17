@@ -204,11 +204,25 @@ function hasPaymentKeys(env) {
   return Boolean((env.PAYMENT_MERCHANT_ID && env.PAYMENT_PRIVATE_KEY) || (env.PAYMENT_TEST_MERCHANT_ID && env.PAYMENT_TEST_PRIVATE_KEY));
 }
 
+// Product ids the backend checkout charges with, set per environment by the Waffo
+// setup step (backend/setup-waffo.mjs): {"release_pass":"PROD_...","plus":"...","pro":"..."}.
+function waffoProducts(env) {
+  if (!env.WAFFO_PRODUCTS) return {};
+  try {
+    const parsed = JSON.parse(env.WAFFO_PRODUCTS);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    return Object.fromEntries(Object.entries(parsed).filter(([k, v]) => typeof v === "string" && v));
+  } catch {
+    return {};
+  }
+}
+
 function handleCheckout(request, env) {
   if (isCrawler(request)) return json({ error: "crawler_blocked" }, 403);
   if (!hasPaymentKeys(env)) return json({ error: "payment_not_connected" }, 503);
-  // This site's pricing contract pauses public sales (publicSalesAllowed=false): the
-  // owner re-opens them before any checkout is wired to a store product.
+  if (Object.keys(waffoProducts(env)).length === 0) return json({ error: "payment_not_connected" }, 503);
+  // Payments are wired to this site's own Waffo store products; the pricing contract
+  // still pauses public sales (publicSalesAllowed=false), so no session is opened.
   return json({ error: "sales_paused" }, 503);
 }
 
@@ -224,7 +238,8 @@ function handlePayStatus(env) {
     keysBound: bound,
     mode: bound ? (env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test") : null,
     project: env.SHIPSITE_PROJECT_ID || null,
-    products: {},
+    store: env.WAFFO_STORE_ID || null,
+    products: waffoProducts(env),
   });
 }
 
