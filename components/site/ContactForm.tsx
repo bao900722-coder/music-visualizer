@@ -40,7 +40,7 @@ export default function ContactForm({ ui }: { ui: UiStrings }) {
       const res = await fetch("/api/_site/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message, email, name: name || undefined }),
+        body: JSON.stringify({ message, email, name, path: window.location.pathname }),
       });
       if (res.ok) {
         setStatus("ok");

@@ -353,9 +353,17 @@ async function handleContact(request, env) {
   try { body = await request.json(); } catch { return json({ error: "invalid_message" }, 400, headers); }
   const message = typeof body?.message === "string" ? body.message.trim() : "";
   const email = typeof body?.email === "string" ? body.email.trim() : "";
+  const name = typeof body?.name === "string" ? body.name.trim().slice(0, 200) : "";
   if (!message || message.length > 10_000) return json({ error: "invalid_message" }, 400, headers);
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "invalid_email" }, 400, headers);
-  await env.DB.prepare("INSERT INTO shipsite_contact_messages (message, email, created_at) VALUES (?, ?, ?)").bind(message, email, Date.now()).run();
+  // Studio inbox contract (owner-accounts.md): id "msg_" + 16 lowercase hex, the page
+  // the message was sent from, payload JSON, created_at an ISO time.
+  const page = typeof body?.path === "string" && body.path.startsWith("/") && body.path.length <= 512 ? body.path : "/contact/";
+  const id = "msg_" + Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("");
+  const payload = JSON.stringify({ name, email, message });
+  await env.DB.prepare(
+    "INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)",
+  ).bind(id, page, payload, new Date().toISOString()).run();
   return json({ ok: true, stored: true }, 200, headers);
 }
 
