@@ -1,6 +1,18 @@
 // The pricing contract's tier limits in one place (read_plan("pricing.md") §4).
 // GET /api/pay/plan's "plans", the export counter and the free-limit guard all read
 // these, so the pricing page, the checkout and the Worker enforce the same numbers.
+// Tier ids are the approved contract's hyphenated ids: release-pass, plus,
+// plus-annual, pro, pro-annual.
+const PLUS_LIMITS = {
+  monthly_exports: 120,
+  max_resolution: "4k",
+  max_fps: 30,
+  styles: 24,
+  watermark: false,
+  commercial_license: true,
+  presets: true,
+};
+
 export const PLAN_LIMITS = {
   free: {
     monthly_exports: 30,
@@ -11,15 +23,8 @@ export const PLAN_LIMITS = {
     sign_up_required: false,
     commercial_license: false,
   },
-  plus: {
-    monthly_exports: 120,
-    max_resolution: "4k",
-    max_fps: 30,
-    styles: 24,
-    watermark: false,
-    commercial_license: true,
-    presets: true,
-  },
+  plus: PLUS_LIMITS,
+  "plus-annual": { ...PLUS_LIMITS, yearly: true },
   pro: {
     monthly_exports: 400,
     max_resolution: "4k",
@@ -31,8 +36,20 @@ export const PLAN_LIMITS = {
     brand_kit: true,
     batch_export_max: 10,
   },
-  release_pass: {
+  "pro-annual": {
     monthly_exports: 400,
+    max_resolution: "4k",
+    max_fps: 60,
+    styles: 24,
+    watermark: false,
+    commercial_license: true,
+    presets: true,
+    brand_kit: true,
+    batch_export_max: 10,
+    yearly: true,
+  },
+  "release-pass": {
+    monthly_exports: 10,
     max_resolution: "4k",
     max_fps: 60,
     styles: 24,
@@ -46,8 +63,9 @@ export const PLAN_LIMITS = {
   },
 };
 
-// The pricing contract's prices in USD (Release Pass is one-time; others per month).
-export const PLAN_PRICES = { free: 0, plus: 9, pro: 19, release_pass: 5 };
+// The pricing contract's prices in USD (Release Pass is one-time; the annual
+// tiers bill yearly: Plus $90/yr, Pro $190/yr — ten times the monthly rate).
+export const PLAN_PRICES = { free: 0, plus: 9, "plus-annual": 90, pro: 19, "pro-annual": 190, "release-pass": 5 };
 
 export function tierAllowance(tier) {
   return PLAN_LIMITS[tier]?.monthly_exports ?? PLAN_LIMITS.free.monthly_exports;

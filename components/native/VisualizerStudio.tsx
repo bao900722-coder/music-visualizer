@@ -234,10 +234,10 @@ export default function VisualizerStudio({
   // of Pro. The cards take it as data, never a typed price.
   const OFFER: PaywallOffer = {
     id: "release-pass",
-    tierId: "release_pass",
+    tierId: "release-pass",
     button: t.offerReleaseButton,
     terms: t.offerReleaseTerms,
-    href: "/api/pay/checkout?plan=release_pass",
+    href: "/api/pay/checkout?plan=release-pass",
   };
 
   const fail = useCallback((kind: ErrorKind, message: string) => {

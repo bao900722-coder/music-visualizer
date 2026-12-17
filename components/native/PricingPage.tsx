@@ -47,13 +47,13 @@ function PlanFromItem({ item, billing, featured }: { item: PlanItem; billing?: "
       action={
         tierId ? (
           <a
-            className="ss-secondary ss-plan-buy"
+            className="ss-primary ss-plan-buy"
             href={`/api/pay/checkout?plan=${tierId}`}
             data-shipsite-checkout
             data-product={tierId}
             rel="nofollow"
           >
-            {tierId === "release_pass" ? "Get the pass" : "Choose " + item.title}
+            {tierId === "release-pass" ? "Get the pass" : "Choose " + item.title}
           </a>
         ) : undefined
       }
@@ -61,13 +61,15 @@ function PlanFromItem({ item, billing, featured }: { item: PlanItem; billing?: "
   );
 }
 
-/** Selling tier ids the Worker's checkout charges with: one per paid plan card. */
+/** Selling tier ids the Worker's checkout charges with: one per paid plan card.
+ * Ids are the approved pricing contract's (read_plan("pricing.md") §3): the
+ * yearly cards buy plus-annual / pro-annual, the pass buys release-pass. */
 const TIER_IDS: Record<string, string> = {
-  "Release Pass": "release_pass",
+  "Release Pass": "release-pass",
   "Plus": "plus",
   "Pro": "pro",
-  "Plus yearly": "plus_yearly",
-  "Pro yearly": "pro_yearly",
+  "Plus yearly": "plus-annual",
+  "Pro yearly": "pro-annual",
 };
 
 /**
@@ -110,6 +112,13 @@ export default function PricingPage({ content }: NativeRouteProps) {
                     {card("Plus yearly", "year", true)}
                     {card("Pro yearly", "year")}
                   </Plans>
+                  <p className="ss-plan-terms">
+                    Already subscribed?{" "}
+                    <a href="/api/pay/portal" data-shipsite-billing-portal>
+                      Manage or cancel your plan
+                    </a>{" "}
+                    — sign in with the Google account you paid with and follow the cancellation steps. Your plan stays active until the end of the period you paid for.
+                  </p>
                 </Section>
               );
             }

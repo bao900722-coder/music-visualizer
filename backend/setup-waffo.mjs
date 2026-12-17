@@ -17,9 +17,13 @@ if (!merchantId || !privateKey || !storeId || !projectId) {
   process.exit(2);
 }
 
+// Tier ids are the approved pricing contract's (read_plan("pricing.md") §3):
+// release-pass, plus, plus-annual, pro, pro-annual. Products made earlier under
+// the legacy ids (release_pass, plus_yearly, pro_yearly) keep their price; new
+// ids get their own products tagged with the contract tier id in metadata.
 const TIERS = [
   {
-    tier: "release_pass",
+    tier: "release-pass",
     kind: "onetime",
     name: "Release Pass",
     description: "One-time $5 pass for 7 days of full Music Visualizer exports.",
@@ -34,20 +38,12 @@ const TIERS = [
     price: "9.00",
   },
   {
-    tier: "plus_yearly",
+    tier: "plus-annual",
     kind: "subscription",
     billingPeriod: "yearly",
-    name: "Plus Yearly",
-    description: "Music Visualizer Plus, $90 per year (17% below the monthly rate).",
+    name: "Plus Annual",
+    description: "Music Visualizer Plus, $90 per year (two months free).",
     price: "90.00",
-  },
-  {
-    tier: "pro_yearly",
-    kind: "subscription",
-    billingPeriod: "yearly",
-    name: "Pro Yearly",
-    description: "Music Visualizer Pro, $190 per year (17% below the monthly rate).",
-    price: "190.00",
   },
   {
     tier: "pro",
@@ -56,6 +52,14 @@ const TIERS = [
     name: "Pro",
     description: "Music Visualizer Pro, $19 per month.",
     price: "19.00",
+  },
+  {
+    tier: "pro-annual",
+    kind: "subscription",
+    billingPeriod: "yearly",
+    name: "Pro Annual",
+    description: "Music Visualizer Pro, $190 per year (two months free).",
+    price: "190.00",
   },
 ];
 

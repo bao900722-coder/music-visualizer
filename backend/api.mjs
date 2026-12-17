@@ -103,8 +103,13 @@ async function handleGoogleStart(request, env) {
     if (wantsHtml(request)) return Response.redirect(back.toString(), 302);
     return json({ error: "google_auth_not_configured" }, 409);
   }
-  const origin = new URL(request.url).origin;
+  const url = new URL(request.url);
+  const origin = url.origin;
   const state = randomHex(16);
+  // Where the visitor goes after signing in (e.g. the checkout they were on their
+  // way to). Only same-site paths, so the cookie can never send them elsewhere.
+  const nextParam = url.searchParams.get("next") || "";
+  const next = nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : "/";
   const authorize = new URL("https://accounts.google.com/o/oauth2/v2/auth");
   authorize.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
   authorize.searchParams.set("redirect_uri", `${origin}/api/auth/google/callback`);
@@ -114,7 +119,7 @@ async function handleGoogleStart(request, env) {
   authorize.searchParams.set("prompt", "select_account");
   return new Response(null, {
     status: 302,
-    headers: { Location: authorize.toString(), "Set-Cookie": `${STATE_COOKIE}=${state}; Max-Age=600; Path=/; HttpOnly;${isSecure(request) ? " Secure;" : ""} SameSite=Lax` },
+    headers: { Location: authorize.toString(), "Set-Cookie": `${STATE_COOKIE}=${state}|${encodeURIComponent(next)}; Max-Age=600; Path=/; HttpOnly;${isSecure(request) ? " Secure;" : ""} SameSite=Lax` },
   });
 }
 
@@ -128,8 +133,13 @@ function oauthFailure(request) {
 async function handleGoogleCallback(request, env) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
+  const stateCookie = cookieValue(request, STATE_COOKIE);
+  const pipe = stateCookie.indexOf("|");
+  const cookieState = pipe >= 0 ? stateCookie.slice(0, pipe) : stateCookie;
   if (!code || !env.DB || !env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return oauthFailure(request);
-  if (url.searchParams.get("state") !== cookieValue(request, STATE_COOKIE)) return oauthFailure(request);
+  if (url.searchParams.get("state") !== cookieState) return oauthFailure(request);
+  const rawNext = pipe >= 0 ? decodeURIComponent(stateCookie.slice(pipe + 1)) : "/";
+  const nextPath = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/";
   try {
     const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
       method: "POST",
@@ -155,7 +165,7 @@ async function handleGoogleCallback(request, env) {
     await env.DB.prepare("INSERT INTO shipsite_sessions (id, token_hash, user_sub, user_email, expires_at, created_at) VALUES (?, ?, ?, ?, ?, ?)").bind(randomHex(8), await sha256Hex(token), sub, email, expires, Date.now()).run();
     return new Response(null, {
       status: 302,
-      headers: { Location: `${url.origin}/`, "Set-Cookie": `${SESSION_COOKIE}=${token}; Max-Age=2592000; Path=/; HttpOnly;${isSecure(request) ? " Secure;" : ""} SameSite=Lax` },
+      headers: { Location: `${url.origin}${nextPath}`, "Set-Cookie": `${SESSION_COOKIE}=${token}; Max-Age=2592000; Path=/; HttpOnly;${isSecure(request) ? " Secure;" : ""} SameSite=Lax` },
     });
   } catch {
     return oauthFailure(request);
@@ -217,19 +227,140 @@ function waffoProducts(env) {
   }
 }
 
-function handleCheckout(request, env) {
-  if (isCrawler(request)) return json({ error: "crawler_blocked" }, 403);
-  if (!hasPaymentKeys(env)) return json({ error: "payment_not_connected" }, 503);
-  if (Object.keys(waffoProducts(env)).length === 0) return json({ error: "payment_not_connected" }, 503);
-  // Payments are wired to this site's own Waffo store products; the pricing contract
-  // still pauses public sales (publicSalesAllowed=false), so no session is opened.
-  return json({ error: "sales_paused" }, 503);
+// The contract tier ids checkout accepts (read_plan("pricing.md") §3): release-pass,
+// plus, plus-annual, pro, pro-annual. Free needs no checkout. The legacy underscore
+// ids stay as aliases so a link printed earlier still buys the same plan.
+const CHECKOUT_TIERS = {
+  "release-pass": "release-pass",
+  "plus": "plus",
+  "plus-annual": "plus-annual",
+  "pro": "pro",
+  "pro-annual": "pro-annual",
+  "release_pass": "release-pass",
+  "plus_yearly": "plus-annual",
+  "pro_yearly": "pro-annual",
+};
+
+// The keys the checkout charges with, chosen by the environment this Worker runs in
+// (never by which keys it happens to find): production charges real buyers with the
+// live PAYMENT_* keys, the preview takes test payments with PAYMENT_TEST_*.
+function waffoKeys(env) {
+  const live = env.SHIPSITE_ENVIRONMENT === "production";
+  return {
+    merchant: live ? env.PAYMENT_MERCHANT_ID : env.PAYMENT_TEST_MERCHANT_ID,
+    key: (live ? env.PAYMENT_PRIVATE_KEY : env.PAYMENT_TEST_PRIVATE_KEY || env.PAYMENT_PRIVATE_KEY || "").replace(/\\n/g, "\n"),
+  };
 }
 
-function handlePortal(request, env) {
-  if (isCrawler(request)) return json({ error: "crawler_blocked" }, 403);
-  if (!hasPaymentKeys(env)) return json({ error: "payment_not_connected" }, 503);
-  return json({ error: "sales_paused" }, 503);
+// Waffo's merchant signature over `POST\n<path>\n<timestamp>\n<sha256(body, base64)>`.
+async function waffoSign(env, path, timestamp, bodyStr) {
+  const { key } = waffoKeys(env);
+  const bodyHash = btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(bodyStr)))));
+  const canonical = `POST\n${path}\n${timestamp}\n${bodyHash}`;
+  const der = Uint8Array.from(atob(key.replace(/-----[A-Z ]*-----|\s+/g, "")), (c) => c.charCodeAt(0));
+  const pk = await crypto.subtle.importKey("pkcs8", der, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]);
+  return btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", pk, new TextEncoder().encode(canonical)))));
+}
+
+// Opens Waffo's hosted checkout session for the tier's own store product. The site's
+// project, tier and buyer ride in the metadata so the webhook can grant entitlement.
+async function waffoCreateSession(env, tier, user) {
+  const { merchant } = waffoKeys(env);
+  const productId = waffoProducts(env)[tier];
+  const path = "/v1/actions/checkout/create-session";
+  const base = { productId, productType: tier === "release-pass" ? "onetime" : "subscription", currency: "USD" };
+  const attempts = [
+    { ...base, metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID || "", shipsite_tier_id: tier, plan: tier, user_sub: user.sub || null, email: user.email || null } },
+    base,
+  ];
+  let lastErr = "";
+  for (const bodyObj of attempts) {
+    const body = JSON.stringify(bodyObj);
+    const timestamp = String(Math.floor(Date.now() / 1000));
+    let res;
+    try {
+      res = await fetch(`https://api.waffo.ai${path}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Merchant-Id": merchant, "X-Timestamp": timestamp, "X-Signature": await waffoSign(env, path, timestamp, body) },
+        body,
+      });
+    } catch (err) { lastErr = err && err.message; continue; }
+    const data = await res.json().catch(() => null);
+    if (res.ok && data) {
+      const checkoutUrl = data?.session?.checkoutUrl || data?.checkoutUrl || data?.session?.checkout_url || null;
+      if (checkoutUrl) return { checkoutUrl };
+      lastErr = `no checkoutUrl in response: ${JSON.stringify(data).slice(0, 300)}`;
+    } else {
+      lastErr = `waffo ${res.status}: ${JSON.stringify(data).slice(0, 300)}`;
+    }
+  }
+  throw new Error(lastErr || "waffo session failed");
+}
+
+function noticePage(title, bodyHtml, backHref, backLabel) {
+  return new Response(
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${title} — Music Visualizer</title><style>body{font-family:system-ui,sans-serif;line-height:1.6;max-width:36rem;margin:0 auto;padding:2rem 1.25rem;color:#17211c;background:#f6f8f7}h1{font-size:1.5rem;line-height:1.3}a{color:#0b5d3b}</style></head><body><h1>${title}</h1>${bodyHtml}<p><a href="${backHref}">${backLabel}</a></p></body></html>`,
+    { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } },
+  );
+}
+
+async function handleCheckout(request, env) {
+  const url = new URL(request.url);
+  const nav = wantsHtml(request);
+  const tier = CHECKOUT_TIERS[(url.searchParams.get("plan") || "").toLowerCase()];
+  if (!tier) {
+    if (nav) return Response.redirect(`${url.origin}/pricing/?checkout=plan_not_found`, 302);
+    return json({ error: "plan_not_found" }, 400);
+  }
+  const user = await currentUser(env, request);
+  if (!user) {
+    // A signed-out visitor who presses buy signs in first, then lands back on this
+    // checkout for the same plan (the Google round trip carries ?next=).
+    const back = `/api/pay/checkout?plan=${tier}`;
+    if (nav) return Response.redirect(`${url.origin}/api/auth/google/start?next=${encodeURIComponent(back)}`, 302);
+    return json({ error: "sign_in_required", sign_in_url: `/api/auth/google/start?next=${encodeURIComponent(back)}` }, 403);
+  }
+  const products = waffoProducts(env);
+  if (!hasPaymentKeys(env) || !products[tier]) {
+    // Payments are not ready yet: the pricing page says so in plain words.
+    if (nav) return Response.redirect(`${url.origin}/pricing/?checkout=payments_coming_soon`, 302);
+    return json({ error: "payment_not_connected" }, 503);
+  }
+  let session = null;
+  try { session = await waffoCreateSession(env, tier, user); } catch (err) { console.error("waffo_checkout_error", err && err.message); }
+  if (!session?.checkoutUrl) {
+    if (nav) return Response.redirect(`${url.origin}/pricing/?checkout=checkout_failed`, 302);
+    return json({ error: "checkout_failed" }, 502);
+  }
+  return Response.redirect(session.checkoutUrl, 302);
+}
+
+async function handlePortal(request, env) {
+  const url = new URL(request.url);
+  const nav = wantsHtml(request);
+  const user = await currentUser(env, request);
+  if (!user) {
+    if (nav) return Response.redirect(`${url.origin}/api/auth/google/start?next=${encodeURIComponent("/api/pay/portal")}`, 302);
+    return json({ error: "sign_in_required", sign_in_url: `/api/auth/google/start?next=${encodeURIComponent("/api/pay/portal")}` }, 403);
+  }
+  const tier = user.tier || "free";
+  if (tier === "free") {
+    // Nothing to manage yet: the pricing page is where a plan is chosen.
+    if (nav) return Response.redirect(`${url.origin}/pricing/`, 302);
+    return json({ tier, manage_url: "/pricing/" });
+  }
+  // Waffo has no customer-portal API, so this page says in plain words what the
+  // buyer's subscription is and exactly how to cancel or change it.
+  const price = PLAN_PRICES[tier] ?? null;
+  const period = tier.endsWith("-annual") ? "per year" : tier === "release-pass" ? "one-time (7 days of Pro)" : "per month";
+  const body = `<p>You are signed in as <strong>${escapeHtml(user.email || user.sub || "your account")}</strong>.</p>
+<p>Your plan: <strong>${escapeHtml(tier)}</strong>${price ? ` — $${price} ${period}` : ""}.</p>
+<p>To cancel or change your subscription, send us a message through the <a href="/contact/">contact form</a> (or reply to your payment receipt email) and say which plan to cancel. We cancel it with the payment platform within one business day and you keep access until the end of the period you paid for. A one-time pass needs no cancelling — it simply ends after 7 days.</p>`;
+  return noticePage("Manage your plan", body, "/pricing/", "Back to pricing");
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
 function handlePayStatus(env) {
@@ -247,9 +378,22 @@ async function handlePayReturn(request, env) {
   const url = new URL(request.url);
   const orderId = url.searchParams.get("order");
   if (!orderId) return Response.redirect(`${url.origin}/`, 302);
-  if (!env.DB) return json({ error: "database_unavailable" }, 503);
+  if (!env.DB) {
+    return noticePage("Almost there", "<p>Your payment is being confirmed. Give it a minute and reload the visualizer — your plan turns on as soon as the confirmation lands.</p>", "/", "Back to the visualizer");
+  }
   const order = await env.DB.prepare("SELECT id, plan, status FROM orders WHERE id = ?").bind(orderId).first();
   if (!order) return json({ error: "order_not_found" }, 404);
+  if (wantsHtml(request)) {
+    const paid = order.status === "paid";
+    return noticePage(
+      paid ? "You're all set" : "Payment processing",
+      paid
+        ? `<p>Your ${escapeHtml(order.plan)} plan is active. Export with everything unlocked now.</p>`
+        : `<p>We are confirming your payment — this usually takes a minute. Reload in a moment and your ${escapeHtml(order.plan)} plan turns on by itself.</p>`,
+      "/",
+      "Back to the visualizer",
+    );
+  }
   return json({ order_status: order.status, tier: order.plan, redirect: "/" });
 }
 

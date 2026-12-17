@@ -47,7 +47,7 @@ SHIPSITE_PROJECT_ID = "prj_a7548662-ccf"
 WAFFO_STORE_ID = "STO_7jtXaP8nnFqhkL4TJ60p4K"
 # Test price ids (test-version products in the same store, made by
 # backend/setup-waffo.mjs run with the PAYMENT_TEST_* key).
-WAFFO_PRODUCTS = '{"release_pass":"PROD_0FiWLPPIPywCeYQmt3oAIR","plus":"PROD_3XpuKR07cJlAfisIE5uESO","pro":"PROD_2Ug8jvbHVKORICgMlBzHpL"}'
+WAFFO_PRODUCTS = '{"release-pass":"PROD_0FiWLPPIPywCeYQmt3oAIR","plus":"PROD_3XpuKR07cJlAfisIE5uESO","plus-annual":"PROD_0s1PojtqwswwQsRdeQc5a7","pro":"PROD_2Ug8jvbHVKORICgMlBzHpL","pro-annual":"PROD_5B7pKB0BUXB0O8hQUZYthM"}'
 
 [[env.preview.d1_databases]]
 binding = "DB"
@@ -78,7 +78,7 @@ SHIPSITE_PROJECT_ID = "prj_a7548662-ccf"
 WAFFO_STORE_ID = "STO_7jtXaP8nnFqhkL4TJ60p4K"
 # Live price ids (prod-version products, made by backend/setup-waffo.mjs run with
 # the live PAYMENT_* key). Idempotent: reruns find and reuse, never duplicate.
-WAFFO_PRODUCTS = '{"release_pass":"PROD_6zUK0aPhLSrCCnbhj8CFSD","plus":"PROD_3Gw2anKOqbv09q9whHiDl2","pro":"PROD_1VYO8mutzfvtwDtiQI831E"}'
+WAFFO_PRODUCTS = '{"release-pass":"PROD_6zUK0aPhLSrCCnbhj8CFSD","plus":"PROD_3Gw2anKOqbv09q9whHiDl2","plus-annual":"PROD_3lYCpxjLLaxeb9sqte7YAF","pro":"PROD_1VYO8mutzfvtwDtiQI831E","pro-annual":"PROD_3lWMMFlXWAAafi7WhmrWrV"}'
 
 [[env.production.d1_databases]]
 binding = "DB"

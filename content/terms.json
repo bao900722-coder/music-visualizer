@@ -23,7 +23,7 @@
     {
       "id": "billing",
       "title": "Paid plans and billing",
-      "body": "Paid plans renew on the schedule shown on the pricing page until cancelled. Cancelling stops future charges and keeps the plan's allowance until the end of the paid period. Refunds follow the refund policy page. Prices are shown in US dollars; the payment provider may charge your card in your currency."
+      "body": "Paid plans renew on the schedule shown on the pricing page until cancelled. You cancel from the billing portal, linked on the pricing page as “Manage or cancel your plan”: sign in with the Google account you paid with and follow the cancellation steps. Cancelling stops future charges and keeps the plan's allowance until the end of the paid period. Refunds follow the refund policy page. Prices are shown in US dollars; the payment provider may charge your card in your currency."
     },
     {
       "id": "term-and-termination",
