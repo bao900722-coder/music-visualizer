@@ -1,0 +1,184 @@
+// Idempotent Waffo product upsert for this site (the committed setup step).
+// Reads credentials from the environment:
+//   WAFFO_MERCHANT_ID, WAFFO_PRIVATE_KEY, WAFFO_STORE_ID, SHIPSITE_PROJECT_ID
+// Looks up products by shipsite_project_id/shipsite_tier_id metadata in this
+// site's own store (fallback: exact product name), creates the missing ones
+// with exact frozen prices, and prints WAFFO_PRODUCTS_JSON for wrangler.toml.
+// Never edits a price; a price mismatch is reported, not changed.
+import { createHash, createSign } from "node:crypto";
+
+const BASE = "https://api.waffo.ai";
+const merchantId = process.env.WAFFO_MERCHANT_ID;
+const privateKey = (process.env.WAFFO_PRIVATE_KEY || "").replace(/\\n/g, "\n");
+const storeId = process.env.WAFFO_STORE_ID;
+const projectId = process.env.SHIPSITE_PROJECT_ID;
+if (!merchantId || !privateKey || !storeId || !projectId) {
+  console.error("missing WAFFO_MERCHANT_ID/WAFFO_PRIVATE_KEY/WAFFO_STORE_ID/SHIPSITE_PROJECT_ID");
+  process.exit(2);
+}
+
+const TIERS = [
+  {
+    tier: "release_pass",
+    kind: "onetime",
+    name: "Release Pass",
+    description: "One-time $5 pass for 7 days of full Music Visualizer exports.",
+    price: "5.00",
+  },
+  {
+    tier: "plus",
+    kind: "subscription",
+    billingPeriod: "monthly",
+    name: "Plus",
+    description: "Music Visualizer Plus, $9 per month.",
+    price: "9.00",
+  },
+  {
+    tier: "pro",
+    kind: "subscription",
+    billingPeriod: "monthly",
+    name: "Pro",
+    description: "Music Visualizer Pro, $19 per month.",
+    price: "19.00",
+  },
+];
+
+async function call(path, body, idempotencyKey) {
+  const timestamp = String(Math.floor(Date.now() / 1000));
+  const bodyStr = JSON.stringify(body ?? {});
+  const bodyHash = createHash("sha256").update(bodyStr).digest("base64");
+  const canonical = `POST\n${path}\n${timestamp}\n${bodyHash}`;
+  const signature = createSign("sha256").update(canonical).sign(privateKey, "base64");
+  const headers = {
+    "Content-Type": "application/json",
+    "X-Merchant-Id": merchantId,
+    "X-Timestamp": timestamp,
+    "X-Signature": signature,
+  };
+  if (idempotencyKey) headers["X-Idempotency-Key"] = idempotencyKey;
+  const res = await fetch(BASE + path, { method: "POST", headers, body: bodyStr });
+  const text = await res.text();
+  let data = null;
+  try { data = JSON.parse(text); } catch { /* keep raw */ }
+  return { status: res.status, data, text: data ? undefined : text };
+}
+
+// Waffo lists products with top-level queries, not through store(id){...}.
+const LIST_WITH_META = `query ($storeId: String!) {
+  onetimeProducts(storeId: $storeId) {
+    id name status metadata prices { currency priceInfo { amount taxCategory } }
+  }
+  subscriptionProducts(storeId: $storeId) {
+    id name billingPeriod status metadata prices { currency priceInfo { amount taxCategory } }
+  }
+}`;
+const LIST_NO_META = `query ($storeId: String!) {
+  onetimeProducts(storeId: $storeId) {
+    id name status prices { currency priceInfo { amount taxCategory } }
+  }
+  subscriptionProducts(storeId: $storeId) {
+    id name billingPeriod status prices { currency priceInfo { amount taxCategory } }
+  }
+}`;
+
+async function listProducts(withMeta) {
+  const r = await call("/v1/graphql", {
+    query: withMeta ? LIST_WITH_META : LIST_NO_META,
+    variables: { storeId },
+  });
+  if (r.status !== 200 || !r.data) {
+    console.error("graphql list failed", r.status, r.text || JSON.stringify(r.data));
+    process.exit(3);
+  }
+  const errors = r.data?.errors;
+  if (errors) {
+    if (withMeta) return listProducts(false); // metadata not queryable here
+    console.error("graphql errors", JSON.stringify(errors));
+    process.exit(3);
+  }
+  const d = r.data?.data ?? r.data;
+  if (!d?.onetimeProducts || !d?.subscriptionProducts) {
+    console.error("unexpected graphql shape", JSON.stringify(r.data).slice(0, 400));
+    process.exit(3);
+  }
+  return { onetime: d.onetimeProducts, subscription: d.subscriptionProducts, meta: withMeta };
+}
+
+function findExisting(list, tier, name, useMeta) {
+  if (useMeta) {
+    const byMeta = list.find(
+      (p) =>
+        p?.metadata?.shipsite_project_id === projectId &&
+        p?.metadata?.shipsite_tier_id === tier,
+    );
+    if (byMeta) return byMeta;
+  }
+  // Fallback: exact name inside this site's own store only.
+  return list.find((p) => p?.name === name) ?? null;
+}
+
+function priceOf(p) {
+  const usd = (p?.prices ?? []).find((x) => x?.currency === "USD");
+  return usd?.priceInfo?.amount ?? null;
+}
+
+async function activate(path, id, status) {
+  if (!status || status === "active") return;
+  const r = await call(path, { id, status: "active" });
+  if (r.status !== 200) {
+    console.error(`ACTIVATE FAILED ${id}`, r.status, r.text || JSON.stringify(r.data));
+    process.exit(6);
+  }
+}
+
+const products = {};
+const existing = await listProducts(true);
+
+for (const t of TIERS) {
+  const pool = t.kind === "onetime" ? existing.onetime : existing.subscription;
+  const found = findExisting(pool, t.tier, t.name, existing.meta);
+  if (found) {
+    const usd = priceOf(found);
+    if (usd && usd !== t.price) {
+      console.error(`PRICE MISMATCH ${t.tier}: waffo=${usd} contract=${t.price} — not edited`);
+      process.exit(4);
+    }
+    products[t.tier] = found.id;
+    console.log(`UPSURVIVED ${t.tier} -> ${found.id} (exists, USD ${usd ?? "?"}, status ${found.status ?? "?"})`);
+    if (t.kind === "onetime") {
+      await activate("/v1/actions/onetime-product/update-status", found.id, found.status);
+    } else {
+      await activate("/v1/actions/subscription-product/update-status", found.id, found.status);
+    }
+    continue;
+  }
+  const prices = { USD: { amount: t.price, taxCategory: "digital_goods" } };
+  const body = {
+    storeId,
+    name: t.name,
+    description: t.description,
+    prices,
+    metadata: { shipsite_project_id: projectId, shipsite_tier_id: t.tier },
+  };
+  if (t.kind === "subscription") body.billingPeriod = t.billingPeriod;
+  const path =
+    t.kind === "onetime"
+      ? "/v1/actions/onetime-product/create-product"
+      : "/v1/actions/subscription-product/create-product";
+  const r = await call(path, body, `create-product-${projectId}-${t.tier}-v1`);
+  const product = r.data?.data?.product ?? r.data?.product ?? null;
+  const id = product?.id ?? null;
+  if (r.status !== 200 || !id) {
+    console.error(`CREATE FAILED ${t.tier}`, r.status, r.text || JSON.stringify(r.data));
+    process.exit(5);
+  }
+  products[t.tier] = id;
+  console.log(`UPCREATED ${t.tier} -> ${id} (USD ${t.price}, status ${product?.status ?? "?"})`);
+  if (t.kind === "onetime") {
+    await activate("/v1/actions/onetime-product/update-status", id, product?.status);
+  } else {
+    await activate("/v1/actions/subscription-product/update-status", id, product?.status);
+  }
+}
+
+console.log(`WAFFO_PRODUCTS_JSON=${JSON.stringify(products)}`);
