@@ -2,7 +2,7 @@
   "title": "Music Visualizer — Free, No Watermark, No Sign-Up",
   "description": "Turn a song into a music visualizer video in your browser — free, no watermark, no sign-up, nothing uploaded. Full-length 1080p export on the free plan.",
   "h1": "Free Music Visualizer",
-  "heroText": "Pick a song, choose a visual style, and export a finished video right here in your browser. Music Visualizer renders everything on your own device: nothing is uploaded, no account is needed, and the download carries no watermark. Free is deliberately wide — full-length 1080p exports with no sign-up — and the paid plans only add what a device can do more of: sharper resolution, more styles, more exports a month. The [pricing page](/pricing/) shows exactly what each plan adds.",
+  "heroText": "Pick a song, choose a visual style, and export a finished video right here in your browser. Music Visualizer renders everything on your own device: nothing is uploaded, no account is needed, and the download carries no watermark. The [pricing page](/pricing/) shows exactly what each plan adds.",
   "ctas": [
     {
       "label": "Make your video",
@@ -14,17 +14,7 @@
     {
       "id": "what-is",
       "title": "What a music visualizer is",
-      "body": "A music visualizer turns sound into moving picture: the beat, the volume and the frequency content of a track drive what you see on screen. For a musician it is the video that carries a release; for a short-form creator it is the backdrop that keeps a clip watchable without footage.",
-      "items": [
-        {
-          "title": "Audio reactive, not a slideshow",
-          "body": "Every frame answers the audio in real time — bars rise with the drums, a waveform visualizer traces the melody, and quiet passages stay calm instead of looping the same motion."
-        },
-        {
-          "title": "One job, repeated",
-          "body": "You make one before every release, so the tool that wins is the one with the fewest steps between your finished track and a downloadable file."
-        }
-      ]
+      "body": "A music visualizer turns sound into moving picture: the beat, the volume and the frequency content of a track drive what you see on screen. Every frame answers the audio in real time — bars rise with the drums, a waveform traces the melody, quiet passages stay calm — so the video carries a release or keeps a short-form clip watchable without footage."
     },
     {
       "id": "how-it-works",
@@ -33,66 +23,53 @@
       "steps": [
         {
           "title": "Choose your audio file",
-          "body": "Open the file picker and select a track from your device — an MP3, WAV or any common audio file works. Decoding happens locally, which is why the track never leaves your machine."
+          "body": "Open the file picker and pick an MP3, WAV or other common audio track — it is decoded locally and never leaves your machine."
         },
         {
           "title": "Pick a visual style and preview it live",
-          "body": "Choose one of the styles and watch it react to your song in real time before you commit."
+          "body": "Watch it react to your song in real time before you commit."
         },
         {
           "title": "Export the video",
-          "body": "Render the preview to a downloadable MP4 — an mp3 to mp4 conversion in plain terms — with WebM as a fallback where a browser cannot record MP4. The file lands in your downloads folder, watermark-free."
+          "body": "Render the preview to a downloadable MP4 — an mp3 to mp4 conversion in plain terms — watermark-free, with WebM as a fallback where a browser cannot record MP4."
         }
       ]
     },
     {
       "id": "use-cases",
-      "image": {
-        "src": "/images/creator-exporting-video.png",
-        "alt": "A music creator working at a laptop in a dim home studio, headphones on",
-        "caption": "The last step of every release: the visualizer video, rendered and ready to upload."
-      },
       "title": "Who uses this",
-      "body": "The same three steps serve a small set of very similar jobs. If yours is on this list, the free plan already finishes it.",
+      "body": "The same three steps serve a small set of very similar jobs. If yours is on this list, the free plan already finishes it; the [guide](/how-to-make-a-music-visualizer/) walks the whole process.",
       "items": [
         {
           "title": "Independent artists shipping a single",
-          "body": "Every release needs a video to sit beside your cover art on YouTube and streaming platforms. Make it the same way each time and your catalogue starts to look like one label."
+          "body": "Every release needs a video beside your cover art on YouTube and streaming platforms — make it the same way each time and your catalogue looks like one label."
         },
         {
           "title": "TikTok, Reels and Shorts creators",
-          "body": "Short-form platforms run on vertical video, and an audio-reactive loop gives a clip motion without filming anything. The same render also works as a looping background for a Spotify Canvas."
-        },
-        {
-          "title": "Podcasters and labels",
-          "body": "Cut a promo visual from an episode or a compilation: one track in, one branded-looking video out, no editing timeline involved."
+          "body": "A vertical, audio-reactive loop gives a clip motion without filming anything, and doubles as a Spotify Canvas."
         },
         {
           "title": "DJs and remixers",
-          "body": "Long sets and edits export at full length on the free plan, so an hour of music does not have to be stitched from short clips afterwards."
-        },
-        {
-          "title": "Producers teasing work in progress",
-          "body": "Post a snippet the day it sounds right instead of waiting for artwork and a formal release. The preview shows exactly what the export will look like before you render it."
+          "body": "Long sets and edits export at full length on the free plan — no stitching from short clips afterwards."
         }
       ]
     },
     {
       "id": "styles-preview",
       "title": "The style library",
-      "body": "The library covers 24 styles, and the free plan includes 12 of them. They range from classic spectrum bars and waveform treatments to ambient scenes and typography-led looks, each one synced to the audio rather than overlaid on it.",
+      "body": "The library covers 24 styles, and the free plan includes 12 of them — classic spectrum bars and waveform treatments to ambient scenes and typography-led looks, each one synced to the audio rather than overlaid on it.",
       "items": [
         {
           "title": "Reactive and minimal",
-          "body": "Bars, lines and trace-style looks that follow the track closely — the safest choice when the song itself is the subject."
+          "body": "Bars, lines and traces that follow the track closely — the safest choice when the song is the subject."
         },
         {
           "title": "Atmospheric",
-          "body": "Slower, scene-based styles that breathe with the music. These suit ambient, lo-fi and cinematic releases where constant motion would fight the mood."
+          "body": "Slower, scene-based styles that breathe with the music — for ambient, lo-fi and cinematic releases."
         },
         {
           "title": "Bold and graphic",
-          "body": "High-contrast, typography-friendly looks built for short-form feeds, where the frame has to read clearly on a small phone screen."
+          "body": "High-contrast, typography-friendly looks built for short-form feeds, where the frame must read on a small phone screen."
         }
       ],
       "table": {
@@ -135,7 +112,7 @@
     },
     {
       "question": "What does the free plan include, exactly?",
-      "answer": "Full-length 1080p exports at 30 fps, no watermark, no sign-up, 12 of the 24 styles, and 30 exports a month. The Plus plan ($9/month) raises that to 4K, all 24 styles, saved presets and a commercial-use licence; Pro ($19/month) adds 60 fps, a brand kit and batch export; a $5 Release Pass buys seven days of Pro for one release. Details are on the [pricing page](/pricing/)."
+      "answer": "Full-length 1080p exports at 30 fps, no watermark, no sign-up, 12 of the 24 styles, and 30 exports a month. The Plus plan ($9/month), Pro ($19/month) and the $5 Release Pass each add more — the [pricing page](/pricing/) lists every allowance."
     },
     {
       "question": "Does it work on a phone?",

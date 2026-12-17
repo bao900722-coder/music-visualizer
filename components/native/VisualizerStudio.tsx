@@ -200,7 +200,6 @@ export default function VisualizerStudio({
   const destRef = useRef<MediaStreamAudioDestinationNode | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const chooseRef = useRef<HTMLButtonElement | null>(null);
   const sliderRef = useRef<HTMLInputElement | null>(null);
   const timeRef = useRef<HTMLSpanElement | null>(null);
   const seekingRef = useRef(false);
@@ -305,7 +304,7 @@ export default function VisualizerStudio({
     const a = audioRef.current;
     if (!a || !fileRef.current) {
       fail("no_file", t.toolErrorNoFile);
-      chooseRef.current?.focus();
+      fileInputRef.current?.focus();
       return;
     }
     setError(null);
@@ -375,7 +374,7 @@ export default function VisualizerStudio({
   const startRecording = useCallback(async () => {
     if (!fileRef.current || !audioRef.current) {
       fail("no_file", t.toolErrorNoFile);
-      chooseRef.current?.focus();
+      fileInputRef.current?.focus();
       return;
     }
     const canvas = canvasRef.current;
@@ -559,33 +558,26 @@ export default function VisualizerStudio({
                 pickFile(e.dataTransfer.files?.[0]);
               }}
             >
-              <input
-                ref={fileInputRef}
-                id="mvz-file"
-                type="file"
-                accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg,.aac,.oga"
-                data-tool-input="source"
-                className="ss-file-input"
-                aria-label={t.toolAudioLabel}
-                onChange={(e) => pickFile(e.target.files?.[0])}
-              />
               <strong>{t.toolDropTitle}</strong>
               <span className="ss-drop-hint">{t.toolDropFormats}</span>
               {file ? <span className="file-chip">{file.name} · {fmtTime(duration)}</span> : null}
-              <button type="button" ref={chooseRef} className="ss-choose" onClick={() => fileInputRef.current?.click()}>
+              <label className="ss-choose">
+                <input
+                  ref={fileInputRef}
+                  id="mvz-file"
+                  type="file"
+                  accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg,.aac,.oga"
+                  data-tool-input="source"
+                  className="ss-file-input"
+                  aria-label={t.toolAudioLabel}
+                  onChange={(e) => pickFile(e.target.files?.[0])}
+                />
                 {file ? t.toolReplace : t.toolChooseFile}
-              </button>
+              </label>
               <div className="ss-example-row">
                 <button type="button" className="ss-example" data-shipsite-example data-shipsite-sample onClick={() => void loadExample()}>
                   {t.toolExample}
                 </button>
-                <span className="ss-example-credit" data-shipsite-example-credit>
-                  Sample:{" "}
-                  <a href="https://commons.wikimedia.org/wiki/File:Audionautix-com-ccby-delusion32.mp3" target="_blank" rel="noopener noreferrer">“Delusion 32”</a>
-                  {" "}by{" "}
-                  <a href="https://audionautix.com" target="_blank" rel="noopener noreferrer">Jason Shaw</a>,{" "}
-                  <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>
-                </span>
               </div>
             </div>
             <div className="ss-field">
@@ -751,6 +743,13 @@ export default function VisualizerStudio({
               ) : null}
             </div>
             <p className="opt-note">{t.toolOptNote}</p>
+            <p className="ss-example-credit" data-shipsite-example-credit>
+              Sample:{" "}
+              <a href="https://commons.wikimedia.org/wiki/File:Audionautix-com-ccby-delusion32.mp3" target="_blank" rel="noopener noreferrer">“Delusion 32”</a>
+              {" "}by{" "}
+              <a href="https://audionautix.com" target="_blank" rel="noopener noreferrer">Jason Shaw</a>,{" "}
+              <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>
+            </p>
           </div>
         </details>
       </PaywallMoments>
