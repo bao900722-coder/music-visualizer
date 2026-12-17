@@ -238,10 +238,12 @@ export type OfferCardProps = Marks & {
   bullets: readonly string[];
   /** The free path that still works (one secondary line). */
   workaround?: string | null;
+  /** The honest trust line under the card: refund policy + contact links (rendered as children). */
+  trust?: ReactNode;
   headingLevel?: HeadingLevel;
 };
 
-export function OfferCard({ moment = "result", offer: source, title, bullets, workaround, headingLevel = 3, ...marks }: OfferCardProps) {
+export function OfferCard({ moment = "result", offer: source, title, bullets, workaround, trust, headingLevel = 3, ...marks }: OfferCardProps) {
   const offer = checkoutOffer(source);
   const mine = useMomentSlot(moment, marks.experiment, !!offer && !!title?.trim());
   const titleId = useTitleId();
@@ -253,6 +255,7 @@ export function OfferCard({ moment = "result", offer: source, title, bullets, wo
       {shown.length ? <ul style={look.list}>{shown.map((line) => <li key={line}>{line}</li>)}</ul> : null}
       <Checkout moment={moment} offer={offer} marks={marks} />
       {workaround?.trim() ? <p style={look.aside}>{workaround}</p> : null}
+      {trust ? <p style={look.aside}>{trust}</p> : null}
     </section>
   );
 }
