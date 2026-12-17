@@ -849,9 +849,9 @@
       "Renders an audio file chosen by the visitor into a watermark-free video entirely on their device: local audio decode, a chosen visual style synced to the music in real time, canvas recorded to a downloadable MP4 (webm fallback), no upload."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1024,12 +1024,6 @@
   "footerNote": "Music Visualizer is an independent site run by its owner. Your audio never leaves your device, and every video export is watermark-free.",
   "contactEmail": "hello@visualizer.yizuolab.com",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-CVB57JYT2N",
     "gtm": "GTM-KHBGLL7K"

@@ -34,6 +34,22 @@ const TIERS = [
     price: "9.00",
   },
   {
+    tier: "plus_yearly",
+    kind: "subscription",
+    billingPeriod: "yearly",
+    name: "Plus Yearly",
+    description: "Music Visualizer Plus, $90 per year (17% below the monthly rate).",
+    price: "90.00",
+  },
+  {
+    tier: "pro_yearly",
+    kind: "subscription",
+    billingPeriod: "yearly",
+    name: "Pro Yearly",
+    description: "Music Visualizer Pro, $190 per year (17% below the monthly rate).",
+    price: "190.00",
+  },
+  {
     tier: "pro",
     kind: "subscription",
     billingPeriod: "monthly",

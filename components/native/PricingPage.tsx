@@ -35,6 +35,7 @@ function planFields(body: string): { price: string; period?: string; terms?: str
 
 function PlanFromItem({ item, billing, featured }: { item: PlanItem; billing?: "month" | "year"; featured?: boolean }) {
   const fields = planFields(item.body);
+  const tierId = TIER_IDS[item.title];
   return (
     <PlanCard
       name={item.title}
@@ -43,15 +44,38 @@ function PlanFromItem({ item, billing, featured }: { item: PlanItem; billing?: "
       terms={fields.terms}
       featured={featured}
       billing={billing}
+      action={
+        tierId ? (
+          <a
+            className="ss-secondary ss-plan-buy"
+            href={`/api/pay/checkout?plan=${tierId}`}
+            data-shipsite-checkout
+            data-product={tierId}
+            rel="nofollow"
+          >
+            {tierId === "release_pass" ? "Get the pass" : "Choose " + item.title}
+          </a>
+        ) : undefined
+      }
     />
   );
 }
 
+/** Selling tier ids the Worker's checkout charges with: one per paid plan card. */
+const TIER_IDS: Record<string, string> = {
+  "Release Pass": "release_pass",
+  "Plus": "plus",
+  "Pro": "pro",
+  "Plus yearly": "plus_yearly",
+  "Pro yearly": "pro_yearly",
+};
+
 /**
  * /pricing/: four plan cards (Free, Release Pass, Plus recommended, Pro)
  * under a monthly/yearly toggle, the comparison table, billing FAQ, and a
- * closing back to the free tool. The site is free-first, so the cards carry
- * prices and limits and no checkout control.
+ * closing back to the free tool. The cards carry prices and limits; every
+ * paid plan has its own checkout link (data-shipsite-checkout) for the
+ * Worker's /api/pay/checkout route.
  */
 export default function PricingPage({ content }: NativeRouteProps) {
   const t = uiStringsFor("en");

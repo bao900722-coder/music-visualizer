@@ -5,7 +5,7 @@
 // checkout switch themselves on when the owner adds the keys (GOOGLE_CLIENT_ID /
 // GOOGLE_CLIENT_SECRET; PAYMENT_MERCHANT_ID / PAYMENT_PRIVATE_KEY on production,
 // PAYMENT_TEST_* on preview).
-import { createVerify } from "node:crypto";
+import { createVerify, createHash, createSign } from "node:crypto";
 import { PLAN_LIMITS, PLAN_PRICES, tierAllowance, periodNow, nextPeriodStart, upgradeHint } from "./limits.mjs";
 
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
@@ -81,7 +81,7 @@ async function currentUser(env, request) {
   if (!token) return null;
   const row = await env.DB.prepare("SELECT user_sub, user_email FROM shipsite_sessions WHERE token_hash = ? AND expires_at > ?").bind(await sha256Hex(token), new Date().toISOString()).first();
   if (!row) return null;
-  const user = await env.DB.prepare("SELECT id, email, tier FROM users WHERE google_sub = ?").bind(row.user_sub).first();
+  const user = await env.DB.prepare("SELECT id, email, tier, google_sub FROM users WHERE google_sub = ?").bind(row.user_sub).first();
   return user || { id: null, email: row.user_email, tier: "free" };
 }
 

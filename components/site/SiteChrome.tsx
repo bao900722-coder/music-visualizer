@@ -1,6 +1,7 @@
 "use client";
 
 import { Header, Footer, Brand } from "@/components/Layout";
+import { AccountArea } from "@/components/AccountArea";
 import { siteConfig, normalizeRoutePath, type SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { usePathname } from "next/navigation";
@@ -15,6 +16,9 @@ export function SiteHeader({ config = siteConfig, currentPath }: { config: SiteC
   const pathname = usePathname();
   const t = uiStringsFor("en");
   const here = normalizeRoutePath(currentPath ?? pathname ?? "/");
+  const planName = (planId: string) =>
+    planId === "free" ? "Free" : planId === "release_pass" ? "Release Pass"
+      : planId.charAt(0).toUpperCase() + planId.slice(1);
   return (
     <>
       <a className="ss-skip" href="#main">{t.skipToContent}</a>
@@ -31,7 +35,7 @@ export function SiteHeader({ config = siteConfig, currentPath }: { config: SiteC
             {l.label}
           </a>
         ))}
-        actions={<a className="ss-header-cta" href="/#tool">{t.headerCta}</a>}
+        actions={<><a className="ss-header-cta" href="/#tool">{t.headerCta}</a><AccountArea planName={planName} /></>}
         menuLabel={t.menu}
       />
     </>
