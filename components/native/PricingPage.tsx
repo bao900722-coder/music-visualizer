@@ -87,6 +87,12 @@ export default function PricingPage({ content }: NativeRouteProps) {
   const cta = ctas.find((c) => c.primary) ?? ctas[0];
   const plansSec = sections.find((s) => s.id === "plans");
   const byTitle = (title: string) => (plansSec?.items ?? []).find((i) => i.title === title);
+  const lastUpdated = sections
+    .flatMap((section) => section.table?.rows ?? [])
+    .map((row) => row.observedAt)
+    .filter((date): date is string => typeof date === "string")
+    .sort()
+    .at(-1);
 
   const card = (title: string, billing?: "month" | "year", featured?: boolean) => {
     const item = byTitle(title);
@@ -100,6 +106,11 @@ export default function PricingPage({ content }: NativeRouteProps) {
         <PriceView />
         <div className="ss-doc ss-doc-pricing">
           <PageIntro h1={content.h1} />
+          {lastUpdated ? (
+            <p className="ss-plan-terms">
+              Last updated <time dateTime={lastUpdated}>{formatDate(lastUpdated)}</time>
+            </p>
+          ) : null}
           {sections.map((sec) => {
             if (sec.id === "plans") {
               return (
