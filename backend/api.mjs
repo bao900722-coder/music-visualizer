@@ -109,7 +109,7 @@ async function handleGoogleStart(request, env) {
   const state = randomHex(16);
   // Where the visitor goes after signing in (e.g. the checkout they were on their
   // way to). Only same-site paths, so the cookie can never send them elsewhere.
-  const nextParam = url.searchParams.get("next") || "";
+  const nextParam = url.searchParams.get("next") || url.searchParams.get("returnTo") || "";
   const next = nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : "/";
   const authorize = new URL("https://accounts.google.com/o/oauth2/v2/auth");
   authorize.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
