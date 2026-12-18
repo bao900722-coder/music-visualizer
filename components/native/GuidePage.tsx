@@ -6,6 +6,44 @@ import type { NativeRouteProps } from "./registry";
 
 type Sectionish = NonNullable<NativeRouteProps["content"]["sections"]>[number];
 
+/** The three steps as one code-drawn figure, so each screen has a landing point for the eye. */
+function StepsPipeline() {
+  return (
+    <figure className="viz-pipeline">
+      <div className="viz-pipeline-flow">
+        <span className="viz-pipe-node">Load your song<small>MP3 or WAV, full track or snippet</small></span>
+        <span className="viz-pipe-arrow" aria-hidden="true">→</span>
+        <span className="viz-pipe-node">Pick a style<small>the live preview reacts to your audio</small></span>
+        <span className="viz-pipe-arrow" aria-hidden="true">→</span>
+        <span className="viz-pipe-node">Export<small>an mp4 rendered on your device</small></span>
+      </div>
+      <figcaption>The audio is read locally and never uploaded, and the render shows a progress indicator while it runs.</figcaption>
+    </figure>
+  );
+}
+
+function DocTable({ table }: { table: NonNullable<Sectionish["table"]> }) {
+  return (
+    <div className="ss-scroll">
+      <table className="ss-table">
+        {table.caption ? <caption>{table.caption}</caption> : null}
+        <thead>
+          <tr>{table.columns.map((col) => <th key={col} scope="col">{col}</th>)}</tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row, ri) => (
+            <tr key={ri}>
+              {row.cells.map((cell, ci) =>
+                ci === 0 ? <th key={ci} scope="row">{cell}</th> : <td key={ci}>{inline(cell)}</td>
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 /**
  * /how-to-make-a-music-visualizer/: the guide's approved words rendered in the
  * site's own system — intro, the four routes as cards, the three steps as the
@@ -30,6 +68,7 @@ export default function GuidePage({ content }: NativeRouteProps) {
             if (sec.id === "steps" && sec.items?.length) {
               return (
                 <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>
+                  <StepsPipeline />
                   <ol className="ss-steps">
                     {sec.items.map((item, i) => (
                       <li key={i}>
@@ -40,6 +79,7 @@ export default function GuidePage({ content }: NativeRouteProps) {
                       </li>
                     ))}
                   </ol>
+                  {sec.table ? <DocTable table={sec.table} /> : null}
                 </Section>
               );
             }
@@ -56,11 +96,13 @@ export default function GuidePage({ content }: NativeRouteProps) {
                       </article>
                     ))}
                   </Cards>
+                  {sec.table ? <DocTable table={sec.table} /> : null}
                 </Section>
               );
             }
             return (
               <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>
+                {sec.table ? <DocTable table={sec.table} /> : null}
                 {faq.length > 0 ? <Faq items={faq} /> : null}
               </Section>
             );
