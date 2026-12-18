@@ -78,16 +78,16 @@
       "body": "The library covers 24 styles, and the free plan includes 12 of them. They range from classic spectrum bars and waveform treatments to ambient scenes and typography-led looks, each one synced to the audio rather than overlaid on it.",
       "items": [
         {
-          "title": "Reactive and minimal",
-          "body": "Bars, lines and trace-style looks that follow the track closely — the safest choice when the song itself is the subject."
+          "title": "Frequency bars",
+          "body": "Best for beat-led pop, dance and hip-hop: the bars make changes across the frequencies easy to read. To reproduce it, load a track in the visualizer above, open the style selector, choose Frequency bars, preview the song, then export when the motion fits."
         },
         {
-          "title": "Atmospheric",
-          "body": "Slower, scene-based styles that breathe with the music. These suit ambient, lo-fi and cinematic releases where constant motion would fight the mood."
+          "title": "Waveform",
+          "body": "Best for vocals, acoustic songs and podcasts: the moving trace gives the sound a simple, continuous shape. Load a track above, select Waveform in the existing style selector, preview it, and export when the trace suits the audio."
         },
         {
-          "title": "Bold and graphic",
-          "body": "High-contrast, typography-friendly looks built for short-form feeds, where the frame has to read clearly on a small phone screen."
+          "title": "Radial circle",
+          "body": "Best for releases that suit a centered, circular visual: the audio-reactive ring creates a compact focal point. Load a track above, select Radial circle, preview it, then export when the circle responds as you want."
         }
       ],
       "table": {
