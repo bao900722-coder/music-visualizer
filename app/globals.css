@@ -395,7 +395,8 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
   background: var(--surface);
   border-radius: var(--radius-lg);
 }
-.ss-lede { color: var(--muted); font-size: 17px; max-width: 820px; }
+.ss-lede { color: var(--muted); font-size: 17px; max-width: 700px;
+}
 
 /* FAQ: no hairlines — spacing and tone carry it */
 .ss-faq details {
@@ -702,8 +703,8 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
 }
 
 /* ---------- reading measure: paragraphs never span the whole column ---------- */
-main p { max-width: 80ch; }
-main li p { max-width: 80ch; }
+main p { max-width: 700px; }
+main li p { max-width: 700px; }
 
 /* ---------- pricing: filled plan cards, no 1px outlines, no FAQ hairlines ---------- */
 .ss-plan { border: 0; box-shadow: none; }
@@ -717,3 +718,8 @@ main li p { max-width: 80ch; }
 .ss-write-list p { font-size: 16px; line-height: 1.55; color: var(--muted); max-width: 80ch; }
 .ss-contact-status { font-size: 15px; }
 .ss-contact-label { font-size: 14px; }
+
+/* ---------- scannable lists: bold lead sentence, quiet detail under it ---------- */
+.ss-step-detail { margin: 3px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.ss-steps .ss-step-detail { margin-top: 3px; }
+.ss-write-list .ss-step-detail { font-size: 14px; }
