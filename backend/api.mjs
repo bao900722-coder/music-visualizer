@@ -160,7 +160,16 @@ async function handleGoogleCallback(request, env) {
     const sub = String(payload.sub || "");
     const email = String(payload.email || "");
     if (!sub || !email) return oauthFailure(request);
-    await env.DB.prepare("INSERT INTO users (id, google_sub, email, tier, created_at) VALUES (?, ?, ?, 'free', ?) ON CONFLICT(id) DO UPDATE SET email = excluded.email").bind(`g_${sub}`, sub, email, Date.now()).run();
+    // A guest who paid by email before ever signing in already has an email-keyed
+    // account row (created by the paid webhook) carrying the tier they bought.
+    // Adopt that row — attach this Google identity to it — instead of inserting a
+    // second, free row that would shadow the paid entitlement.
+    const prior = await env.DB.prepare("SELECT id FROM users WHERE email = ? AND google_sub IS NULL LIMIT 1").bind(email).first();
+    if (prior) {
+      await env.DB.prepare("UPDATE users SET google_sub = ? WHERE id = ?").bind(sub, prior.id).run();
+    } else {
+      await env.DB.prepare("INSERT INTO users (id, google_sub, email, tier, created_at) VALUES (?, ?, ?, 'free', ?) ON CONFLICT(id) DO UPDATE SET email = excluded.email").bind(`g_${sub}`, sub, email, Date.now()).run();
+    }
     const token = randomHex(16);
     const expires = new Date(Date.now() + 30 * 24 * 3600 * 1000).toISOString();
     await env.DB.prepare("INSERT INTO shipsite_sessions (id, token_hash, user_sub, user_email, expires_at, created_at) VALUES (?, ?, ?, ?, ?, ?)").bind(randomHex(8), await sha256Hex(token), sub, email, expires, Date.now()).run();
@@ -279,7 +288,7 @@ async function waffoSign(env, path, timestamp, bodyStr) {
 
 // Opens Waffo's hosted checkout session for the tier's own store product. The site's
 // project, tier and buyer ride in the metadata so the webhook can grant entitlement.
-async function waffoCreateSession(env, tier, user, origin) {
+async function waffoCreateSession(env, tier, user, origin, orderId = null) {
   const { merchant } = waffoKeys(env);
   const productId = waffoProducts(env)[tier];
   const path = "/v1/actions/checkout/create-session";
@@ -290,9 +299,11 @@ async function waffoCreateSession(env, tier, user, origin) {
   const attempts = [
     {
       ...base,
-      buyerEmail: user.email || undefined,
-      successUrl: new URL("/api/pay/return", origin).toString(),
-      metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID || "", shipsite_tier_id: tier, plan: tier, user_sub: user.sub || null, email: user.email || null },
+      buyerEmail: user?.email || undefined,
+      successUrl: orderId
+        ? `${new URL("/api/pay/return", origin).toString()}?order=${encodeURIComponent(orderId)}`
+        : new URL("/api/pay/return", origin).toString(),
+      metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID || "", shipsite_tier_id: tier, plan: tier, user_sub: user?.google_sub || user?.sub || null, email: user?.email || null, order_id: orderId || null },
     },
     base,
   ];
@@ -310,8 +321,10 @@ async function waffoCreateSession(env, tier, user, origin) {
     } catch (err) { lastErr = err && err.message; continue; }
     const data = await res.json().catch(() => null);
     if (res.ok && data) {
-      const checkoutUrl = data?.data?.session?.checkoutUrl || data?.session?.checkoutUrl || data?.checkoutUrl || data?.session?.checkout_url || null;
-      if (checkoutUrl) return { checkoutUrl };
+      // Waffo's documented response shape: { data: { sessionId, checkoutUrl, ... } }
+      const checkoutUrl = data?.data?.checkoutUrl || data?.data?.session?.checkoutUrl || data?.session?.checkoutUrl || data?.checkoutUrl || data?.session?.checkout_url || null;
+      const sessionId = data?.data?.sessionId || data?.data?.session?.id || data?.session?.id || data?.id || data?.data?.session?.sessionId || data?.session?.session_id || null;
+      if (checkoutUrl) return { checkoutUrl, sessionId: sessionId ? String(sessionId) : null };
       lastErr = `no checkoutUrl in response: ${JSON.stringify(data).slice(0, 300)}`;
     } else {
       const message = data?.errors?.[0]?.message || JSON.stringify(data).slice(0, 300);
@@ -346,31 +359,54 @@ async function handleCheckout(request, env) {
     if (nav) return noticePage("That plan is not available", "<p>The plan this link pointed to does not exist. Pick one of the plans on the pricing page.</p>", "/pricing/", "Back to pricing");
     return json({ error: "plan_not_found" }, 400);
   }
+  // Guest checkout: a signed-out buyer goes straight to the provider's hosted
+  // checkout, which collects the buyer's email. The entitlement is attached after
+  // successful payment (webhook, by email), never before it — signing in first is
+  // never required. Signed-in buyers keep their existing flow: the checkout
+  // metadata carries their account, and the webhook grants it the same way.
   const user = await currentUser(env, request);
-  if (!user) {
-    // A signed-out visitor who presses buy signs in first, then lands back on this
-    // checkout for the same plan (the Google round trip carries ?next=).
-    const back = `/api/pay/checkout?plan=${tier}`;
-    if (nav) return Response.redirect(`${url.origin}/api/auth/google/start?next=${encodeURIComponent(back)}`, 302);
-    return json({ error: "sign_in_required", sign_in_url: `/api/auth/google/start?next=${encodeURIComponent(back)}` }, 403);
-  }
   const products = waffoProducts(env);
   if (!hasPaymentKeys(env) || !products[tier]) {
     // Payments are not ready yet: say so in plain words, never a silent bounce.
     if (nav) return noticePage("Payments are not connected yet", "<p>Online payment is being set up for this site. Please check back soon — the plans and prices on the pricing page are already final.</p>", "/pricing/", "Back to pricing");
     return json({ error: "payment_not_connected" }, 503);
   }
+  // Persist the opaque order bound to the buyer — or, for a guest purchase, the
+  // buyer's visitor session — before the redirect, with the approved amount and
+  // currency this tier charges (payments contract: never redirect unpersisted).
+  const orderId = `ord_${randomHex(8)}`;
+  const { key: guestKey } = await visitorKey(request);
+  const priceUsd = PLAN_PRICES[tier];
+  const amountCents = priceUsd != null ? Math.round(Number(priceUsd) * 100) : 0;
+  if (env.DB) {
+    await env.DB.prepare("INSERT INTO orders (id, user_id, plan, status, amount_cents, provider, session_id, created_at) VALUES (?, ?, ?, 'pending', ?, 'waffo', NULL, ?)")
+      .bind(orderId, user ? String(user.id ?? user.email ?? "user") : `guest:${guestKey}`, tier, amountCents, Date.now()).run();
+  }
   let session = null;
   let lastError = "";
   try {
-    session = await waffoCreateSession(env, tier, user, url.origin);
+    session = await waffoCreateSession(env, tier, user, url.origin, orderId);
   } catch (err) {
     lastError = (err && err.message) || "";
     console.error("waffo_checkout_error", lastError);
   }
   if (!session?.checkoutUrl) {
+    if (env.DB) await env.DB.prepare("UPDATE orders SET status = 'failed' WHERE id = ?").bind(orderId).run();
     if (nav) return checkoutFailedPage(url.origin, tier, lastError);
     return json({ error: "checkout_failed", detail: lastError || undefined }, 502);
+  }
+  if (env.DB) {
+    if (session.sessionId) {
+      await env.DB.prepare("UPDATE orders SET session_id = ? WHERE id = ?").bind(String(session.sessionId), orderId).run();
+    }
+    // checkout_started is a server-only event (owner-accounts.md), written here
+    // only once the provider accepted the session — never for a failed start.
+    try {
+      await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, NULL)")
+        .bind(`evs_${randomHex(8)}`, "checkout_started", "/api/pay/checkout", JSON.stringify({ plan_id: tier, offer_id: null, order_id: orderId, provider: "waffo", guest: !user }), new Date().toISOString()).run();
+    } catch (err) {
+      console.error("checkout_started_event_failed", err && err.message);
+    }
   }
   return Response.redirect(session.checkoutUrl, 302);
 }
@@ -464,20 +500,62 @@ async function handleWebhook(request, env) {
   const type = String(event.type || event.event || "");
   const data = event.data || event;
   const orderId = data.order_id || event.order_id || null;
-  const plan = data.plan || data.tier || event.metadata?.plan || "plus";
+  // The canonical tier id is the one this site put in the checkout metadata;
+  // the provider's own plan/tier field is only a fallback.
+  const plan = event.metadata?.shipsite_tier_id || data.plan || data.tier || event.metadata?.plan || "plus";
   const userSub = data.user_sub || data.google_sub || event.metadata?.user_sub || null;
-  const email = data.email || event.metadata?.email || null;
+  const email = data.email || data.buyerEmail || data.buyer_email || event.metadata?.email || null;
+  // Hoisted: the refund branch below keys the order row by the provider's session
+  // id too, so it must be in scope for every event type.
+  const sessionRef = data.session_id ? String(data.session_id) : null;
   if (/succeeded|completed|paid/i.test(type)) {
-    if (orderId) {
-      const amountCents = Math.round(Number(data.amount_cents ?? (Number(data.amount_usd || 0) * 100)));
-      await env.DB.prepare("INSERT INTO orders (id, user_id, plan, status, amount_cents, provider, session_id, created_at) VALUES (?, ?, ?, 'paid', ?, 'waffo', ?, ?) ON CONFLICT(id) DO UPDATE SET status = 'paid'").bind(String(orderId), userSub, plan, amountCents, data.session_id || null, Date.now()).run();
+    const amountCents = Math.round(Number(data.amount_cents ?? (Number(data.amount_usd || 0) * 100)));
+    // Prefer the order this Worker persisted before the redirect (metadata.order_id):
+    // that exact row is marked paid and its settled amount is checked against the
+    // approved amount it was opened with — a mismatched amount stays ungranted.
+    // Sessions opened before this field existed still land below, keyed by the
+    // provider's own order id, as before.
+    const metadataOrderId = event.metadata?.order_id || null;
+    let ourOrder = null;
+    if (metadataOrderId) {
+      ourOrder = await env.DB.prepare("SELECT id, plan, amount_cents, status FROM orders WHERE id = ?").bind(String(metadataOrderId)).first();
     }
-    if (userSub) await env.DB.prepare("UPDATE users SET tier = ? WHERE google_sub = ?").bind(plan, userSub).run();
-    else if (email) await env.DB.prepare("UPDATE users SET tier = ? WHERE email = ?").bind(plan, email).run();
+    if (ourOrder && ourOrder.status === "pending") {
+      if (Number.isFinite(amountCents) && amountCents > 0 && ourOrder.amount_cents !== amountCents) {
+        console.error("webhook_amount_mismatch", ourOrder.id, ourOrder.amount_cents, amountCents);
+        return json({ ok: false, error: "amount_mismatch" }, 200);
+      }
+      await env.DB.prepare("UPDATE orders SET status = 'paid', session_id = COALESCE(?, session_id) WHERE id = ?").bind(sessionRef, ourOrder.id).run();
+    } else if (orderId) {
+      const known = ourOrder || (await env.DB.prepare("SELECT id FROM orders WHERE id = ?").bind(String(orderId)).first());
+      if (known) {
+        await env.DB.prepare("UPDATE orders SET status = 'paid', session_id = COALESCE(?, session_id) WHERE id = ?").bind(sessionRef, known.id).run();
+      } else {
+        await env.DB.prepare("INSERT INTO orders (id, user_id, plan, status, amount_cents, provider, session_id, created_at) VALUES (?, ?, ?, 'paid', ?, 'waffo', ?, ?) ON CONFLICT(id) DO UPDATE SET status = 'paid'").bind(String(orderId), userSub, plan, amountCents, sessionRef, Date.now()).run();
+      }
+    }
+    // Entitlement attaches only now, after payment: by account when the buyer had
+    // one, otherwise by the email the provider collected at checkout. A paying
+    // email with no account yet gets an email-keyed account carrying the tier, so
+    // the receipt lookup works by email and a later sign-in with that same email
+    // lands on the paid plan (see handleGoogleCallback).
+    let granted = false;
+    if (userSub) {
+      const res = await env.DB.prepare("UPDATE users SET tier = ? WHERE google_sub = ?").bind(plan, userSub).run();
+      granted = (res.meta?.changes || 0) > 0;
+    }
+    if (!granted && email) {
+      const res = await env.DB.prepare("UPDATE users SET tier = ? WHERE email = ?").bind(plan, email).run();
+      granted = (res.meta?.changes || 0) > 0;
+      if (!granted) {
+        const emailId = `u_${(await sha256Hex(email)).slice(0, 16)}`;
+        await env.DB.prepare("INSERT INTO users (id, google_sub, email, tier, created_at) VALUES (?, NULL, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET tier = excluded.tier").bind(emailId, email, plan, Date.now()).run();
+      }
+    }
   } else if (/refund|cancel|expire/i.test(type)) {
     if (userSub) await env.DB.prepare("UPDATE users SET tier = 'free' WHERE google_sub = ?").bind(userSub).run();
     else if (email) await env.DB.prepare("UPDATE users SET tier = 'free' WHERE email = ?").bind(email).run();
-    if (orderId) await env.DB.prepare("UPDATE orders SET status = 'refunded' WHERE id = ?").bind(String(orderId)).run();
+    if (orderId || sessionRef) await env.DB.prepare("UPDATE orders SET status = 'refunded' WHERE id = ? OR session_id = ?").bind(String(orderId || ""), sessionRef || String(orderId || "")).run();
   }
   return json({ ok: true });
 }
