@@ -81,9 +81,10 @@ a:hover { text-decoration-color: var(--accent); }
   left: 0;
   top: 0;
   z-index: 90;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
+  /* Sized to its own words and hidden with clip-path: a 1px box with
+     overflow:hidden cut the link's own text off (37px box, ~145px of words —
+     108px past the box's right edge). clip-path also removes the hidden box's
+     pointer target, so it never blocks the header underneath. */
   clip-path: inset(50%);
   white-space: nowrap;
   background: var(--accent);
@@ -94,9 +95,6 @@ a:hover { text-decoration-color: var(--accent); }
   text-decoration: none;
 }
 .ss-skip:focus {
-  width: auto;
-  height: auto;
-  overflow: visible;
   clip-path: none;
 }
 

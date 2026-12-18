@@ -129,8 +129,12 @@ export default function PricingPage({ content }: NativeRouteProps) {
                     Already subscribed?{" "}
                     <a href="/api/pay/portal" data-shipsite-billing-portal>
                       Manage or cancel your plan
+                    </a>
+                    , or{" "}
+                    <a href="/api/pay/restore" data-shipsite-restore-purchase>
+                      restore a purchase you made as a guest
                     </a>{" "}
-                    — sign in with the Google account you paid with and follow the cancellation steps. Your plan stays active until the end of the period you paid for.{" "}
+                    — both sign in with the Google account you paid with. Follow the cancellation steps to end a subscription; your plan stays active until the end of the period you paid for.{" "}
                     If an export fails, tell us through the <a href="/contact/">contact form</a> within 14 days of the charge and we refund it in full — that is the{" "}
                     <a href="/refund/">refund policy</a>, and it covers every paid plan on this page.
                   </p>

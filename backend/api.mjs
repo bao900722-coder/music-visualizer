@@ -377,7 +377,13 @@ async function handleCheckout(request, env) {
   const orderId = `ord_${randomHex(8)}`;
   const { key: guestKey } = await visitorKey(request);
   const priceUsd = PLAN_PRICES[tier];
-  const amountCents = priceUsd != null ? Math.round(Number(priceUsd) * 100) : 0;
+  if (priceUsd == null) {
+    // No approved price for this tier in the pricing contract: never open a
+    // checkout whose amount is unset (offline contract reject: missing_price).
+    if (nav) return noticePage("Payments are not connected yet", "<p>Payment for this plan is still being set up. The prices on the pricing page are already final — please check back soon.</p>", "/pricing/", "Back to pricing");
+    return json({ error: "price_not_configured" }, 503);
+  }
+  const amountCents = Math.round(Number(priceUsd) * 100);
   if (env.DB) {
     await env.DB.prepare("INSERT INTO orders (id, user_id, plan, status, amount_cents, provider, session_id, created_at) VALUES (?, ?, ?, 'pending', ?, 'waffo', NULL, ?)")
       .bind(orderId, user ? String(user.id ?? user.email ?? "user") : `guest:${guestKey}`, tier, amountCents, Date.now()).run();
@@ -473,6 +479,43 @@ async function handlePayReturn(request, env) {
   return json({ order_status: order.status, tier: order.plan, redirect: "/" });
 }
 
+// Restore: a buyer who paid as a guest (entitlement granted by the
+// signature-verified webhook to the email the hosted checkout collected) signs in
+// later — on any device — and claims that paid tier here. Matching is by the
+// verified session identity only: the Google subject and account email the sign-in
+// proved. Nothing is ever granted from a return-URL parameter.
+async function handleRestore(request, env) {
+  const url = new URL(request.url);
+  const nav = wantsHtml(request);
+  const user = await currentUser(env, request);
+  if (!user) {
+    const next = encodeURIComponent("/api/pay/restore");
+    if (nav) return Response.redirect(`${url.origin}/api/auth/google/start?next=${next}`, 302);
+    return json({ error: "sign_in_required", sign_in_url: `/api/auth/google/start?next=${next}` }, 403);
+  }
+  if (!env.DB) {
+    if (nav) return noticePage("Almost there", "<p>We could not reach the order store just now. Please try again in a moment.</p>", "/pricing/", "Back to pricing");
+    return json({ error: "database_unavailable" }, 503);
+  }
+  let order = null;
+  for (const id of [user.google_sub, user.email].filter(Boolean)) {
+    order = await env.DB.prepare("SELECT id, plan, status FROM orders WHERE status = 'paid' AND user_id = ? ORDER BY created_at DESC LIMIT 1").bind(String(id)).first();
+    if (order) break;
+  }
+  const tier = user.tier || "free";
+  if (!order) {
+    if (nav) return noticePage("No purchase found", `<p>No completed purchase is attached to ${escapeHtml(user.email || "this account")} yet. If you paid as a guest with a different Google account, sign in with that account and try again.</p>`, "/pricing/", "Back to pricing");
+    return json({ restored: false, tier, reason: "no_paid_order" });
+  }
+  if (tier === order.plan) {
+    if (nav) return noticePage("Already active", `<p>Your ${escapeHtml(order.plan)} plan is already active on this account — nothing to restore.</p>`, "/pricing/", "Back to pricing");
+    return json({ restored: false, tier, reason: "already_active" });
+  }
+  await env.DB.prepare("UPDATE users SET tier = ? WHERE id = ?").bind(order.plan, user.id).run();
+  if (nav) return noticePage("Purchase restored", `<p>Your <strong>${escapeHtml(order.plan)}</strong> plan is active again on this account. Export with everything unlocked.</p>`, "/", "Back to the visualizer");
+  return json({ restored: true, tier: order.plan });
+}
+
 async function verifyWaffo(request, env, rawBody) {
   try {
     const header = request.headers.get("X-Waffo-Signature") || "";
@@ -551,6 +594,14 @@ async function handleWebhook(request, env) {
         const emailId = `u_${(await sha256Hex(email)).slice(0, 16)}`;
         await env.DB.prepare("INSERT INTO users (id, google_sub, email, tier, created_at) VALUES (?, NULL, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET tier = excluded.tier").bind(emailId, email, plan, Date.now()).run();
       }
+    }
+    // A guest order is keyed only by the visitor session (guest:<visitorKey>). Now
+    // that this signature-verified event names the paying email, bind the paid order
+    // to it server-side, so /api/pay/restore can match a later sign-in on any
+    // device. Only this webhook writes the binding — never the return URL.
+    if (email) {
+      const paidId = String(metadataOrderId || orderId || "");
+      await env.DB.prepare("UPDATE orders SET user_id = ? WHERE (user_id IS NULL OR user_id LIKE 'guest:%') AND (id = ? OR session_id = ?)").bind(String(email), paidId, sessionRef || "").run();
     }
   } else if (/refund|cancel|expire/i.test(type)) {
     if (userSub) await env.DB.prepare("UPDATE users SET tier = 'free' WHERE google_sub = ?").bind(userSub).run();
@@ -675,6 +726,7 @@ export async function handleApi(request, env, ctx) {
     if (path === "/api/pay/return" && method === "GET") return await handlePayReturn(request, env);
     if (path === "/api/pay/webhook" && method === "POST") return await handleWebhook(request, env);
     if (path === "/api/pay/portal" && method === "GET") return handlePortal(request, env);
+    if (path === "/api/pay/restore" && method === "GET") return await handleRestore(request, env);
     if (path === "/api/pay/status" && method === "GET") return handlePayStatus(env);
     if (path === "/api/exports" && method === "POST") return await handleExports(request, env);
     if (path === "/api/_site/contact" && method === "POST") return await handleContact(request, env);
