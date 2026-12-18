@@ -17,7 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
-_(none yet)_
+- 2026-12-18 · Checkout-to-hosted-page on production is code-complete but blocked by the Waffo store's own gate: store STO_7jtXaP8nnFqhkL4TJ60p4K has prodEnabled:false / payinStatus:not_live, so create-session returns "Store is not app — why: Verified live with the owner's live key: both request shapes return {"errors":[{"message":"Store is not approved for production payments","layer":"order"}]}; store query shows prodEnabled:false, payinStatus:not_live. Earlier rounds' "silent return to current p (from run_30b9b798-61c)
 
 ## Lessons
 - 2026-12-16 · Music Visualizer 设计契约已完成并通过校验：控件描边用 --line-ctl #6f837a（对工具面板约 3.9:1）、全站禁 1px 细分隔线、手机 390 主动作须在 422px 以上、风格总数只有 24（免费 12）一处可写。 — why: 首页渲染实测出 1.3:1 控件描边、9 处 hairline、手机横向溢出与首动作越半屏四类缺陷；数字不一致会让各页事实互相矛盾被质检拦下。 (from run_ed97a0f1-a00-design)

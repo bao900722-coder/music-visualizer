@@ -72,7 +72,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-a7548662-ccf-music-visualize.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://visualizer.yizuolab.com"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_a7548662-ccf"
 WAFFO_STORE_ID = "STO_7jtXaP8nnFqhkL4TJ60p4K"

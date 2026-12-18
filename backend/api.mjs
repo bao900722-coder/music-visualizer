@@ -220,7 +220,13 @@ async function handlePayPlan(request, env) {
 }
 
 function hasPaymentKeys(env) {
-  return Boolean((env.PAYMENT_MERCHANT_ID && env.PAYMENT_PRIVATE_KEY) || (env.PAYMENT_TEST_MERCHANT_ID && env.PAYMENT_TEST_PRIVATE_KEY));
+  // The environment decides, never which keys happen to be present: production
+  // charges with the live PAYMENT_* keys, the preview with PAYMENT_TEST_* (falling
+  // back to the live key would let a preview create real, live checkout sessions).
+  // The merchant id is one for both modes on Waffo; the private key fixes the mode.
+  const live = env.SHIPSITE_ENVIRONMENT === "production";
+  const merchant = env.PAYMENT_MERCHANT_ID || env.PAYMENT_TEST_MERCHANT_ID;
+  return live ? Boolean(merchant && env.PAYMENT_PRIVATE_KEY) : Boolean(merchant && env.PAYMENT_TEST_PRIVATE_KEY);
 }
 
 // Product ids the backend checkout charges with, set per environment by the Waffo
@@ -256,8 +262,8 @@ const CHECKOUT_TIERS = {
 function waffoKeys(env) {
   const live = env.SHIPSITE_ENVIRONMENT === "production";
   return {
-    merchant: live ? env.PAYMENT_MERCHANT_ID : env.PAYMENT_TEST_MERCHANT_ID,
-    key: (live ? env.PAYMENT_PRIVATE_KEY : env.PAYMENT_TEST_PRIVATE_KEY || env.PAYMENT_PRIVATE_KEY || "").replace(/\\n/g, "\n"),
+    merchant: live ? env.PAYMENT_MERCHANT_ID : env.PAYMENT_TEST_MERCHANT_ID || env.PAYMENT_MERCHANT_ID,
+    key: (live ? env.PAYMENT_PRIVATE_KEY : env.PAYMENT_TEST_PRIVATE_KEY || "").replace(/\\n/g, "\n"),
   };
 }
 
@@ -273,13 +279,21 @@ async function waffoSign(env, path, timestamp, bodyStr) {
 
 // Opens Waffo's hosted checkout session for the tier's own store product. The site's
 // project, tier and buyer ride in the metadata so the webhook can grant entitlement.
-async function waffoCreateSession(env, tier, user) {
+async function waffoCreateSession(env, tier, user, origin) {
   const { merchant } = waffoKeys(env);
   const productId = waffoProducts(env)[tier];
   const path = "/v1/actions/checkout/create-session";
-  const base = { productId, productType: tier === "release-pass" ? "onetime" : "subscription", currency: "USD" };
+  // Waffo's create-session contract: productId and currency are required;
+  // buyerEmail, successUrl and metadata are documented and metadata rides through
+  // to the webhook. There is no productType field — the product's own kind decides.
+  const base = { productId, currency: "USD" };
   const attempts = [
-    { ...base, metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID || "", shipsite_tier_id: tier, plan: tier, user_sub: user.sub || null, email: user.email || null } },
+    {
+      ...base,
+      buyerEmail: user.email || undefined,
+      successUrl: new URL("/api/pay/return", origin).toString(),
+      metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID || "", shipsite_tier_id: tier, plan: tier, user_sub: user.sub || null, email: user.email || null },
+    },
     base,
   ];
   let lastErr = "";
@@ -296,11 +310,12 @@ async function waffoCreateSession(env, tier, user) {
     } catch (err) { lastErr = err && err.message; continue; }
     const data = await res.json().catch(() => null);
     if (res.ok && data) {
-      const checkoutUrl = data?.session?.checkoutUrl || data?.checkoutUrl || data?.session?.checkout_url || null;
+      const checkoutUrl = data?.data?.session?.checkoutUrl || data?.session?.checkoutUrl || data?.checkoutUrl || data?.session?.checkout_url || null;
       if (checkoutUrl) return { checkoutUrl };
       lastErr = `no checkoutUrl in response: ${JSON.stringify(data).slice(0, 300)}`;
     } else {
-      lastErr = `waffo ${res.status}: ${JSON.stringify(data).slice(0, 300)}`;
+      const message = data?.errors?.[0]?.message || JSON.stringify(data).slice(0, 300);
+      lastErr = `waffo ${res.status}: ${message}`;
     }
   }
   throw new Error(lastErr || "waffo session failed");
@@ -313,12 +328,22 @@ function noticePage(title, bodyHtml, backHref, backLabel) {
   );
 }
 
+// A checkout that could not start tells the buyer why, in plain words, instead of
+// bouncing silently back to the pricing page. The payment platform's store approval
+// (prodEnabled) is a gate only the owner can clear in the provider's dashboard.
+function checkoutFailedPage(origin, tier, error) {
+  const body = /not approved for production/i.test(error)
+    ? "<p>Your payment could not start yet: the store's live payments are still going through the payment platform's approval (a short identity check). The plans and prices on the pricing page are final — please try again a little later.</p>"
+    : "<p>We could not open the payment page just now. This is usually momentary — please try again. If it keeps failing, contact us and we will look into it.</p>";
+  return noticePage("Checkout could not start", body, `/pricing/?checkout=failed&plan=${encodeURIComponent(tier)}`, "Back to pricing");
+}
+
 async function handleCheckout(request, env) {
   const url = new URL(request.url);
   const nav = wantsHtml(request);
   const tier = CHECKOUT_TIERS[(url.searchParams.get("plan") || "").toLowerCase()];
   if (!tier) {
-    if (nav) return Response.redirect(`${url.origin}/pricing/?checkout=plan_not_found`, 302);
+    if (nav) return noticePage("That plan is not available", "<p>The plan this link pointed to does not exist. Pick one of the plans on the pricing page.</p>", "/pricing/", "Back to pricing");
     return json({ error: "plan_not_found" }, 400);
   }
   const user = await currentUser(env, request);
@@ -331,15 +356,21 @@ async function handleCheckout(request, env) {
   }
   const products = waffoProducts(env);
   if (!hasPaymentKeys(env) || !products[tier]) {
-    // Payments are not ready yet: the pricing page says so in plain words.
-    if (nav) return Response.redirect(`${url.origin}/pricing/?checkout=payments_coming_soon`, 302);
+    // Payments are not ready yet: say so in plain words, never a silent bounce.
+    if (nav) return noticePage("Payments are not connected yet", "<p>Online payment is being set up for this site. Please check back soon — the plans and prices on the pricing page are already final.</p>", "/pricing/", "Back to pricing");
     return json({ error: "payment_not_connected" }, 503);
   }
   let session = null;
-  try { session = await waffoCreateSession(env, tier, user); } catch (err) { console.error("waffo_checkout_error", err && err.message); }
+  let lastError = "";
+  try {
+    session = await waffoCreateSession(env, tier, user, url.origin);
+  } catch (err) {
+    lastError = (err && err.message) || "";
+    console.error("waffo_checkout_error", lastError);
+  }
   if (!session?.checkoutUrl) {
-    if (nav) return Response.redirect(`${url.origin}/pricing/?checkout=checkout_failed`, 302);
-    return json({ error: "checkout_failed" }, 502);
+    if (nav) return checkoutFailedPage(url.origin, tier, lastError);
+    return json({ error: "checkout_failed", detail: lastError || undefined }, 502);
   }
   return Response.redirect(session.checkoutUrl, 302);
 }
