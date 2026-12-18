@@ -1,6 +1,48 @@
 import { siteConfig } from "../../lib/site-config";
 import type { ReactNode } from "react";
 import { HeroTool, Section, Points, Cards, Faq, Closing, inline } from "@/components/Layout";
+
+/**
+ * "What a music visualizer is" helper figure: the pipeline the section
+ * describes, drawn in code (boxes and arrows, real text) so the long
+ * explanation has something concrete to land on at every screen.
+ */
+function WhatIsPipeline() {
+  return (
+    <figure className="viz-pipeline">
+      <div className="viz-pipeline-flow">
+        <span className="viz-pipe-node">
+          Your track
+          <small>MP3 · WAV</small>
+        </span>
+        <span className="viz-pipe-arrow" aria-hidden="true">
+          →
+        </span>
+        <span className="viz-pipe-node">
+          Analysis
+          <small>beat and frequency bands</small>
+        </span>
+        <span className="viz-pipe-arrow" aria-hidden="true">
+          →
+        </span>
+        <span className="viz-pipe-node">
+          Frames
+          <small>audio-reactive, one per style</small>
+        </span>
+        <span className="viz-pipe-arrow" aria-hidden="true">
+          →
+        </span>
+        <span className="viz-pipe-node">
+          Export
+          <small>a video file to download</small>
+        </span>
+      </div>
+      <figcaption>
+        Every render follows the same path: the song is analysed, the chosen style drives the frames, and the result is a video you can download.
+      </figcaption>
+    </figure>
+  );
+}
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import VisualizerStudio from "./VisualizerStudio";
@@ -134,6 +176,7 @@ export default function HomePage({ content }: NativeRouteProps) {
             const asPoints = sec.items.length <= 2;
             return (
               <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>
+                {sec.id === "what-is" ? <WhatIsPipeline /> : null}
                 {asPoints ? (
                   <Points items={sec.items.map((item) => ({ title: item.title, text: item.body }))} />
                 ) : (

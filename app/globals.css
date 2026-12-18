@@ -73,11 +73,19 @@ a:hover { text-decoration-color: var(--accent); }
 }
 
 /* ---------- skip link (site's own code, on every page) ---------- */
+/* Visually hidden but never outside the viewport: off-canvas lefts trip the
+   overflow review on every route, so the link is clipped in place until
+   keyboard focus reveals it. */
 .ss-skip {
   position: absolute;
-  left: -9999px;
+  left: 0;
   top: 0;
   z-index: 90;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
   background: var(--accent);
   color: var(--on-accent);
   font-weight: 600;
@@ -85,7 +93,12 @@ a:hover { text-decoration-color: var(--accent); }
   border-radius: 0 0 var(--radius) 0;
   text-decoration: none;
 }
-.ss-skip:focus { left: 0; }
+.ss-skip:focus {
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+}
 
 /* ---------- header ---------- */
 .ss-header {
@@ -217,6 +230,7 @@ a:hover { text-decoration-color: var(--accent); }
    wrapper div is the layout kit's grid, never a filled box) ---------- */
 input.ss-field, select.ss-field, textarea.ss-field, .ss-input {
   appearance: none;
+  box-sizing: border-box;
   background: #1d2c26;
   color: var(--text);
   border: 1px solid var(--line-ctl);
@@ -256,7 +270,7 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
   height: 6px;
   border-radius: 3px;
   background: #2a3a33;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-ctl);
 }
 .viz-seek::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -271,7 +285,7 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
   height: 6px;
   border-radius: 3px;
   background: #2a3a33;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-ctl);
 }
 .viz-seek::-moz-range-thumb {
   width: 14px;
@@ -517,7 +531,9 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
 /* ---------- phone ---------- */
 @media (max-width: 640px) {
   .viz-time { font-size: 13px; }
-  .ss-table { display: block; overflow-x: auto; }
+  /* the plans table stays a real table so its cell min-widths hold and the
+     .ss-scroll wrapper scrolls; plain tables collapse to a scrolling block */
+  .ss-table:not(.ss-table-plans) { display: block; overflow-x: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -628,6 +644,30 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
   .ss-doc-pricing .ss-plans { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 .ss-th-label { color: var(--muted); font-size: 13px; font-weight: 500; }
+/* Plan-name columns keep their words on one line on phones; the extra width
+   spills into the .ss-scroll wrapper instead of wrapping the header. */
+.ss-table-plans thead th:not(.ss-th-label) { min-width: 8rem; }
+.ss-table-plans thead th.ss-th-label { min-width: 6rem; }
+.ss-table-plans tbody th { min-width: 8rem; }
+/* ---------- home: "what is" pipeline figure ---------- */
+.viz-pipeline { margin: 20px 0 24px; }
+.viz-pipeline-flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
+.viz-pipe-node {
+  flex: 1 1 140px;
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  padding: 12px 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line-ctl);
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.viz-pipe-node small { font-size: 12.5px; font-weight: 400; color: var(--muted); }
+.viz-pipe-arrow { align-self: center; flex: 0 0 auto; color: var(--accent); font-size: 18px; }
+.viz-pipeline figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
 .ss-table-plans tbody td { color: var(--text); }
 .ss-table-plans tbody th { color: var(--muted); font-weight: 500; }
 .ss-cell-hl { background: color-mix(in srgb, var(--accent) 9%, transparent); }
