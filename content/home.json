@@ -2,7 +2,7 @@
   "title": "Music Visualizer — Free, No Watermark, No Sign-Up",
   "description": "Turn a song into a music visualizer video in your browser — free, no watermark, no sign-up, nothing uploaded. Full-length 1080p export on the free plan.",
   "h1": "Free Music Visualizer",
-  "heroText": "Pick a song, choose a visual style, and export a finished video right here in your browser. Music Visualizer renders everything on your own device: nothing is uploaded, no account is needed, and the download carries no watermark. Free is deliberately wide — full-length 1080p exports with no sign-up — and the paid plans only add what a device can do more of: sharper resolution, more styles, more exports a month. The [pricing page](/pricing/) shows exactly what each plan adds.",
+  "heroText": "Pick a song, choose a visual style, and export a finished video right here in your browser. Music Visualizer renders everything on your own device: nothing is uploaded, no account is needed, and the download carries no watermark. The [pricing page](/pricing/) shows exactly what each plan adds.",
   "ctas": [
     {
       "label": "Make your video",
@@ -122,7 +122,17 @@
     {
       "id": "faq",
       "title": "Questions about the tool",
-      "body": "These cover the points people check before they commit a release to a new tool. If yours is not here, the contact form is the fastest way to ask."
+      "body": "These cover the points people check before they commit a release to a new tool. If yours is not here, the contact form is the fastest way to ask.",
+      "table": {
+        "caption": "The export, by plan",
+        "columns": ["Export", "Free plan", "Paid plans"],
+        "rows": [
+          { "cells": ["Length", "Full-length tracks", "Full-length tracks"] },
+          { "cells": ["Resolution", "1080p", "Up to 4K"] },
+          { "cells": ["Frame rate", "30 fps", "60 fps on Pro"] },
+          { "cells": ["File format", "MP4, WebM where a browser cannot record MP4", "MP4, WebM where a browser cannot record MP4"] }
+        ]
+      }
     }
   ],
   "faq": [

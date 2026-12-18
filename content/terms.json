@@ -18,17 +18,51 @@
     {
       "id": "acceptable-use",
       "title": "Acceptable use",
-      "body": "Do not use the site to produce unlawful content, to infringe others' rights, or to interfere with the service or its payment flow. One account per person on paid plans; do not resell access."
+      "body": "",
+      "items": [
+        {
+          "title": "Use it lawfully",
+          "body": "Do not use the site to produce unlawful content, to infringe others' rights, or to interfere with the service or its payment flow."
+        },
+        {
+          "title": "One account per person",
+          "body": "One account per person on paid plans; do not resell access."
+        }
+      ]
     },
     {
       "id": "billing",
       "title": "Paid plans and billing",
-      "body": "Paid plans renew on the schedule shown on the pricing page until cancelled. You cancel from the billing portal, linked on the pricing page as “Manage or cancel your plan”: sign in with the Google account you paid with and follow the cancellation steps. Cancelling stops future charges and keeps the plan's allowance until the end of the paid period. Refunds follow the refund policy page. Prices are shown in US dollars; the payment provider may charge your card in your currency."
+      "body": "",
+      "table": {
+        "caption": "Billing at a glance",
+        "columns": ["Action", "Where it happens", "What it does"],
+        "rows": [
+          { "cells": ["Renewal", "Automatically, on the schedule shown on the pricing page", "The plan continues until you cancel"] },
+          { "cells": ["Cancellation", "The billing portal, linked on the pricing page as “Manage or cancel your plan” — sign in with the Google account you paid with and follow the cancellation steps", "Stops future charges and keeps the plan's allowance until the end of the paid period"] },
+          { "cells": ["Refunds", "The refund policy page", "Refunds follow that policy"] },
+          { "cells": ["Prices", "Shown in US dollars", "The payment provider may charge your card in your currency"] }
+        ]
+      }
     },
     {
       "id": "term-and-termination",
       "title": "Term and termination",
-      "body": "These terms apply while you use the site. If you breach them — for example by unlawful use, payment abuse or interfering with the service — the consequences are: suspension of your access, termination of the service to you, cancellation of a purchased plan or pass without refund, and refusal of further support. You can stop using the site at any time; paid periods already paid for run their course unless the breach clause applies."
+      "body": "",
+      "items": [
+        {
+          "title": "While you use the site",
+          "body": "These terms apply while you use the site."
+        },
+        {
+          "title": "If you breach them",
+          "body": "For example by unlawful use, payment abuse or interfering with the service, the consequences are: suspension of your access, termination of the service to you, cancellation of a purchased plan or pass without refund, and refusal of further support."
+        },
+        {
+          "title": "Leaving on your own",
+          "body": "You can stop using the site at any time; paid periods already paid for run their course unless the breach clause applies."
+        }
+      ]
     },
     {
       "id": "liability",

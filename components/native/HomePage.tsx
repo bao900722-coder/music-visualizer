@@ -45,6 +45,7 @@ function WhatIsPipeline() {
 }
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { splitLead } from "@/lib/splitLead";
 import VisualizerStudio from "./VisualizerStudio";
 import type { NativeRouteProps } from "./registry";
 
@@ -86,12 +87,11 @@ export default function HomePage({ content }: NativeRouteProps) {
   const cta = ctas.find((c) => c.primary) ?? ctas[0];
   const sections = content.sections ?? [];
   const faqEntries = content.faq ?? [];
+  // The FAQ lives in the page's last section, which may also carry a table —
+  // both give the closing text run something to land on.
+  const faqSectionId = sections.length ? sections[sections.length - 1].id : "";
 
   const isBodyOnly = (sec: Sectionish) => !sec.items?.length && !sec.steps?.length && !sec.table;
-  let lastBodyOnly = -1;
-  sections.forEach((sec, index) => {
-    if (isBodyOnly(sec)) lastBodyOnly = index;
-  });
 
   return (
     <>
@@ -103,20 +103,54 @@ export default function HomePage({ content }: NativeRouteProps) {
           <VisualizerStudio ui={t} lang="en" payLive={siteConfig.publicSalesAllowed === true} />
         </HeroTool>
 
-        {sections.map((sec, index) => {
+        {sections.map((sec) => {
+          if (sec.id === faqSectionId && faqEntries.length > 0) {
+            return (
+              <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>
+                {sec.table ? (
+                  <div className="ss-scroll">
+                    <table className="ss-table">
+                      <caption>{sec.table.caption}</caption>
+                      <thead>
+                        <tr>
+                          {sec.table.columns.map((col) => (
+                            <th key={col} scope="col">{col}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {sec.table.rows.map((row, ri) => (
+                          <tr key={ri}>
+                            {row.cells.map((cell, ci) => (
+                              <td key={ci}>{inline(cell)}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : null}
+                <Faq items={faqEntries} />
+              </Section>
+            );
+          }
           if (sec.steps?.length) {
             return (
               <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>
                 <ol className="ss-steps">
-                  {sec.steps.map((step, i) => (
-                    <li key={i}>
-                      <span className="ss-step-num" aria-hidden="true">{i + 1}</span>
-                      <div>
-                        <h3>{step.title}</h3>
-                        <p>{inline(step.body)}</p>
-                      </div>
-                    </li>
-                  ))}
+                  {sec.steps.map((step, i) => {
+                    const { lead, detail } = splitLead(step.body);
+                    return (
+                      <li key={i}>
+                        <span className="ss-step-num" aria-hidden="true">{i + 1}</span>
+                        <div>
+                          <h3>{step.title}</h3>
+                          <p>{inline(lead)}</p>
+                          {detail ? <p className="ss-step-detail">{inline(detail)}</p> : null}
+                        </div>
+                      </li>
+                    );
+                  })}
                 </ol>
               </Section>
             );
@@ -204,13 +238,6 @@ export default function HomePage({ content }: NativeRouteProps) {
             );
           }
           if (isBodyOnly(sec)) {
-            if (index === lastBodyOnly && faqEntries.length > 0) {
-              return (
-                <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>
-                  <Faq items={faqEntries} />
-                </Section>
-              );
-            }
             return (
               <Section key={sec.id} id={sec.id} title={sec.title} band>
                 <p>{inline(sec.body)}</p>

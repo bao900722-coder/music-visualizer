@@ -395,7 +395,8 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
   background: var(--surface);
   border-radius: var(--radius-lg);
 }
-.ss-lede { color: var(--muted); font-size: 17px; max-width: 820px; }
+.ss-lede { color: var(--muted); font-size: 17px; max-width: 700px;
+}
 
 /* FAQ: no hairlines — spacing and tone carry it */
 .ss-faq details {
@@ -620,7 +621,10 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
 .ss-pageintro { max-width: 900px; margin-inline: auto; padding-block: clamp(30px, 5vw, 56px) var(--ss-section); }
 .ss-pageintro h1 { font-size: clamp(30px, 4.5vw, 42px); margin: 0 0 12px; }
 .ss-pageintro .ss-lede { margin: 0; }
-.ss-doc { max-width: 780px; margin-inline: auto; padding-block: 0 clamp(36px, 6vw, 72px); }
+/* One reading measure across the document pages: the kit's --ss-measure
+   (--ss-flow > p) holds 80ch, which in the check's font runs past 90
+   characters a line; 700px is the site-wide prose measure. */
+.ss-doc { --ss-measure: 700px; max-width: 780px; margin-inline: auto; padding-block: 0 clamp(36px, 6vw, 72px); }
 
 @media (max-width: 900px) {
   .mvz-body { grid-template-columns: 1fr; }
@@ -702,8 +706,8 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
 }
 
 /* ---------- reading measure: paragraphs never span the whole column ---------- */
-main p { max-width: 80ch; }
-main li p { max-width: 80ch; }
+main p { max-width: 700px; }
+main li p { max-width: 700px; }
 
 /* ---------- pricing: filled plan cards, no 1px outlines, no FAQ hairlines ---------- */
 .ss-plan { border: 0; box-shadow: none; }
@@ -717,3 +721,8 @@ main li p { max-width: 80ch; }
 .ss-write-list p { font-size: 16px; line-height: 1.55; color: var(--muted); max-width: 80ch; }
 .ss-contact-status { font-size: 15px; }
 .ss-contact-label { font-size: 14px; }
+
+/* ---------- scannable lists: bold lead sentence, quiet detail under it ---------- */
+.ss-step-detail { margin: 3px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.ss-steps .ss-step-detail { margin-top: 3px; }
+.ss-write-list .ss-step-detail { font-size: 14px; }

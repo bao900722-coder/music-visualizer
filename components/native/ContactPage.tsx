@@ -3,6 +3,7 @@ import { Section, inline } from "@/components/Layout";
 import { PageIntro, SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import ContactForm from "@/components/site/ContactForm";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { splitLead } from "@/lib/splitLead";
 import type { NativeRouteProps } from "./registry";
 
 type Sectionish = NonNullable<NativeRouteProps["content"]["sections"]>[number];
@@ -33,12 +34,16 @@ export default function ContactPage({ content }: NativeRouteProps) {
                 <aside className="ss-contact-aside" id={what.id}>
                   <h2>{what.title}</h2>
                   <ul className="ss-write-list">
-                    {(what.items ?? []).map((item) => (
-                      <li key={item.title}>
-                        <h3>{item.title}</h3>
-                        <p>{inline(item.body)}</p>
-                      </li>
-                    ))}
+                    {(what.items ?? []).map((item) => {
+                      const { lead, detail } = splitLead(item.body);
+                      return (
+                        <li key={item.title}>
+                          <h3>{item.title}</h3>
+                          <p>{inline(lead)}</p>
+                          {detail ? <p className="ss-step-detail">{inline(detail)}</p> : null}
+                        </li>
+                      );
+                    })}
                   </ul>
                 </aside>
               ) : null}
