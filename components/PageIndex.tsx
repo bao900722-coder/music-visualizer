@@ -66,6 +66,12 @@ export function PageIndex({ indexedPage }: { indexedPage: string }) {
         if (/px\s+\S+px/.test(style.gridTemplateColumns)) {
           grid.style.gridTemplateColumns = style.gridTemplateColumns;
           grid.style.columnGap = style.columnGap;
+          // The fixed index spans the window while the reading grid may be held
+          // narrower by the page shell (main, .ss-doc caps, gutters). Give the
+          // index grid the reading grid's own width: both stay centred on the
+          // page axis, so column 2 starts on the prose rail's line instead of
+          // inside the text.
+          grid.style.inlineSize = `${track.getBoundingClientRect().width}px`;
         }
       }
       const start = first.getBoundingClientRect().top;

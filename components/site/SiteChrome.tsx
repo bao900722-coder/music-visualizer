@@ -17,8 +17,8 @@ export function SiteHeader({ config = siteConfig, currentPath }: { config: SiteC
   const t = uiStringsFor("en");
   const here = normalizeRoutePath(currentPath ?? pathname ?? "/");
   const planName = (planId: string) =>
-    planId === "free" ? "Free" : planId === "release_pass" || planId === "release-pass" ? "Release Pass"
-      : planId === "plus-annual" ? "Plus annual" : planId === "pro-annual" ? "Pro annual"
+    planId === "free" ? "Free" : planId === "release-pass" || planId === "release_pass" ? "Release Pass"
+      : planId === "creator-annual" ? "Creator annual" : planId === "studio-annual" ? "Studio annual"
       : planId.charAt(0).toUpperCase() + planId.slice(1);
   return (
     <>

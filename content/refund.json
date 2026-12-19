@@ -14,7 +14,7 @@
     {
       "id": "cancelling-a-subscription",
       "title": "Cancelling a subscription",
-      "body": "The Creator and Studio subscriptions can be cancelled any time from your account, and cancellation stops the next charge. You keep access to your plan's exports and resolution, including 4K/60fps, until the end of the period you have already paid for."
+      "body": "Creator and Studio can be cancelled any time from your account, and cancellation stops the next charge. You keep your plan's exports and quality — up to 4K/60fps — until the end of the period you have already paid for."
     },
     {
       "id": "refunds",
@@ -30,11 +30,11 @@
   "faq": [
     {
       "question": "What happens to unused credits when I cancel?",
-      "answer": "You keep using your plan at full limits until the paid period ends. After that, any export allowance tied to the plan stops renewing; a Release Pass bought separately does not expire with a subscription and stays valid."
+      "answer": "You keep using your plan at full limits until the paid period ends, and your monthly allowance does not carry over after that. A Release Pass runs on its own 7-day clock from the day it was bought, whether or not you hold a subscription."
     },
     {
-      "question": "Is the first month refundable?",
-      "answer": "Yes. The $1 first month for new customers follows the same 14-day refund rule as any other charge. Cancel before the month ends to avoid the regular price renewing."
+      "question": "Do Release Pass exports expire?",
+      "answer": "Yes. The pass's 5 exports never expire, so you can use them whenever a release needs them. On Creator and Studio the monthly allowance does not carry over: it resets to your plan's full amount on the 1st of each month."
     }
   ],
   "schema": {

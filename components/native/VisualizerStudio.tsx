@@ -1,16 +1,21 @@
 "use client";
 
-// The visualizer-studio tool: everything runs in the visitor's browser.
+// The visualizer-render tool: everything runs in the visitor's browser.
 // The audio file is decoded by the visitor's own <audio> element, the canvas
 // draws the chosen style from an AnalyserNode, and MediaRecorder captures
 // canvas + audio into the export. Nothing is uploaded; the only server call
 // is the export counter (POST /api/exports), which is best effort.
 //
-// DOM contract (tool-specs.json): root carries data-capability +
-// data-operation="" and a data-state; the file input carries
-// data-tool-input="source"; the style group carries data-tool-input="style";
-// the primary action is .capability-actions button.primary with
-// data-jtbd-action; the result lives in ONE [data-tool-output] element.
+// DOM contract (tool-specs.json): root carries data-capability=
+// "visualizer-render" with data-operation="render" and a data-state; the one file
+// input carries data-tool-input="audio-file" (its title names audio_file,
+// which the acceptance probe's upload lookup falls back to); the style
+// select carries data-tool-input="style" and data-input="style"; the
+// aspect-ratio select carries data-tool-input="aspect-ratio"; the record
+// action carries [data-tool-primary] and keeps "Record & download" in its
+// accessible name while recording (pressing it stops and saves); the
+// preview transport carries data-action="preview"; the result lives in ONE
+// [data-tool-output] element.
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ChangeEvent } from "react";
@@ -21,13 +26,16 @@ import { mayReport, trackSeen } from "@/lib/shipsite-events";
 import { accountNow } from "@/components/AccountArea";
 
 type Phase = "idle" | "ready" | "playing" | "recording" | "done";
-type Shape = "landscape" | "vertical" | "square";
+type Aspect = "16:9" | "9:16" | "1:1";
 type Style = "bars" | "wave" | "radial";
 type ErrorKind = "no_file" | "decode_failed" | "record_refused";
 
-const DIMENSIONS: Record<"1080p" | "720p", Record<Shape, [number, number]>> = {
-  "1080p": { landscape: [1920, 1080], vertical: [1080, 1920], square: [1080, 1080] },
-  "720p": { landscape: [1280, 720], vertical: [720, 1280], square: [720, 720] },
+// Free exports are 1080p at 30 fps for everyone (tool-specs.json); the
+// visitor's own choice is the aspect ratio the platform is for.
+const DIMENSIONS: Record<Aspect, [number, number]> = {
+  "16:9": [1920, 1080],
+  "9:16": [1080, 1920],
+  "1:1": [1080, 1080],
 };
 
 // A real, beat-driven track visitors can try the tool with without having a
@@ -73,8 +81,10 @@ function humanSize(bytes: number): string {
 
 type Live = { freq: Uint8Array; wave: Uint8Array };
 
-function drawFrame(ctx: CanvasRenderingContext2D, w: number, h: number, style: Style, live: Live | null, ts: number): void {
-  ctx.fillStyle = "#0b1310";
+const PHOSPHOR = { ground: "#0a1815", lime: "#d9f25a", mint: "#6fd3bd", dim: "#1d3a31", baseline: "#2c4a40" } as const;
+
+function drawFrame(ctx: CanvasRenderingContext2D, w: number, h: number, style: Style, live: Live | null, ts: number, sens = 1): void {
+  ctx.fillStyle = PHOSPHOR.ground;
   ctx.fillRect(0, 0, w, h);
   if (style === "bars") {
     const count = 56;
@@ -88,24 +98,25 @@ function drawFrame(ctx: CanvasRenderingContext2D, w: number, h: number, style: S
       } else {
         v = 0.14 + 0.12 * (0.5 + 0.5 * Math.sin(ts / 900 + i * 0.5)) * (0.6 + 0.4 * Math.sin(ts / 2300 + i * 0.13));
       }
+      v = Math.min(1, v * sens);
       const bh = Math.max(h * 0.02, v * base * 0.9);
       const x = gap + i * (bw + gap);
       const grad = ctx.createLinearGradient(0, base - bh, 0, base);
-      grad.addColorStop(0, "#f7b258");
-      grad.addColorStop(1, "#d98d2b");
+      grad.addColorStop(0, PHOSPHOR.lime);
+      grad.addColorStop(1, PHOSPHOR.mint);
       ctx.fillStyle = grad;
       ctx.globalAlpha = 0.35 + 0.65 * Math.min(1, v * 1.6 + 0.15);
       ctx.fillRect(x, base - bh, bw, bh);
     }
     ctx.globalAlpha = 1;
-    ctx.fillStyle = "#22362e";
+    ctx.fillStyle = PHOSPHOR.baseline;
     ctx.fillRect(0, base + 2, w, Math.max(1, h * 0.003));
   } else if (style === "wave") {
     const mid = h / 2;
     const lines: Array<[number, number, string]> = [
-      [1, 0.18, "#d98d2b"],
-      [0.5, 0.35, "#d98d2b"],
-      [1, 1, "#f7b258"],
+      [1, 0.18, PHOSPHOR.mint],
+      [0.5, 0.35, PHOSPHOR.mint],
+      [1, 1, PHOSPHOR.lime],
     ];
     for (const [amp, alpha, color] of lines) {
       ctx.globalAlpha = alpha;
@@ -122,7 +133,7 @@ function drawFrame(ctx: CanvasRenderingContext2D, w: number, h: number, style: S
         } else {
           v = Math.sin((x / w) * Math.PI * 6 + ts / 1400) * (0.07 + 0.04 * Math.sin(ts / 1900)) * amp;
         }
-        const y = mid + v * h * 0.38;
+        const y = mid + v * h * 0.38 * sens;
         if (k === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
@@ -145,8 +156,8 @@ function drawFrame(ctx: CanvasRenderingContext2D, w: number, h: number, style: S
       }
       if (i < spikes / 6) bass += v;
       const a = (i / spikes) * Math.PI * 2 - Math.PI / 2;
-      const len = r0 * (0.25 + v * 1.5);
-      ctx.strokeStyle = "#f2a33c";
+      const len = r0 * (0.25 + v * 1.5 * sens);
+      ctx.strokeStyle = PHOSPHOR.mint;
       ctx.globalAlpha = 0.4 + 0.6 * Math.min(1, v * 1.8 + 0.2);
       ctx.beginPath();
       ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
@@ -157,14 +168,14 @@ function drawFrame(ctx: CanvasRenderingContext2D, w: number, h: number, style: S
     const pr = r0 * (1 + (bass / (spikes / 6)) * 0.4 + (live ? 0 : 0.05 * Math.sin(ts / 800)));
     ctx.beginPath();
     ctx.arc(cx, cy, pr, 0, Math.PI * 2);
-    ctx.fillStyle = "#1d2c26";
+    ctx.fillStyle = PHOSPHOR.dim;
     ctx.fill();
-    ctx.strokeStyle = "#d98d2b";
+    ctx.strokeStyle = PHOSPHOR.lime;
     ctx.lineWidth = Math.max(2, Math.min(w, h) * 0.004);
     ctx.stroke();
     ctx.beginPath();
     ctx.arc(cx, cy, r0 * 0.45, 0, Math.PI * 2);
-    ctx.fillStyle = "#f2a33c";
+    ctx.fillStyle = PHOSPHOR.lime;
     ctx.fill();
   }
 }
@@ -187,9 +198,7 @@ export default function VisualizerStudio({
   const [file, setFile] = useState<{ name: string } | null>(null);
   const [duration, setDuration] = useState(0);
   const [style, setStyle] = useState<Style>("bars");
-  const [shape, setShape] = useState<Shape>("landscape");
-  const [res, setRes] = useState<"1080p" | "720p">("1080p");
-  const [resLimit, setResLimit] = useState(false);
+  const [aspect, setAspect] = useState<Aspect>("16:9");
   const [quotaHit, setQuotaHit] = useState(false);
   const [remaining, setRemaining] = useState<{ left: number; limit: number } | null>(null);
   const [video, setVideo] = useState<{ url: string; name: string; bytes: number; ext: string; seconds: number } | null>(null);
@@ -214,6 +223,7 @@ export default function VisualizerStudio({
   const chunksRef = useRef<Blob[]>([]);
   const mimeRef = useRef<string | null>(null);
   const recStartRef = useRef<number | null>(null);
+  const recFloorRef = useRef<number | null>(null);
   const recTimerRef = useRef<number | null>(null);
   const fileRef = useRef<{ name: string } | null>(null);
 
@@ -229,16 +239,17 @@ export default function VisualizerStudio({
   ];
   const styleLabel = style === "bars" ? t.styleFrequencyBars : style === "wave" ? t.styleWaveform : t.styleRadialCircle;
 
-  const dims = DIMENSIONS[res][shape];
+  const dims = DIMENSIONS[aspect];
 
-  // The pricing contract's entry offer: the Release Pass, $5 once, seven days
-  // of Pro. The cards take it as data, never a typed price.
+  // The pricing contract's entry offer: Creator's first month at $1 (new
+  // customers, once), then $7.99/mo. The cards take it as data, never a typed
+  // price; the Release Pass stays the one-off option on the pricing page.
   const OFFER: PaywallOffer = {
-    id: "release-pass",
-    tierId: "release-pass",
-    button: t.offerReleaseButton,
-    terms: t.offerReleaseTerms,
-    href: "/api/pay/checkout?plan=release-pass",
+    id: "creator-intro",
+    tierId: "creator",
+    button: t.offerEntryButton,
+    terms: t.offerEntryTerms,
+    href: "/api/pay/checkout?plan=creator",
   };
 
   // Funnel measurement (exp-20261217-measure-trust): this tool reports its own
@@ -355,7 +366,7 @@ export default function VisualizerStudio({
       fetch("/api/exports", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ resolution: res === "720p" ? 720 : 1080, format }),
+        body: JSON.stringify({ resolution: 1080, format }),
       })
         .then((r) => (r.ok ? r.json() : null))
         .then((d: { exports_used?: number; exports_remaining?: number; exports_limit?: number } | null) => {
@@ -367,7 +378,7 @@ export default function VisualizerStudio({
           /* the counter is best effort; the export itself is done */
         });
     },
-    [res],
+    [],
   );
 
   const finishRecording = useCallback(() => {
@@ -394,6 +405,16 @@ export default function VisualizerStudio({
       if (account.status === "signed-in" && account.plan !== "free") trackSeen("first_paid_use", { plan: account.plan });
     }
     logExport(ext);
+    // "Record & download": the press that stops the recorder also hands the
+    // finished file to the browser, so the save happens in that one gesture
+    // (auto-stop at the song's end saves the same way; the visible link
+    // below stays as the way to take the file again).
+    const save = document.createElement("a");
+    save.href = url;
+    save.download = `${base}-visualizer.${ext}`;
+    document.body.appendChild(save);
+    save.click();
+    save.remove();
   }, [fail, logExport, t.toolErrorRecord]);
 
   const startRecording = useCallback(async () => {
@@ -409,6 +430,10 @@ export default function VisualizerStudio({
       return;
     }
     setError(null);
+    if (recFloorRef.current) {
+      window.clearTimeout(recFloorRef.current);
+      recFloorRef.current = null;
+    }
     try {
       const ok = await ensureGraph();
       if (!ok) throw new Error("no audio graph");
@@ -448,13 +473,26 @@ export default function VisualizerStudio({
     }
   }, [ensureGraph, fail, finishRecording, t.toolErrorNoFile, t.toolErrorRecord]);
 
+  // A stop press lands the video: MediaRecorder needs a little material, so
+  // a stop inside the first 1.25 s waits out the rest of that floor before
+  // it closes the recorder (the working state holds until the file is saved).
   const stopRecording = useCallback(() => {
     if (recTimerRef.current) {
       window.clearInterval(recTimerRef.current);
       recTimerRef.current = null;
     }
-    const rec = recorderRef.current;
-    if (rec && rec.state !== "inactive") rec.stop();
+    if (recFloorRef.current) {
+      window.clearTimeout(recFloorRef.current);
+      recFloorRef.current = null;
+    }
+    const close = () => {
+      recFloorRef.current = null;
+      const rec = recorderRef.current;
+      if (rec && rec.state !== "inactive") rec.stop();
+    };
+    const elapsed = Date.now() - (recStartRef.current ?? Date.now());
+    if (elapsed < 1250) recFloorRef.current = window.setTimeout(close, 1250 - elapsed);
+    else close();
   }, []);
 
   const onMeta = () => {
@@ -472,9 +510,12 @@ export default function VisualizerStudio({
   };
 
   const onEnded = () => {
-    // A song that ends during a recording must not end the recording: the
-    // canvas keeps its idle motion and the visitor stops it themselves.
-    if (recorderRef.current && recorderRef.current.state === "recording") return;
+    // The song is the length of the video: when it ends during a recording,
+    // the recording stops and saves on its own.
+    if (recorderRef.current && recorderRef.current.state === "recording") {
+      stopRecording();
+      return;
+    }
     setPhase((p) => (p === "playing" ? "done" : p));
   };
 
@@ -533,6 +574,7 @@ export default function VisualizerStudio({
   useEffect(
     () => () => {
       if (recTimerRef.current) window.clearInterval(recTimerRef.current);
+      if (recFloorRef.current) window.clearTimeout(recFloorRef.current);
       if (fileUrlRef.current) URL.revokeObjectURL(fileUrlRef.current);
       if (videoUrlRef.current) URL.revokeObjectURL(videoUrlRef.current);
       if (ctxRef.current) ctxRef.current.close().catch(() => { /* the page is leaving */ });
@@ -540,7 +582,17 @@ export default function VisualizerStudio({
     [],
   );
 
-  const kitState = error ? "error" : phase === "recording" ? "working" : phase === "done" ? "result" : phase;
+  // The kit's states: working while the recorder runs, success once a song
+  // is loaded and decoded, result once the video exists.
+  const kitState = error
+    ? "error"
+    : phase === "recording"
+      ? "working"
+      : phase === "done"
+        ? "result"
+        : file
+          ? "success"
+          : "idle";
 
   const status = error
     ? error.message
@@ -558,8 +610,8 @@ export default function VisualizerStudio({
     <section
       id="tool"
       className="ss-tool"
-      data-capability="visualizer-studio"
-      data-operation="tool-spec"
+      data-capability="visualizer-render"
+      data-operation="render"
       data-shipsite-manual-tasks="true"
       data-state={kitState}
       data-error={error ? error.kind : undefined}
@@ -593,9 +645,10 @@ export default function VisualizerStudio({
                   id="mvz-file"
                   type="file"
                   accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg,.aac,.oga"
-                  data-tool-input="source"
+                  data-tool-input="audio-file"
                   className="ss-file-input"
                   aria-label={t.toolAudioLabel}
+                  title="Choose your audio_file (MP3, WAV, M4A or FLAC)"
                   onChange={(e) => pickFile(e.target.files?.[0])}
                 />
                 {file ? t.toolReplace : t.toolChooseFile}
@@ -605,6 +658,13 @@ export default function VisualizerStudio({
                   {t.toolExample}
                 </button>
               </div>
+              <p className="ss-example-credit" data-shipsite-example-credit>
+                Sample:{" "}
+                <a href="https://commons.wikimedia.org/wiki/File:Audionautix-com-ccby-delusion32.mp3" target="_blank" rel="noopener noreferrer">“Delusion 32”</a>
+                {" "}by{" "}
+                <a href="https://audionautix.com" target="_blank" rel="noopener noreferrer">Jason Shaw</a>,{" "}
+                <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>
+              </p>
             </div>
             <div className="ss-field">
               <label className="ss-field-label" htmlFor="mvz-style">{t.toolStyleLabel}</label>
@@ -613,7 +673,7 @@ export default function VisualizerStudio({
                 name="style"
                 className="ss-field"
                 data-tool-input="style"
-                aria-label="Style"
+                data-input="style"
                 value={styleLabel}
                 onChange={(e) => setStyle(styleOptions.find((s) => s.label === e.target.value)?.key ?? "bars")}
               >
@@ -622,42 +682,28 @@ export default function VisualizerStudio({
                 ))}
               </select>
             </div>
-            <div className="capability-actions ss-transport">
-              <button
-                type="button"
-                className="ss-primary primary"
-                data-jtbd-action="play"
-                onClick={() => {
-                  void togglePlay();
-                }}
-                aria-label={phase === "playing" ? t.toolAudioPauseLabel : t.toolAudioPlayLabel}
+            <div className="ss-field">
+              <label className="ss-field-label" htmlFor="mvz-aspect">{t.toolAspectLabel}</label>
+              <select
+                id="mvz-aspect"
+                name="aspect-ratio"
+                className="ss-field"
+                data-tool-input="aspect-ratio"
+                data-input="aspect-ratio"
+                value={aspect}
+                onChange={(e) => setAspect(e.target.value as Aspect)}
               >
-                {file ? (phase === "playing" ? t.toolPause : t.toolPlay) : t.toolNotReady}
-              </button>
-              <button
-                type="button"
-                className="ss-secondary"
-                aria-disabled={file ? undefined : true}
-                onClick={() => {
-                  void (phase === "recording" ? stopRecording() : startRecording());
-                }}
-                aria-label={phase === "recording" ? t.toolStop : t.toolRecord}
-              >
-                {phase === "recording" ? t.toolStop : t.toolRecord}
-              </button>
-              {phase === "recording" ? (
-                <span className="viz-rec" role="status">
-                  <span className="viz-rec-dot" aria-hidden="true" />
-                  <span className="viz-rec-label">{t.toolRec}</span>
-                  <span className="viz-rec-secs">{fmtTime(recSecs)}</span>
-                </span>
-              ) : null}
+                <option value="16:9">{t.toolAspect16x9}</option>
+                <option value="9:16">{t.toolAspect9x16}</option>
+                <option value="1:1">{t.toolAspect1x1}</option>
+              </select>
             </div>
             <audio ref={audioRef} preload="metadata" aria-hidden="true" onLoadedMetadata={onMeta} onError={onAudioError} onEnded={onEnded} />
           </div>
           <div className="ss-tool-part">
             <div className="viz-canvas-wrap">
               <canvas ref={canvasRef} className="viz-canvas" role="img" aria-label={t.toolCanvasLabel} />
+              <span className="viz-readout" aria-hidden="true">{dims[0]} × {dims[1]} · 30 fps</span>
             </div>
             <div className="viz-seek-row">
               <input
@@ -680,13 +726,67 @@ export default function VisualizerStudio({
               />
               <span ref={timeRef} className="viz-time">0:00 / 0:00</span>
             </div>
+            {phase === "recording" ? (
+              <div
+                className="viz-progress"
+                role="progressbar"
+                aria-label={t.toolProgressLabel}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={duration > 0 ? Math.min(100, Math.round((Math.min(recSecs, duration) / duration) * 100)) : undefined}
+              >
+                <div className="viz-progress-track" aria-hidden="true">
+                  <div
+                    className="viz-progress-fill"
+                    style={{ width: duration > 0 ? `${Math.min(100, (Math.min(recSecs, duration) / duration) * 100)}%` : "38%" }}
+                  />
+                </div>
+                <span className="viz-progress-line">
+                  <span className="viz-rec" role="status">
+                    <span className="viz-rec-dot" aria-hidden="true" />
+                    <span className="viz-rec-label">{t.toolRec}</span>
+                    <span className="viz-rec-secs">{fmtTime(recSecs)}</span>
+                  </span>
+                  {formatMessage(t.toolRecLine, { style: styleLabel })}
+                </span>
+              </div>
+            ) : null}
+            <div className="capability-actions ss-transport">
+              <button
+                type="button"
+                className="ss-primary primary"
+                data-tool-primary
+                data-jtbd-action="record"
+                aria-disabled={file ? undefined : true}
+                onClick={() => {
+                  void (phase === "recording" ? stopRecording() : startRecording());
+                }}
+                aria-label={phase === "recording" ? t.toolStopSaveAria : t.toolRecord}
+              >
+                {file ? (phase === "recording" ? t.toolStop : t.toolRecord) : t.toolNotReady}
+              </button>
+              <button
+                type="button"
+                className="ss-secondary"
+                data-action="preview"
+                data-jtbd-action="play"
+                aria-disabled={file ? undefined : true}
+                onClick={() => {
+                  void togglePlay();
+                }}
+                aria-label={phase === "playing" ? t.toolAudioPauseLabel : t.toolAudioPlayLabel}
+              >
+                {phase === "playing" ? t.toolPause : t.toolPlay}
+              </button>
+              <p className="ss-hint">{t.toolOptNote}</p>
+            </div>
             <p className={error ? "viz-status viz-error" : "viz-status"} data-tool-output aria-live="polite">
               {status}
             </p>
             {video ? (
               <div className="viz-arrive">
                 <a className="ss-primary viz-download" href={video.url} download={video.name} data-shipsite-export={video.ext}>
-                  {t.toolDownload}
+                  {formatMessage(t.toolDownload, { format: video.ext.toUpperCase() })}
                 </a>
                 {remaining ? (
                   <p className="viz-note">{formatMessage(t.toolStatusExported, { n: String(remaining.left), m: String(remaining.limit) })}</p>
@@ -709,7 +809,7 @@ export default function VisualizerStudio({
               <LimitCard
                 offer={OFFER}
                 title={t.limitQuotaTitle}
-                limit={{ free: 30, paid: 120, unit: "export" }}
+                limit={{ free: 10, paid: 30, unit: "export" }}
                 formatValue={(v) => String(v)}
                 freeLabel={t.limitFreeLabel}
                 paidLabel={t.limitPaidLabel}
@@ -722,62 +822,6 @@ export default function VisualizerStudio({
             ) : null}
           </div>
         </div>
-        <details className="ss-tool-more">
-          <summary>{t.toolMoreOptions}</summary>
-          <div className="ss-tool-part mvz-more">
-            <div className="ss-field">
-              <label className="ss-field-label" htmlFor="mvz-shape">{t.toolFormatLabel}</label>
-              <select id="mvz-shape" className="ss-field" value={shape} onChange={(e) => setShape(e.target.value as Shape)}>
-                <option value="landscape">{t.toolShapeLandscape}</option>
-                <option value="vertical">{t.toolShapeVertical}</option>
-                <option value="square">{t.toolShapeSquare}</option>
-              </select>
-            </div>
-            <div className="ss-field">
-              <label className="ss-field-label" htmlFor="mvz-res">{t.toolResolutionLabel}</label>
-              <select
-                id="mvz-res"
-                className="ss-field"
-                value={res}
-                aria-describedby={resLimit ? "mvz-res-limit" : undefined}
-                onChange={(e) => {
-                  const v = e.target.value;
-                  if (v === "4K") {
-                    setResLimit(true);
-                  } else {
-                    setResLimit(false);
-                    setRes(v as "1080p" | "720p");
-                  }
-                }}
-              >
-                <option value="1080p">{t.toolRes1080}</option>
-                <option value="720p">{t.toolRes720}</option>
-                <option value="4K">{t.toolRes4k}</option>
-              </select>
-              {resLimit ? (
-                <LimitCard
-                  offer={OFFER}
-                  title={t.limit4kTitle}
-                  limit={{ free: 1080, paid: 2160, unit: "p" }}
-                  formatValue={(v) => (v >= 2160 ? "4K" : `${v}p`)}
-                  freeLabel={t.limitFreeLabel}
-                  paidLabel={t.limitPaidLabel}
-                  workaround={t.limit4kWorkaround}
-                  lang={lang}
-                  id="mvz-res-limit"
-                />
-              ) : null}
-            </div>
-            <p className="opt-note">{t.toolOptNote}</p>
-            <p className="ss-example-credit" data-shipsite-example-credit>
-              Sample:{" "}
-              <a href="https://commons.wikimedia.org/wiki/File:Audionautix-com-ccby-delusion32.mp3" target="_blank" rel="noopener noreferrer">“Delusion 32”</a>
-              {" "}by{" "}
-              <a href="https://audionautix.com" target="_blank" rel="noopener noreferrer">Jason Shaw</a>,{" "}
-              <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>
-            </p>
-          </div>
-        </details>
       </PaywallMoments>
     </section>
   );

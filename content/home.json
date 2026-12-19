@@ -27,24 +27,24 @@
         },
         {
           "title": "2. Pick a visual style",
-          "body": "Choose the look that fits your track. The visuals are synced to the music in real time, so you watch the style move with your actual song before you commit to anything."
+          "body": "Choose Frequency bars, Waveform or Radial pulse, and set the aspect ratio for where the video goes: 16:9 for YouTube, 9:16 for Reels and Spotify Canvas, 1:1 for feed posts. The canvas plays your actual audio as you choose, so you watch the style move with your song before you commit to anything."
         },
         {
           "title": "3. Export the video",
-          "body": "Render straight to a downloadable MP4 (WebM as a fallback) in the aspect ratio you need: 16:9 for YouTube, 9:16 for Reels and Spotify Canvas, 1:1 for feed posts. The export is watermark-free."
+          "body": "Press Record & download. The tool plays the track once while recording the canvas, and the finished file saves straight to your computer as MP4 (WebM as a fallback), watermark-free."
         }
       ]
     },
     {
       "id": "styles-overview",
       "title": "What the styles give you",
-      "body": "A visual style is the moving layer that carries your track. Waveform and spectrum looks put the sound itself on screen; background styles let your cover art sit behind the motion, so the video matches your release artwork. Because everything renders locally, you preview the exact result before you export. Most paid tools in this category put a watermark on their free exports — Specterr's free tier is 720p with a watermark ([Specterr pricing](https://specterr.com/pricing/), read 2026-12-16) and EzVisualizer asks you to sign up before the export ([EzVisualizer pricing](https://ezvisualizer.com/pricing), read 2026-12-16). Here the watermark-free export is the free product, not the upsell."
+      "body": "A visual style is the moving layer that carries your track. Frequency bars render the spectrum live, Waveform draws the sound's own shape, and Radial pulse throws spikes and rings around a centre dot that moves with the beat — all three react to your actual song on the canvas as it plays. Because everything renders locally, you preview the exact result before you export. Most paid tools in this category put a watermark on their free exports — Specterr's free tier is 720p with a watermark ([Specterr pricing](https://specterr.com/pricing/), read 2026-12-16) and EzVisualizer asks you to sign up before the export ([EzVisualizer pricing](https://ezvisualizer.com/pricing), read 2026-12-16). Here the watermark-free export is the free product, not the upsell."
     }
   ],
   "faq": [
     {
       "question": "Is this music visualizer really free?",
-      "answer": "Yes. Free use gives you full-length, watermark-free 1080p 30fps MP4 exports in every aspect ratio, with no sign-up. The free tier covers 10 exports per month, resetting on the 1st. Paid plans only add things the free tier does not promise: 4K 60fps, a brand kit and batch exports."
+      "answer": "Yes. Free use gives full-length, watermark-free 1080p 30fps MP4 exports in every aspect ratio, with no sign-up — 10 exports a month, resetting on the 1st. Paid plans raise the cap: Creator adds 4K at 60fps, the brand kit, batch export and 30 exports a month; Studio adds 200 exports a month, a client delivery licence and priority support; both include the commercial licence for monetised videos."
     },
     {
       "question": "Do I need to install anything or create an account?",
@@ -56,11 +56,11 @@
     },
     {
       "question": "What formats and resolutions do I get?",
-      "answer": "Free exports are 1080p at 30fps as MP4 (WebM as a fallback), in 16:9, 9:16 and 1:1, so one song covers YouTube, Reels, Spotify Canvas and feed posts. Paid plans export in 4K at 60fps; the Release Pass gives 5 such exports for a one-time $4.99."
+      "answer": "Free exports are 1080p at 30fps as MP4 (WebM as a fallback), in 16:9, 9:16 and 1:1 — one song covers YouTube, Reels, Spotify Canvas and feed posts. Paid plans export up to 4K at 60fps. The Release Pass gives 5 such exports for a one-time $4.99, and they never expire."
     },
     {
       "question": "How many videos can I make?",
-      "answer": "The free tier allows 10 exports per month and the counter resets on the 1st. If you release more often than that, the Creator plan covers 30 exports a month and the Release Pass covers a one-off single with 5 paid 4K exports that never expire."
+      "answer": "The free tier allows 10 exports per month and the counter resets on the 1st. For a single release, the $4.99 Release Pass covers 5 exports that never expire; for a running schedule, Creator covers 30 a month and Studio 200."
     },
     {
       "question": "What if a result looks wrong or a style is missing?",
@@ -80,7 +80,7 @@
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD",
-          "description": "Free 1080p watermark-free exports; paid plans from $4.99"
+          "description": "Free 1080p watermark-free exports; the Release Pass adds 5 never-expiring 4K exports for $4.99"
         },
         "publisher": {
           "@type": "Organization",
@@ -95,7 +95,7 @@
             "name": "Is this music visualizer really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Free use gives you full-length, watermark-free 1080p 30fps MP4 exports in every aspect ratio, with no sign-up. The free tier covers 10 exports per month, resetting on the 1st. Paid plans only add things the free tier does not promise: 4K 60fps, a brand kit and batch exports."
+              "text": "Yes. Free use gives full-length, watermark-free 1080p 30fps MP4 exports in every aspect ratio, with no sign-up — 10 exports a month, resetting on the 1st. Paid plans raise the cap: Creator adds 4K at 60fps, the brand kit, batch export and 30 exports a month; Studio adds 200 exports a month, a client delivery licence and priority support; both include the commercial licence for monetised videos."
             }
           },
           {
@@ -119,7 +119,7 @@
             "name": "What formats and resolutions do I get?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Free exports are 1080p at 30fps as MP4 (WebM as a fallback), in 16:9, 9:16 and 1:1, so one song covers YouTube, Reels, Spotify Canvas and feed posts. Paid plans export in 4K at 60fps; the Release Pass gives 5 such exports for a one-time $4.99."
+              "text": "Free exports are 1080p at 30fps as MP4 (WebM as a fallback), in 16:9, 9:16 and 1:1 — one song covers YouTube, Reels, Spotify Canvas and feed posts. Paid plans export up to 4K at 60fps. The Release Pass gives 5 such exports for a one-time $4.99, and they never expire."
             }
           },
           {
@@ -127,7 +127,7 @@
             "name": "How many videos can I make?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The free tier allows 10 exports per month and the counter resets on the 1st. If you release more often than that, the Creator plan covers 30 exports a month and the Release Pass covers a one-off single with 5 paid 4K exports that never expire."
+              "text": "The free tier allows 10 exports per month and the counter resets on the 1st. For a single release, the $4.99 Release Pass covers 5 exports that never expire; for a running schedule, Creator covers 30 a month and Studio 200."
             }
           },
           {

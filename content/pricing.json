@@ -2,69 +2,55 @@
   "title": "Pricing – Free Exports, Paid Pro Plans | Music Visualizer",
   "description": "Free exports with no watermark to start. Release Pass for one project, Creator and Studio for regular releases — 4K/60fps, billed monthly or yearly.",
   "h1": "Music Visualizer pricing",
-  "heroText": "The free tool covers your first exports. These plans are for creators who release music regularly and need more exports a month, bigger batches, or a one-off pass for a single project.",
+  "heroText": "The free plan covers your first exports — 10 a month at 1080p/30fps, no sign-up. Creator starts at $1 for your first month, then $7.99/mo for 4K/60fps; the Release Pass is $4.99 once for a single release.",
   "ctas": [
     {
-      "label": "Get Release Pass — $4.99",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "release-pass",
-      "provider": "stripe"
+      "label": "Start Creator — first month $1",
+      "href": "/api/pay/checkout?plan=creator",
+      "primary": true
     },
     {
-      "label": "Start Creator — $1 first month",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "creator",
-      "provider": "stripe"
-    },
-    {
-      "label": "Start Studio",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
+      "label": "Open the free visualizer",
+      "href": "/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Every paid export is watermark-free video at up to 4K/60fps. Pick a plan by how often you publish.",
+      "body": "Every plan exports watermark-free video in 16:9, 9:16 or 1:1. Pick by how often you publish — one release, or a running schedule.",
       "items": [
         {
           "title": "Free",
-          "body": "$0. Free exports, no watermark, nothing to install. Use the tool as-is and see the quality before you decide."
+          "body": "$0. 10 exports a month at 1080p/30fps. No watermark, no sign-up — judge the quality on your own songs before you pay anything."
         },
         {
           "title": "Release Pass",
-          "body": "$4.99 once. 5 exports in total, up to 4K/60fps. One payment, no subscription, and the exports never expire. For a single release or a one-off video."
+          "body": "$4.99 once. 5 exports at up to 4K/60fps, every style and aspect ratio included, a commercial licence, and they never expire. One payment, no subscription — made for a single release."
         },
         {
           "title": "Creator",
-          "body": "~~$7.99~~ $1 for your first month (new customers only), then $7.99/mo, cancel anytime. 30 exports a month, 5 per run, up to 4K/60fps."
+          "body": "$1 for your first month (then $7.99 a month). 30 exports a month at 4K/60fps, every style and new styles first, your logo and colours saved once and applied in one click, batch up to 5 files, a commercial licence. The $1 first month is for new customers, once — cancel anytime."
         },
         {
           "title": "Creator yearly",
-          "body": "$6.58/mo, save 17%, billed $79 yearly. Same 30 exports a month, 5 per run, up to 4K/60fps."
+          "body": "$6.58 per month, save 17%. Billed $79 once a year. Everything in Creator — 30 exports a month at 4K/60fps, brand kit, batch 5 — billed once a year instead of monthly."
         },
         {
           "title": "Studio",
-          "body": "$19.99/mo, cancel anytime. 200 exports a month, 20 per run, up to 4K/60fps. For labels and channels that publish several videos a week."
+          "body": "$19.99 per month. 200 exports a month at 4K/60fps, batch up to 20 files, a client delivery licence and priority support. Cancel anytime; yearly billing is $199."
         },
         {
           "title": "Studio yearly",
-          "body": "$16.58/mo, save 17%, billed $199 yearly. Same 200 exports a month, 20 per run."
+          "body": "$16.58 per month, save 17%. Billed $199 once a year. Everything in Studio — 200 exports a month, batch 20, client delivery licence — billed once a year instead of monthly."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "One row per difference. Everything else — watermark-free output, the visual styles, no upload — is the same on every plan.",
+      "body": "One row per difference. Everything else is the same on every plan: watermark-free output, 16:9, 9:16 and 1:1 exports, and audio that never leaves your device.",
       "table": {
         "caption": "Plan limits at a glance",
         "columns": [
@@ -77,23 +63,16 @@
             "cells": [
               "Exports",
               "5 in total",
-              "30 a month"
+              "30 a month",
+              "200 a month"
             ],
             "status": "working",
             "recordKey": "plan-exports"
           },
           {
             "cells": [
-              "Exports per run",
-              "—",
-              "5"
-            ],
-            "status": "working",
-            "recordKey": "plan-batch"
-          },
-          {
-            "cells": [
-              "Max resolution",
+              "Top quality",
+              "4K/60fps",
               "4K/60fps",
               "4K/60fps"
             ],
@@ -102,9 +81,40 @@
           },
           {
             "cells": [
+              "Licence",
+              "Commercial",
+              "Commercial",
+              "Client delivery + commercial"
+            ],
+            "status": "working",
+            "recordKey": "plan-license"
+          },
+          {
+            "cells": [
+              "Batch export",
+              "—",
+              "5 at a time",
+              "20 at a time"
+            ],
+            "status": "working",
+            "recordKey": "plan-batch"
+          },
+          {
+            "cells": [
+              "Extras",
+              "—",
+              "Brand kit: logo, colours and fonts saved once",
+              "Priority support · cloud fast-render lane when it opens"
+            ],
+            "status": "working",
+            "recordKey": "plan-extras"
+          },
+          {
+            "cells": [
               "Billing",
               "one-time",
-              "monthly or yearly"
+              "$7.99 a month or $79 a year",
+              "$19.99 a month or $199 a year"
             ],
             "status": "working",
             "recordKey": "plan-billing"
@@ -113,6 +123,7 @@
             "cells": [
               "Exports expire",
               "never",
+              "while the plan is active",
               "while the plan is active"
             ],
             "status": "working",
@@ -123,30 +134,34 @@
     },
     {
       "id": "closing",
-      "title": "Try it free first",
-      "body": "The free exports show you the quality before you pay anything."
+      "title": "Start free, buy when a release needs it",
+      "body": "The free plan needs no account and never watermarks an export. When one release needs 4K and a commercial licence, the $4.99 Release Pass is the one-off way in; Creator starts at $1 for the first month when you publish on a schedule."
     }
   ],
   "faq": [
     {
-      "question": "What does the $1 first month include?",
-      "answer": "The full Creator plan: 30 exports a month, 5 per run, up to 4K/60fps. It is for new customers only. After the first month it renews at $7.99 a month, and you can cancel anytime before that."
+      "question": "What does the Release Pass include?",
+      "answer": "One $4.99 payment: 5 watermark-free exports at up to 4K/60fps with a commercial licence, every style and aspect ratio included. Nothing renews and the exports never expire — when the 5 are used you are simply back on the free plan."
+    },
+    {
+      "question": "How does the $1 first month work?",
+      "answer": "Your first month of Creator costs $1 instead of $7.99. It is for new customers and applies once: after the first month the plan bills $7.99 a month, and you can cancel anytime — including before the first month ends."
     },
     {
       "question": "Can I cancel a subscription?",
-      "answer": "Yes, anytime, from your account settings. You keep your plan's exports until the end of the period you have paid for, and nothing is charged after that."
+      "answer": "Yes. Creator and Studio can be cancelled anytime from your account. You keep your plan's exports until the end of the period you have paid for, and nothing is charged after that."
     },
     {
       "question": "How do refunds work?",
-      "answer": "The refund and cancellation terms are set out on the [refunds page](/refund/). If a charge went through in error, write to us through the [contact page](/contact/) and we will sort it out."
+      "answer": "The refund and cancellation terms are set out on the [refunds page](/refund/). If a charge went through in error, write to us through the [contact page](/contact/) within 14 days and we will sort it out."
     },
     {
-      "question": "Do Release Pass exports expire?",
-      "answer": "No. The 5 exports in a Release Pass never expire, so you can buy it now and use it for a release months later. It is a one-time payment, not a subscription."
+      "question": "Is there a yearly discount?",
+      "answer": "Yes. Creator billed yearly is $79 — about $6.58 a month, 17% less than paying monthly. Studio billed yearly is $199 — about $16.58 a month, 17% less. Exports and quality are identical on both billing periods."
     },
     {
       "question": "Where are the full terms?",
-      "answer": "Subscription terms, cancellation and what happens on a breach are in the [Terms of Service](/terms/). Payment processing is handled by Stripe, which takes the major cards."
+      "answer": "Subscription terms, cancellation and what happens on a breach are in the [Terms of Service](/terms/). Payments are processed by Waffo, which takes the major cards."
     }
   ],
   "schema": {
@@ -156,41 +171,49 @@
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Web",
     "url": "https://visualizer.yizuolab.com/",
+    "description": "Turn a song into a release-ready visualizer video in your browser — free at 1080p, 4K at 60fps on Creator.",
     "offers": [
       {
         "@type": "Offer",
+        "name": "Free",
+        "description": "10 exports a month at 1080p/30fps, watermark-free, no sign-up",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
         "name": "Release Pass",
+        "description": "One-time $4.99 pass: 5 exports at up to 4K/60fps that never expire, commercial licence",
         "price": "4.99",
-        "priceCurrency": "USD",
-        "description": "5 exports in total, up to 4K/60fps, never expire"
+        "priceCurrency": "USD"
       },
       {
         "@type": "Offer",
-        "name": "Creator",
-        "price": "1.00",
-        "priceCurrency": "USD",
-        "description": "First month for new customers, then $7.99/mo. 30 exports a month"
+        "name": "Creator (monthly)",
+        "description": "30 exports a month at 4K/60fps; first month $1 for new customers, then $7.99 a month",
+        "price": "7.99",
+        "priceCurrency": "USD"
       },
       {
         "@type": "Offer",
-        "name": "Creator yearly",
+        "name": "Creator (yearly)",
+        "description": "Creator billed yearly: $79 a year, about $6.58 a month",
         "price": "79.00",
-        "priceCurrency": "USD",
-        "description": "30 exports a month, billed yearly"
+        "priceCurrency": "USD"
       },
       {
         "@type": "Offer",
-        "name": "Studio",
+        "name": "Studio (monthly)",
+        "description": "200 exports a month at 4K/60fps, batch 20, client delivery licence, priority support",
         "price": "19.99",
-        "priceCurrency": "USD",
-        "description": "200 exports a month"
+        "priceCurrency": "USD"
       },
       {
         "@type": "Offer",
-        "name": "Studio yearly",
+        "name": "Studio (yearly)",
+        "description": "Studio billed yearly: $199 a year, about $16.58 a month",
         "price": "199.00",
-        "priceCurrency": "USD",
-        "description": "200 exports a month, billed yearly"
+        "priceCurrency": "USD"
       }
     ]
   }

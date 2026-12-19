@@ -18,48 +18,53 @@ if (!merchantId || !privateKey || !storeId || !projectId) {
 }
 
 // Tier ids are the approved pricing contract's (read_plan("pricing.md") §3):
-// release-pass, plus, plus-annual, pro, pro-annual. Products made earlier under
-// the legacy ids (release_pass, plus_yearly, pro_yearly) keep their price; new
-// ids get their own products tagged with the contract tier id in metadata.
+// creator, creator-annual, studio, studio-annual, release-pass. The contract
+// changed since the first store setup (plus/pro are gone; Release Pass is $4.99
+// for 5 never-expiring exports): a product whose stored price no longer matches
+// the contract is superseded by a NEW product at the contract price (a price is
+// never edited), and the superseded product is archived best-effort.
 const TIERS = [
   {
     tier: "release-pass",
     kind: "onetime",
     name: "Release Pass",
-    description: "One-time $5 pass for 7 days of full Music Visualizer exports.",
-    price: "5.00",
+    description: "One-time $4.99 pass — 5 4K/60fps exports that never expire.",
+    price: "4.99",
+    previousPrices: ["5.00"],
   },
   {
-    tier: "plus",
+    tier: "creator",
     kind: "subscription",
     billingPeriod: "monthly",
-    name: "Plus",
-    description: "Music Visualizer Plus, $9 per month.",
-    price: "9.00",
+    name: "Creator",
+    description: "Music Visualizer Creator, $7.99 per month (first month $1 for new customers).",
+    price: "7.99",
   },
   {
-    tier: "plus-annual",
+    tier: "creator-annual",
     kind: "subscription",
     billingPeriod: "yearly",
-    name: "Plus Annual",
-    description: "Music Visualizer Plus, $90 per year (two months free).",
-    price: "90.00",
+    name: "Creator Annual",
+    description: "Music Visualizer Creator, $79 per year (about $6.58 a month).",
+    price: "79.00",
   },
   {
-    tier: "pro",
+    tier: "studio",
     kind: "subscription",
     billingPeriod: "monthly",
-    name: "Pro",
-    description: "Music Visualizer Pro, $19 per month.",
-    price: "19.00",
+    name: "Studio",
+    description: "Music Visualizer Studio, $19.99 per month.",
+    price: "19.99",
+    previousPrices: ["19.00"], // the retired Plus/Pro-era $19.00 product
   },
   {
-    tier: "pro-annual",
+    tier: "studio-annual",
     kind: "subscription",
     billingPeriod: "yearly",
-    name: "Pro Annual",
-    description: "Music Visualizer Pro, $190 per year (two months free).",
-    price: "190.00",
+    name: "Studio Annual",
+    description: "Music Visualizer Studio, $199 per year (about $16.58 a month).",
+    price: "199.00",
+    previousPrices: ["190.00"], // the retired Pro-era $190 annual product
   },
 ];
 
@@ -126,15 +131,18 @@ async function listProducts(withMeta) {
 
 function findExisting(list, tier, name, useMeta) {
   if (useMeta) {
-    const byMeta = list.find(
+    const byMeta = list.filter(
       (p) =>
         p?.metadata?.shipsite_project_id === projectId &&
         p?.metadata?.shipsite_tier_id === tier,
     );
-    if (byMeta) return byMeta;
+    if (byMeta.length) return byMeta.find((p) => p?.status === "active") ?? byMeta[0];
   }
-  // Fallback: exact name inside this site's own store only.
-  return list.find((p) => p?.name === name) ?? null;
+  // Fallback: exact name inside this site's own store only. Prefer an active
+  // product so an archived one never wins a name-only match.
+  const byName = list.filter((p) => p?.name === name);
+  if (!byName.length) return null;
+  return byName.find((p) => p?.status === "active") ?? byName[0];
 }
 
 function priceOf(p) {
@@ -159,9 +167,48 @@ for (const t of TIERS) {
   const found = findExisting(pool, t.tier, t.name, existing.meta);
   if (found) {
     const usd = priceOf(found);
-    if (usd && usd !== t.price) {
+    if (usd && usd !== t.price && !(t.previousPrices ?? []).includes(usd)) {
       console.error(`PRICE MISMATCH ${t.tier}: waffo=${usd} contract=${t.price} — not edited`);
       process.exit(4);
+    }
+    if (usd && usd !== t.price) {
+      // The contract changed this tier's price: a NEW product carries the new
+      // price (a price is never edited), the superseded product is archived
+      // best-effort, and checkout charges with the new id from here on.
+      const body = {
+        storeId,
+        name: t.name,
+        description: t.description,
+        prices: { USD: { amount: t.price, taxCategory: "digital_goods" } },
+        metadata: { shipsite_project_id: projectId, shipsite_tier_id: t.tier },
+      };
+      if (t.kind === "subscription") body.billingPeriod = t.billingPeriod;
+      const path =
+        t.kind === "onetime"
+          ? "/v1/actions/onetime-product/create-product"
+          : "/v1/actions/subscription-product/create-product";
+      const r = await call(path, body, `create-product-${projectId}-${t.tier}-v2`);
+      const product = r.data?.data?.product ?? r.data?.product ?? null;
+      const id = product?.id ?? null;
+      if (r.status !== 200 || !id) {
+        console.error(`CREATE FAILED (price change) ${t.tier}`, r.status, r.text || JSON.stringify(r.data));
+        process.exit(5);
+      }
+      console.log(`UPCREATED ${t.tier} -> ${id} (USD ${t.price}, replaces ${found.id} at USD ${usd})`);
+      if (t.kind === "onetime") {
+        await activate("/v1/actions/onetime-product/update-status", id, product?.status);
+      } else {
+        await activate("/v1/actions/subscription-product/update-status", id, product?.status);
+      }
+      try {
+        const ap = t.kind === "onetime" ? "/v1/actions/onetime-product/update-status" : "/v1/actions/subscription-product/update-status";
+        const ar = await call(ap, { id: found.id, status: "inactive" });
+        console.log(`ARCHIVED ${found.id}: ${ar.status}`);
+      } catch (err) {
+        console.log(`ARCHIVE SKIPPED ${found.id}: ${err && err.message}`);
+      }
+      products[t.tier] = id;
+      continue;
     }
     products[t.tier] = found.id;
     console.log(`UPSURVIVED ${t.tier} -> ${found.id} (exists, USD ${usd ?? "?"}, status ${found.status ?? "?"})`);
@@ -202,3 +249,69 @@ for (const t of TIERS) {
 }
 
 console.log(`WAFFO_PRODUCTS_JSON=${JSON.stringify(products)}`);
+
+// The contract's intro offer (pricing contract intro_offer): Creator's first
+// month at $1 for new customers. One coupon (fixed $6.99 off, Creator monthly
+// product only, one discounted period) with one promotion code carrying the
+// only first-purchase restriction the platform offers (per-customer limit 1,
+// checked when the order is placed). Idempotent: the fixed idempotency key
+// replays the same coupon on rerun instead of duplicating it. Coupons are
+// scoped to store AND environment, so this runs against each key separately;
+// the coupon id goes into wrangler.toml per environment and checkout sends the
+// code string only when the id for this environment is bound.
+// The route comes from the official SDK @waffo/pancake-ts 0.30.0
+// (dist/index.js posts CreateCouponParams to this exact path). The fixed
+// idempotency key keeps reruns idempotent: a rerun replays the same coupon
+// (same id) instead of duplicating it.
+let couponId = null, couponPathUsed = "", couponStatus = 0, couponRaw = "", found = null;
+{
+  const couponPath = "/v1/actions/coupon/create-coupon";
+  const couponRes = await call(
+    couponPath,
+    {
+      storeId,
+      name: "Creator first month $1 (new customers)",
+      discount: { type: "fixed_amount", amountOff: { USD: "6.99" } },
+      duration: "once",
+      productIds: [products.creator],
+      promotionCodes: [{ code: "FIRST1", restrictions: { perCustomerLimit: 1 } }],
+    },
+    `coupon-${projectId}-creator-intro`,
+  );
+  found = couponRes.data?.data?.coupon ?? couponRes.data?.coupon ?? couponRes.data?.data ?? null;
+  couponId = found?.id ?? null;
+  couponStatus = couponRes.status;
+  couponRaw = couponRes.text || JSON.stringify(couponRes.data) || "";
+  if (couponId) couponPathUsed = couponPath;
+  console.log(`COUPON ROUTE ${couponPath} -> ${couponStatus} ${couponRaw.slice(0, 300)}`);
+}
+if (!couponId) {
+  console.error(`COUPON FAILED`, couponStatus, couponRaw.slice(0, 400));
+  process.exit(7);
+}
+const couponCode = found?.code ?? "(none)";
+console.log(`COUPON OK creator-intro -> ${couponId} via ${couponPathUsed} (Waffo code ${couponCode}, per-customer limit 1)`);
+console.log(`WAFFO_COUPONS_JSON=${JSON.stringify({ creator: couponId, code: couponCode })}`);
+
+// Cleanup: tiers the contract retired (plus, plus-annual, pro, pro-annual from
+// the earlier ladder) stay in this store only as inactive products, so nothing
+// outside the contract's prices is ever buyable from this site.
+const contractTiers = new Set(TIERS.map((t) => t.tier));
+const retiredNames = new Set(["Plus", "Plus Annual", "Pro", "Pro Annual"]);
+const all = await listProducts(true);
+const pool = [...(all.onetime ?? []), ...(all.subscription ?? [])];
+for (const p of pool) {
+  const mine =
+    (all.meta && p?.metadata?.shipsite_project_id === projectId) ||
+    retiredNames.has(p?.name ?? "");
+  const mineTier = all.meta ? p?.metadata?.shipsite_tier_id : retiredNames.has(p?.name ?? "") ? p?.name : null;
+  if (!mine || !mineTier || contractTiers.has(mineTier)) continue;
+  if (p?.status !== "active") continue;
+  try {
+    const kind = (p?.billingPeriod ? "subscription" : "onetime");
+    const ar = await call(`/v1/actions/${kind}-product/update-status`, { id: p.id, status: "inactive" });
+    console.log(`RETIRED ${mineTier} ${p.id} (USD ${priceOf(p) ?? "?"}): ${ar.status}`);
+  } catch (err) {
+    console.log(`RETIRE SKIPPED ${p.id}: ${err && err.message}`);
+  }
+}

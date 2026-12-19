@@ -1,22 +1,27 @@
-/* Music Visualizer — "Studio Tape Amber" design system.
-   Palette and control contract from the approved design document:
-   deep pine ink ground, amber reserved for what moves, sage-grey control
-   edges (--line-ctl). No hairlines between content blocks: blocks are
-   separated by space and tone steps; only real tables keep table lines. */
+/* Music Visualizer — "Phosphor scope" design system.
+   Palette and control contract from the approved design document: deep petrol
+   ground (#0d1f1a), lime (#d9f25a) reserved for what is alive and primary,
+   mint (#6fd3bd) as the secondary hue; panels bounded by fill one tone step
+   apart, no 1px outer frames and no hairlines between content blocks — only
+   real tables keep table lines. Control edges --line-ctl #6f837a: the edge a
+   control must stand ≥3:1 against its fill (the #46685c one step measures
+   2.3:1 on the petrol surfaces — the lighter edge passes at 3.5:1). */
 
 :root {
-  --background: #0f1a17;
-  --surface: #182420;
-  --surface-alt: #1d2c26;
-  --surface-deep: #12201b;
-  --canvas-bg: #0b1310;
-  --text: #eef4ef;
+  --background: #0d1f1a;
+  --surface: #163028;
+  --surface-alt: #1d3a31;
+  --surface-deep: #122620;
+  --canvas-bg: #0a1815;
+  --text: #eef5f0;
   --muted: #a8b8ad;
-  --accent: #f2a33c;
-  --on-accent: #211305;
-  --accent-hover: #f7b258;
-  --accent-deep: #d98d2b;
-  --accent-rec: #d98f2c;
+  --accent: #d9f25a;
+  --on-accent: #17251f;
+  --accent-hover: #cbe94d;
+  --accent-deep: #a8cd38;
+  --accent-rec: #a8cd38;
+  --mint: #6fd3bd;
+  --focus-ring: #6fd3bd;
   --line: #3d4c46;
   --line-ctl: #6f837a;
   --line-ctl-bright: #8ba192;
@@ -67,7 +72,7 @@ a {
 a:hover { text-decoration-color: var(--accent); }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -147,15 +152,15 @@ a:hover { text-decoration-color: var(--accent); }
 }
 .ss-primary:hover { background: var(--accent-hover); }
 .ss-primary:active { background: var(--accent-deep); }
-.ss-primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ss-primary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ss-primary[aria-disabled="true"] {
   opacity: 0.45;
   cursor: not-allowed;
   background: var(--accent);
 }
 .ss-primary:disabled {
-  background: #5a4626;
-  color: #a89a86;
+  background: #223530;
+  color: #7d9187;
   cursor: not-allowed;
 }
 
@@ -175,7 +180,7 @@ a:hover { text-decoration-color: var(--accent); }
 }
 .ss-secondary:hover { border: 2px solid var(--accent); padding: 0 19px; }
 .ss-secondary:active { background: var(--surface-deep); }
-.ss-secondary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ss-secondary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ss-secondary[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
 .ss-secondary:disabled { border-color: var(--line); color: var(--muted); cursor: not-allowed; }
 
@@ -195,7 +200,7 @@ a:hover { text-decoration-color: var(--accent); }
 }
 .ss-choose:hover { background: #2c4038; }
 .ss-choose:active { background: #1a2822; }
-.ss-choose:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ss-choose:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
 /* ---------- quiet link ---------- */
 .ss-quiet {
@@ -220,7 +225,6 @@ a:hover { text-decoration-color: var(--accent); }
 }
 .ss-drop.ss-over {
   border: 2px solid var(--accent);
-  background: #16301f00;
   background: var(--surface-deep);
 }
 
@@ -240,14 +244,14 @@ input.ss-field, select.ss-field, textarea.ss-field, .ss-input {
   width: 100%;
 }
 select.ss-field {
-  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23eef4ef' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23eef5f0' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 14px center;
   padding-right: 38px;
 }
 input.ss-field:hover, select.ss-field:hover, textarea.ss-field:hover, .ss-input:hover { border-color: var(--line-ctl-bright); }
 input.ss-field:focus-visible, select.ss-field:focus-visible, textarea.ss-field:focus-visible, .ss-input:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 1px;
   border-color: var(--accent);
 }
@@ -292,7 +296,7 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
   background: var(--accent);
   border: 2px solid var(--background);
 }
-.viz-seek:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.viz-seek:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .viz-seek:disabled { cursor: not-allowed; opacity: 0.5; }
 
 /* ---------- style tiles ---------- */
@@ -311,7 +315,7 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
 }
 .style-tile:hover { border-color: var(--line-ctl-bright); }
 .style-tile:active { background: var(--surface-deep); }
-.style-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.style-tile:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .style-tile[aria-pressed="true"], .style-tile[data-selected="true"] { border-color: var(--accent); }
 .style-tile svg { display: block; }
 
@@ -568,7 +572,7 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
 
 .ss-field-label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 7px; letter-spacing: 0.01em; }
 .style-tiles { display: flex; gap: 10px; flex-wrap: wrap; }
-.style-tile:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.style-tile:has(input:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
 .mvz-body { display: grid; grid-template-columns: minmax(0, 10fr) minmax(0, 13fr); gap: 20px; align-items: start; }
 .mvz-more { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
@@ -626,6 +630,16 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
    (--ss-flow > p) holds 80ch, which in the check's font runs past 90
    characters a line; 700px is the site-wide prose measure. */
 .ss-doc { --ss-measure: 700px; max-width: 780px; margin-inline: auto; padding-block: 0 clamp(36px, 6vw, 72px); }
+/* The kit's fixed "On this page" index (≥64rem) spans the feature container, and
+   the kit turns an indexed page's reading sections into [measure][rail] grids the
+   width of their parent. A .ss-doc capped narrower than that container puts the
+   index's rail on top of the prose, so an indexed page widens .ss-doc to the same
+   container width; prose stays at the 700px measure in the grid's first column. */
+@media (min-width: 64rem) {
+  .ss-doc:has(> .ss-section[data-reading][aria-labelledby] ~ .ss-section[data-reading][aria-labelledby] ~ .ss-section[data-reading][aria-labelledby]):not(:has(.ss-body[data-aside], [data-operation], .ss-tool)) {
+    max-width: min(var(--ss-feature), 100% - 2 * var(--ss-gutter));
+  }
+}
 
 @media (max-width: 900px) {
   .mvz-body { grid-template-columns: 1fr; }
@@ -732,6 +746,15 @@ main li p { max-width: 700px; }
 .ss-doc-pricing .ss-faq { border: 0; }
 .ss-doc-pricing .ss-faq-item { border: 0; }
 .ss-doc-pricing .ss-scroll { border: 0; }
+/* Five plan columns cannot shrink to a phone: the wrapper scrolls instead
+   (this was the blocked text-squeezed cell, 15px wide at 390px). */
+.ss-table-plans { min-inline-size: 620px; }
+/* Reading documents (guide, legal) separate FAQ items with space, not rules —
+   the framework's hairlines are an approval for the home FAQ only. */
+.ss-doc .ss-faq,
+.ss-doc .ss-faq details,
+.ss-doc .ss-faq-item { border: 0; }
+.ss-doc .ss-faq-item + .ss-faq-item { margin-top: 20px; }
 
 /* ---------- contact page: readable sizes, no overflow ---------- */
 .ss-contact-aside h3 { font-size: 16px; margin: 0 0 4px; color: var(--text); }
@@ -743,3 +766,6 @@ main li p { max-width: 700px; }
 .ss-step-detail { margin: 3px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
 .ss-steps .ss-step-detail { margin-top: 3px; }
 .ss-write-list .ss-step-detail { font-size: 14px; }
+
+/* A plan card's intro price: the regular price is struck beside what the buyer pays today. */
+.ss-plan-price s { text-decoration: line-through; opacity: 0.72; font-weight: 400; margin-left: 0.25em; }

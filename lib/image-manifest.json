@@ -1,1 +1,18 @@
-{}
+{
+  "/images/creator-exporting-video.png": {
+    "width": 867,
+    "height": 1300,
+    "variants": [
+      {
+        "src": "/images/derived/creator-exporting-video.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/creator-exporting-video.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  }
+}
