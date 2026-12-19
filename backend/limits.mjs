@@ -1,16 +1,28 @@
-// The pricing contract's tier limits in one place (read_plan("pricing.md") §4).
+// The pricing contract's tier limits in one place (read_plan("pricing.md") §3/§4).
 // GET /api/pay/plan's "plans", the export counter and the free-limit guard all read
 // these, so the pricing page, the checkout and the Worker enforce the same numbers.
-// Tier ids are the approved contract's hyphenated ids: release-pass, plus,
-// plus-annual, pro, pro-annual.
-const PLUS_LIMITS = {
+// Tier ids are the approved contract's hyphenated ids: free, single-release,
+// pro, pro-annual, studio, studio-annual. Single Release is one export in
+// total (not per month): monthly_exports counts its whole allowance.
+const PRO_LIMITS = {
   monthly_exports: 120,
   max_resolution: "4k",
-  max_fps: 30,
+  max_fps: 60,
   styles: 24,
   watermark: false,
   commercial_license: true,
   presets: true,
+};
+
+const STUDIO_LIMITS = {
+  monthly_exports: 400,
+  max_resolution: "4k",
+  max_fps: 60,
+  styles: 24,
+  watermark: false,
+  commercial_license: true,
+  presets: true,
+  batch_export_max: 10,
 };
 
 export const PLAN_LIMITS = {
@@ -23,49 +35,32 @@ export const PLAN_LIMITS = {
     sign_up_required: false,
     commercial_license: false,
   },
-  plus: PLUS_LIMITS,
-  "plus-annual": { ...PLUS_LIMITS, yearly: true },
-  pro: {
-    monthly_exports: 400,
+  "single-release": {
+    monthly_exports: 1,
     max_resolution: "4k",
     max_fps: 60,
     styles: 24,
     watermark: false,
     commercial_license: true,
     presets: true,
-    brand_kit: true,
-    batch_export_max: 10,
-  },
-  "pro-annual": {
-    monthly_exports: 400,
-    max_resolution: "4k",
-    max_fps: 60,
-    styles: 24,
-    watermark: false,
-    commercial_license: true,
-    presets: true,
-    brand_kit: true,
-    batch_export_max: 10,
-    yearly: true,
-  },
-  "release-pass": {
-    monthly_exports: 10,
-    max_resolution: "4k",
-    max_fps: 60,
-    styles: 24,
-    watermark: false,
-    commercial_license: true,
-    presets: true,
-    brand_kit: true,
-    batch_export_max: 5,
-    duration_days: 7,
     one_time: true,
   },
+  pro: PRO_LIMITS,
+  "pro-annual": { ...PRO_LIMITS, yearly: true },
+  studio: STUDIO_LIMITS,
+  "studio-annual": { ...STUDIO_LIMITS, yearly: true },
 };
 
-// The pricing contract's prices in USD (Release Pass is one-time; the annual
-// tiers bill yearly: Plus $90/yr, Pro $190/yr — ten times the monthly rate).
-export const PLAN_PRICES = { free: 0, plus: 9, "plus-annual": 90, pro: 19, "pro-annual": 190, "release-pass": 5 };
+// The pricing contract's prices in USD (Single Release is one-time; the annual
+// tiers bill yearly: Pro $70/yr, Studio $190/yr, as the contract freezes them).
+export const PLAN_PRICES = {
+  free: 0,
+  "single-release": 4.99,
+  pro: 7,
+  "pro-annual": 70,
+  studio: 19,
+  "studio-annual": 190,
+};
 
 export function tierAllowance(tier) {
   return PLAN_LIMITS[tier]?.monthly_exports ?? PLAN_LIMITS.free.monthly_exports;
@@ -83,7 +78,10 @@ export function nextPeriodStart(now = new Date()) {
 
 /** The next paid tier's hint for the export counter's upgrade_hint (never a buy button itself). */
 export function upgradeHint(tier) {
-  if (tier === "free") return { tier: "plus", price_usd: 9, monthly_exports: 120, max_resolution: "4k" };
-  if (tier === "plus") return { tier: "pro", price_usd: 19, monthly_exports: 400, max_fps: 60 };
+  if (tier === "free") return { tier: "pro", price_usd: 7, monthly_exports: 120, max_resolution: "4k" };
+  if (tier === "single-release") return { tier: "pro", price_usd: 7, monthly_exports: 120, max_fps: 60 };
+  if (tier === "pro" || tier === "pro-annual") {
+    return { tier: "studio", price_usd: 19, monthly_exports: 400, batch_export_max: 10 };
+  }
   return null;
 }

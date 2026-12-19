@@ -1,84 +1,46 @@
 {
-  "title": "Terms of Service — Music Visualizer",
-  "description": "The terms of service for this music visualizer site: acceptable use, billing terms for paid plans, and what happens if a user breaches the terms.",
-  "h1": "Terms of service",
-  "heroText": "By using this site you agree to these terms. They cover the free browser tool, the paid plans, and what happens when either side ends the agreement.",
-  "ctas": [],
+  "title": "Music Visualizer Terms of Service",
+  "description": "Read the terms for using Music Visualizer, including acceptable use, ownership of your work, service limits and termination.",
+  "h1": "Terms of Service",
+  "heroText": "These terms govern your use of Music Visualizer. The site is independently run by its owner.",
+  "ctas": [
+    {
+      "label": "Make a music video",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "the-service",
-      "title": "The service",
-      "body": "The site turns an audio file you choose into a video, rendered on your own device, and offers paid plans that raise export limits. The site is independent and is not affiliated with any platform its exports are used on, including Spotify, YouTube or TikTok; their names are used descriptively."
+      "id": "using-the-service",
+      "title": "Using the service",
+      "body": "You may use Music Visualizer to create a video from audio you have the right to use. You are responsible for the audio and other material you select and for ensuring your use complies with applicable law."
     },
     {
       "id": "your-content",
-      "title": "Your content and your rights",
-      "body": "You keep all rights to the audio you load and the video you export. You confirm you hold the rights to the material you use. Exporting a video built from music you have no right to use is a copyright matter between you and the rights holder, not a license this site grants."
+      "title": "Your content and results",
+      "body": "Your selected audio is processed on your device rather than uploaded to Music Visualizer. You retain rights you already hold in your audio; the site does not claim ownership of your source material or the video you create."
     },
     {
-      "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "",
-      "items": [
-        {
-          "title": "Use it lawfully",
-          "body": "Do not use the site to produce unlawful content, to infringe others' rights, or to interfere with the service or its payment flow."
-        },
-        {
-          "title": "One account per person",
-          "body": "One account per person on paid plans; do not resell access."
-        }
-      ]
+      "id": "availability-and-liability",
+      "title": "Availability and liability",
+      "body": "The site is provided as available and may change or stop. To the extent permitted by law, the owner is not liable for indirect or consequential loss arising from use of the site. Nothing here excludes rights that cannot legally be excluded."
     },
     {
-      "id": "billing",
-      "title": "Paid plans and billing",
-      "body": "",
-      "table": {
-        "caption": "Billing at a glance",
-        "columns": ["Action", "Where it happens", "What it does"],
-        "rows": [
-          { "cells": ["Renewal", "Automatically, on the schedule shown on the pricing page", "The plan continues until you cancel"] },
-          { "cells": ["Cancellation", "The billing portal, linked on the pricing page as “Manage or cancel your plan” — sign in with the Google account you paid with and follow the cancellation steps", "Stops future charges and keeps the plan's allowance until the end of the paid period"] },
-          { "cells": ["Refunds", "The refund policy page", "Refunds follow that policy"] },
-          { "cells": ["Prices", "Shown in US dollars", "The payment provider may charge your card in your currency"] }
-        ]
-      }
+      "id": "termination",
+      "title": "Suspension and termination",
+      "body": "The owner may suspend or end access if you breach these terms or use the site unlawfully. Where a paid purchase is affected, contact the owner to discuss the applicable remedy; no cancellation of credits or refusal of support is asserted because the product terms do not define those consequences."
     },
     {
-      "id": "term-and-termination",
-      "title": "Term and termination",
-      "body": "",
-      "items": [
-        {
-          "title": "While you use the site",
-          "body": "These terms apply while you use the site."
-        },
-        {
-          "title": "If you breach them",
-          "body": "For example by unlawful use, payment abuse or interfering with the service, the consequences are: suspension of your access, termination of the service to you, cancellation of a purchased plan or pass without refund, and refusal of further support."
-        },
-        {
-          "title": "Leaving on your own",
-          "body": "You can stop using the site at any time; paid periods already paid for run their course unless the breach clause applies."
-        }
-      ]
-    },
-    {
-      "id": "liability",
-      "title": "No warranty, limits of liability",
-      "body": "The site is provided as is. Because rendering runs on your device, results depend on your browser and hardware. To the extent the law allows, the site is not liable for indirect or consequential losses, and its total liability for any claim is limited to what you paid the site in the previous twelve months."
-    },
-    {
-      "id": "contact-clause",
-      "title": "Questions",
-      "body": "Questions about these terms go through the contact form. The laws of the site owner's place of business apply; nothing here takes away rights consumer law gives you."
+      "id": "independent-site",
+      "title": "Independent site",
+      "body": "Music Visualizer is independently run and is not affiliated with, sponsored by, or endorsed by any music service or rights holder."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Service — Music Visualizer",
-    "url": "https://site.example/terms/"
+    "name": "Music Visualizer Terms of Service",
+    "url": "https://visualizer.yizuolab.com/terms/"
   }
 }

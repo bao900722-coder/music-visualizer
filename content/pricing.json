@@ -1,182 +1,127 @@
 {
-  "title": "Music Visualizer Pricing — Free Tool & Paid Plans",
-  "description": "The music visualizer is free with no watermark export and no sign-up. Paid plans add 4K, 60 fps and more monthly exports, from $5. Cancel anytime.",
-  "h1": "Music visualizer pricing",
-  "heroText": "Making a music visualizer video is free here: pick a style, watch the real-time preview and export with no watermark, without an account. The plans below are for creators who want 4K resolution, smoother frame rates and a bigger monthly export allowance. Every price, export count and limit is listed on the cards and in the comparison table, so you can decide in one screen.",
+  "title": "Music Visualizer Pricing: Plans for Video Exports",
+  "description": "Compare Music Visualizer plans for music video exports, from a single release to recurring creator work. See billing terms and choose what fits.",
+  "h1": "Music Visualizer Pricing",
+  "heroText": "Choose a plan for a single release or a regular publishing schedule. Each option creates music visuals for your track; the right fit depends on how often you export.",
   "ctas": [
     {
-      "label": "Open the free visualizer",
+      "label": "Make a music visualizer",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "See how to make a music visualizer",
+      "href": "/how-to-make-a-music-visualizer/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Plans",
-      "body": "One-time or monthly, pick what matches how often you export. Every limit here is one you can check yourself: try it free first — open the [free visualizer](/), drop in a track, pick any of the 12 free styles and export with no sign-up. If an export ever fails, our [refund policy](/refund/) applies, and billing questions go to the [contact form](/contact/).",
+      "title": "Plans for each release",
+      "body": "Choose a one-time export or a subscription for ongoing publishing. The plans are for musicians and video creators making visuals for their own tracks.",
       "items": [
         {
           "title": "Free",
-          "body": "The tool on the home page, at $0. No sign-up, no watermark export, everything runs in your browser. Paid plans unlock higher resolution, faster frame rates and more exports per month."
+          "body": "$0. Make and export a watermark-free video on your device. No sign-in required."
         },
         {
-          "title": "Plus",
-          "body": "$9 per month. Each month brings 120 exports at up to 4K resolution and 30 fps, with all 24 styles. For a regular release schedule — one visual a week uses about a quarter of the allowance."
-        },
-        {
-          "title": "Plus yearly",
-          "body": "$7.50 per month, billed $90 a year — 17% below the regular monthly rate ($9 a month is $108 a year). Everything the monthly Plus plan carries comes with it: the same 120 exports, 4K, 30 fps and all 24 styles."
+          "title": "Single Release",
+          "body": "$4.99 once. One export total, up to 4K at 60 fps, all styles including premium."
         },
         {
           "title": "Pro",
-          "body": "$19 per month. Built for daily posting across YouTube, TikTok, Reels and Spotify Canvas: 400 exports every month at up to 4K resolution and 60 fps, all 24 styles included."
+          "body": "$3.50 for your first month, new customers only; then $7/month. 120 exports per month, up to 4K at 60 fps, all styles including premium."
         },
         {
-          "title": "Pro yearly",
-          "body": "$15.83 per month, billed $190 a year. You pay once at checkout, and a year from that date the plan renews at the same $190 unless you cancel first."
+          "title": "Pro",
+          "body": "$70 yearly, equivalent to $5.83/month; save 17% versus monthly. 120 exports per month, up to 4K at 60 fps, all styles including premium."
         },
         {
-          "title": "Release Pass",
-          "body": "$5 once, for 7 days. Good for 10 exports a month at up to 4K resolution and 60 fps. A short plan for one release week — no subscription to remember to cancel."
+          "title": "Studio",
+          "body": "$19/month. 400 exports per month, up to 4K at 60 fps, all styles including premium."
+        },
+        {
+          "title": "Studio",
+          "body": "$190 yearly, equivalent to $15.83/month; save 17% versus monthly. 400 exports per month, up to 4K at 60 fps, all styles including premium."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "What separates the plans",
-      "body": "",
+      "title": "Compare the plans",
+      "body": "Choose by how often you publish and whether you need a single purchase or recurring capacity. The comparison focuses on commitment and export quantity.",
       "table": {
-        "caption": "Plan limits at a glance",
+        "caption": "Billing and included exports",
         "columns": [
-          "Plan",
-          "Free",
-          "Plus",
-          "Pro",
-          "Release Pass"
+          "Option",
+          "Payment schedule",
+          "Included exports"
         ],
         "rows": [
           {
             "cells": [
-              "Price",
+              "Free",
               "$0",
-              "$9/mo",
-              "$19/mo",
-              "$5 once"
-            ],
-            "status": "working",
-            "recordKey": "plans-price",
-            "observedAt": "2026-12-18"
+              "Free tool use; paid export quantity not specified"
+            ]
           },
           {
             "cells": [
-              "Exports per month",
-              "30",
-              "120",
-              "400",
-              "10"
-            ],
-            "status": "working",
-            "recordKey": "plans-exports",
-            "observedAt": "2026-12-18"
+              "Single Release",
+              "One-time",
+              "1 total"
+            ]
           },
           {
             "cells": [
-              "Maximum resolution",
-              "1080p",
-              "4K",
-              "4K",
-              "4K"
-            ],
-            "status": "working",
-            "recordKey": "plans-resolution",
-            "observedAt": "2026-12-18"
-          },
-          {
-            "cells": [
-              "Frame rates",
-              "Up to 30 fps",
-              "Up to 30 fps",
-              "Up to 60 fps",
-              "Up to 60 fps"
-            ],
-            "status": "working",
-            "recordKey": "plans-fps",
-            "observedAt": "2026-12-18"
-          },
-          {
-            "cells": [
-              "Styles",
-              "12 of 24 styles",
-              "All 24 styles",
-              "All 24 styles",
-              "All 24 styles"
-            ],
-            "status": "working",
-            "recordKey": "plans-styles",
-            "observedAt": "2026-12-18"
-          },
-          {
-            "cells": [
-              "Billing",
-              "—",
+              "Pro",
               "Monthly or yearly",
+              "120 per month"
+            ]
+          },
+          {
+            "cells": [
+              "Studio",
               "Monthly or yearly",
-              "One-time"
-            ],
-            "status": "working",
-            "recordKey": "plans-billing",
-            "observedAt": "2026-12-18"
+              "400 per month"
+            ]
           }
         ]
       }
     },
     {
       "id": "faq",
-      "title": "Billing questions",
-      "body": "The billing questions people actually ask before checkout, answered in one place. Anything the answers below leave open goes to the contact form. New to visualizers? The step-by-step guide [How to make a music visualizer](/how-to-make-a-music-visualizer/) walks the whole flow on the free plan."
+      "title": "Billing details",
+      "body": "Questions about the terms? Read the [refund and cancellation policy](/refund/) before purchase."
     }
   ],
   "faq": [
     {
-      "question": "When am I charged?",
-      "answer": "Monthly and yearly plans charge at checkout and renew on the same date each period. The Release Pass is charged only at checkout."
+      "question": "When does Pro renew at its regular price?",
+      "answer": "New customers pay $3.50 for the first month, then $7 per month."
     },
     {
-      "question": "How do I cancel?",
-      "answer": "Cancellation works to a date, not to a moment: the plan and its export allowance keep running until the period you already paid for ends, and nothing is charged after that. Example: you start Plus on 3 March and cancel on 20 March — the plan and its 120 exports run until 3 April, and your card is not charged again. The Release Pass needs no cancelling."
+      "question": "Can I cancel a subscription?",
+      "answer": "Cancel from your account before renewal; access continues through the paid period."
     },
     {
-      "question": "Do I get a refund?",
-      "answer": "Refunds follow the refund policy on the [refund page](/refund/). If a charge went through by mistake, use the form on the [contact page](/contact/) and the refund terms apply."
+      "question": "Are purchases refundable?",
+      "answer": "See the [refund and cancellation policy](/refund/) for eligibility and steps."
     },
     {
-      "question": "What happens when my exports run out?",
-      "answer": "The monthly count resets at the start of your next billing period. If you need more before then, the Pro plan carries a larger allowance, or the Release Pass covers a short push around a release."
+      "question": "Can I buy one export only?",
+      "answer": "Yes. Single Release is a one-time purchase for one export."
     },
     {
-      "question": "Can I export without paying at all?",
-      "answer": "Yes. The free tool on the home page exports video with no watermark and no sign-up. Paid plans are about resolution, frame rates and volume, not about unlocking the export itself."
+      "question": "What payment methods are verified?",
+      "answer": "Payment approval, checkout startup, and delivery have not been verified. No payment method is represented here as confirmed."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Product",
-    "name": "Music Visualizer paid plans",
-    "description": "Paid plans for the free music visualizer: Plus and Pro subscriptions and a one-time Release Pass.",
-    "brand": {
-      "@type": "Brand",
-      "name": "Music Visualizer"
-    },
-    "offers": {
-      "@type": "AggregateOffer",
-      "lowPrice": "5",
-      "highPrice": "190",
-      "priceCurrency": "USD",
-      "offerCount": "5",
-      "url": "https://site.example/pricing/",
-      "availability": "https://schema.org/InStock"
-    },
-    "isRelatedTo": "Music Visualizer free tool"
+    "name": "Music Visualizer plans",
+    "url": "https://visualizer.yizuolab.com/pricing/"
   }
 }

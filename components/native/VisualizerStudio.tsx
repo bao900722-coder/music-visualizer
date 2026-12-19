@@ -8,7 +8,8 @@
 //
 // DOM contract (tool-specs.json): root carries data-capability +
 // data-operation="" and a data-state; the file input carries
-// data-tool-input="source"; the style group carries data-tool-input="style";
+// data-tool-input="audio-file" (id/name audio_file for the acceptance upload);
+// the style chips carry data-tool-input="visual-style" + data-style/aria-pressed;
 // the primary action is .capability-actions button.primary with
 // data-jtbd-action; the result lives in ONE [data-tool-output] element.
 
@@ -22,7 +23,7 @@ import { accountNow } from "@/components/AccountArea";
 
 type Phase = "idle" | "ready" | "playing" | "recording" | "done";
 type Shape = "landscape" | "vertical" | "square";
-type Style = "bars" | "wave" | "radial";
+type Style = "bars" | "waveform" | "circle";
 type ErrorKind = "no_file" | "decode_failed" | "record_refused";
 
 const DIMENSIONS: Record<"1080p" | "720p", Record<Shape, [number, number]>> = {
@@ -74,7 +75,7 @@ function humanSize(bytes: number): string {
 type Live = { freq: Uint8Array; wave: Uint8Array };
 
 function drawFrame(ctx: CanvasRenderingContext2D, w: number, h: number, style: Style, live: Live | null, ts: number): void {
-  ctx.fillStyle = "#0b1310";
+  ctx.fillStyle = "#142120";
   ctx.fillRect(0, 0, w, h);
   if (style === "bars") {
     const count = 56;
@@ -91,21 +92,21 @@ function drawFrame(ctx: CanvasRenderingContext2D, w: number, h: number, style: S
       const bh = Math.max(h * 0.02, v * base * 0.9);
       const x = gap + i * (bw + gap);
       const grad = ctx.createLinearGradient(0, base - bh, 0, base);
-      grad.addColorStop(0, "#f7b258");
-      grad.addColorStop(1, "#d98d2b");
+      grad.addColorStop(0, "#7ee9d6");
+      grad.addColorStop(1, "#2fae9a");
       ctx.fillStyle = grad;
       ctx.globalAlpha = 0.35 + 0.65 * Math.min(1, v * 1.6 + 0.15);
       ctx.fillRect(x, base - bh, bw, bh);
     }
     ctx.globalAlpha = 1;
-    ctx.fillStyle = "#22362e";
+    ctx.fillStyle = "#234038";
     ctx.fillRect(0, base + 2, w, Math.max(1, h * 0.003));
-  } else if (style === "wave") {
+  } else if (style === "waveform") {
     const mid = h / 2;
     const lines: Array<[number, number, string]> = [
-      [1, 0.18, "#d98d2b"],
-      [0.5, 0.35, "#d98d2b"],
-      [1, 1, "#f7b258"],
+      [1, 0.18, "#2fae9a"],
+      [0.5, 0.35, "#2fae9a"],
+      [1, 1, "#7ee9d6"],
     ];
     for (const [amp, alpha, color] of lines) {
       ctx.globalAlpha = alpha;
@@ -146,7 +147,7 @@ function drawFrame(ctx: CanvasRenderingContext2D, w: number, h: number, style: S
       if (i < spikes / 6) bass += v;
       const a = (i / spikes) * Math.PI * 2 - Math.PI / 2;
       const len = r0 * (0.25 + v * 1.5);
-      ctx.strokeStyle = "#f2a33c";
+      ctx.strokeStyle = "#57d7c2";
       ctx.globalAlpha = 0.4 + 0.6 * Math.min(1, v * 1.8 + 0.2);
       ctx.beginPath();
       ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
@@ -157,14 +158,14 @@ function drawFrame(ctx: CanvasRenderingContext2D, w: number, h: number, style: S
     const pr = r0 * (1 + (bass / (spikes / 6)) * 0.4 + (live ? 0 : 0.05 * Math.sin(ts / 800)));
     ctx.beginPath();
     ctx.arc(cx, cy, pr, 0, Math.PI * 2);
-    ctx.fillStyle = "#1d2c26";
+    ctx.fillStyle = "#16302b";
     ctx.fill();
-    ctx.strokeStyle = "#d98d2b";
+    ctx.strokeStyle = "#2fae9a";
     ctx.lineWidth = Math.max(2, Math.min(w, h) * 0.004);
     ctx.stroke();
     ctx.beginPath();
     ctx.arc(cx, cy, r0 * 0.45, 0, Math.PI * 2);
-    ctx.fillStyle = "#f2a33c";
+    ctx.fillStyle = "#57d7c2";
     ctx.fill();
   }
 }
@@ -223,11 +224,11 @@ export default function VisualizerStudio({
   fileRef.current = file;
 
   const styleOptions = [
-    { key: "bars" as Style, label: t.styleFrequencyBars },
-    { key: "wave" as Style, label: t.styleWaveform },
-    { key: "radial" as Style, label: t.styleRadialCircle },
+    { key: "bars" as Style, label: t.styleBars },
+    { key: "waveform" as Style, label: t.styleWaveform },
+    { key: "circle" as Style, label: t.styleCircle },
   ];
-  const styleLabel = style === "bars" ? t.styleFrequencyBars : style === "wave" ? t.styleWaveform : t.styleRadialCircle;
+  const styleLabel = style === "bars" ? t.styleBars : style === "waveform" ? t.styleWaveform : t.styleCircle;
 
   const dims = DIMENSIONS[res][shape];
 
@@ -385,6 +386,14 @@ export default function VisualizerStudio({
     const base = (fileRef.current?.name ?? "song").replace(/\.[^.]+$/, "");
     const elapsed = recStartRef.current ? Math.max(1, Math.round((Date.now() - recStartRef.current) / 1000)) : 1;
     setVideo({ url, name: `${base}-visualizer.${ext}`, bytes: blob.size, ext, seconds: elapsed });
+    // "Stop and save" is the save action itself: hand the visitor the file
+    // the moment the recording closes (the download link below stays too).
+    const save = document.createElement("a");
+    save.href = url;
+    save.download = `${base}-visualizer.${ext}`;
+    document.body.appendChild(save);
+    save.click();
+    save.remove();
     setPhase("done");
     if (mayReport()) {
       taskOpenRef.current = false;
@@ -540,7 +549,7 @@ export default function VisualizerStudio({
     [],
   );
 
-  const kitState = error ? "error" : phase === "recording" ? "working" : phase === "done" ? "result" : phase;
+  const kitState = error ? "error" : phase === "recording" || phase === "playing" ? "working" : phase === "done" ? "result" : phase;
 
   const status = error
     ? error.message
@@ -558,19 +567,19 @@ export default function VisualizerStudio({
     <section
       id="tool"
       className="ss-tool"
-      data-capability="visualizer-studio"
-      data-operation="tool-spec"
+      data-capability="visualizer-export"
+      data-operation="visualizer-export"
       data-shipsite-manual-tasks="true"
       data-state={kitState}
       data-error={error ? error.kind : undefined}
       data-task-reason={error ? error.kind : undefined}
-      aria-label="Music visualizer tool"
+      aria-label={t.toolAriaLabel}
     >
       <PaywallMoments>
         <div className="mvz-body">
           <div className="ss-tool-part">
             <div
-              className={dragOver ? "ss-drop ss-over" : "ss-drop"}
+              className={dragOver ? "ss-drop dragover" : "ss-drop"}
               role="group"
               aria-label={t.toolAudioLabel}
               onDragOver={(e) => {
@@ -590,10 +599,11 @@ export default function VisualizerStudio({
               <label className="ss-choose">
                 <input
                   ref={fileInputRef}
-                  id="mvz-file"
+                  id="audio_file"
+                  name="audio_file"
                   type="file"
                   accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg,.aac,.oga"
-                  data-tool-input="source"
+                  data-tool-input="audio-file"
                   className="ss-file-input"
                   aria-label={t.toolAudioLabel}
                   onChange={(e) => pickFile(e.target.files?.[0])}
@@ -607,20 +617,27 @@ export default function VisualizerStudio({
               </div>
             </div>
             <div className="ss-field">
-              <label className="ss-field-label" htmlFor="mvz-style">{t.toolStyleLabel}</label>
-              <select
+              <span className="ss-field-label" id="mvz-style-label">{t.toolStyleLabel}</span>
+              <div
                 id="mvz-style"
-                name="style"
-                className="ss-field"
-                data-tool-input="style"
-                aria-label="Style"
-                value={styleLabel}
-                onChange={(e) => setStyle(styleOptions.find((s) => s.label === e.target.value)?.key ?? "bars")}
+                role="group"
+                aria-labelledby="mvz-style-label"
+                className="mvz-style-group"
+                data-tool-input="visual-style"
               >
                 {styleOptions.map((s) => (
-                  <option key={s.key} value={s.label}>{s.label}</option>
+                  <button
+                    key={s.key}
+                    type="button"
+                    className="style-chip"
+                    data-style={s.key}
+                    aria-pressed={style === s.key}
+                    onClick={() => setStyle(s.key)}
+                  >
+                    {s.label}
+                  </button>
                 ))}
-              </select>
+              </div>
             </div>
             <div className="capability-actions ss-transport">
               <button
@@ -630,6 +647,7 @@ export default function VisualizerStudio({
                 onClick={() => {
                   void togglePlay();
                 }}
+                aria-disabled={file ? undefined : true}
                 aria-label={phase === "playing" ? t.toolAudioPauseLabel : t.toolAudioPlayLabel}
               >
                 {file ? (phase === "playing" ? t.toolPause : t.toolPlay) : t.toolNotReady}
@@ -770,7 +788,7 @@ export default function VisualizerStudio({
             </div>
             <p className="opt-note">{t.toolOptNote}</p>
             <p className="ss-example-credit" data-shipsite-example-credit>
-              Sample:{" "}
+              {t.toolSamplePrefix}{" "}
               <a href="https://commons.wikimedia.org/wiki/File:Audionautix-com-ccby-delusion32.mp3" target="_blank" rel="noopener noreferrer">“Delusion 32”</a>
               {" "}by{" "}
               <a href="https://audionautix.com" target="_blank" rel="noopener noreferrer">Jason Shaw</a>,{" "}

@@ -16,7 +16,7 @@ type PlanItem = NonNullable<Sectionish["items"]>[number];
 
 /**
  * The approved sentence per plan becomes the card's parts: the leading
- * "$9 per month." is the card's price and period; everything after it is
+ * "$4.99 once." is the card's price and period; everything after it is
  * the card's terms. Every word of the body stays on the card, in order.
  */
 function planFields(body: string): { price: string; period?: string; terms?: string } {
@@ -33,27 +33,63 @@ function planFields(body: string): { price: string; period?: string; terms?: str
   };
 }
 
-function PlanFromItem({ item, billing, featured }: { item: PlanItem; billing?: "month" | "year"; featured?: boolean }) {
+/** The period chip beside the card's price, when the body states one the
+ * leading regex does not capture ("$3.50 for your first month", "$70 yearly"). */
+function cardPeriod(item: PlanItem, fields: ReturnType<typeof planFields>): string | undefined {
+  if (fields.period) return fields.period;
+  if (fields.price === "$0") return undefined;
+  if (/\$[\d.]+ yearly/.test(item.body)) return "per year";
+  if (/first month/.test(item.body)) return "first month";
+  if (/per month/.test(item.body)) return "per month";
+  if (/\bonce\b/.test(item.body)) return "once";
+  return undefined;
+}
+
+/** Funnel tags per card: the offer the contract attaches to that way in. */
+function offerTag(tierId: string, billing?: "month" | "year"): string {
+  if (tierId === "single-release") return "single_release";
+  return billing === "year" ? "annual_billing" : "intro";
+}
+
+function PlanFromItem({
+  item,
+  tierId,
+  billing,
+  featured,
+}: {
+  item: PlanItem;
+  tierId?: string;
+  billing?: "month" | "year";
+  featured?: boolean;
+}) {
   const fields = planFields(item.body);
-  const tierId = TIER_IDS[item.title];
+  const offer = tierId ? offerTag(tierId, billing) : undefined;
   return (
     <PlanCard
       name={item.title}
       price={fields.price}
-      period={fields.period}
+      period={cardPeriod(item, fields)}
       terms={fields.terms}
       featured={featured}
       billing={billing}
       action={
-        tierId ? (
+        tierId && offer ? (
           <a
             className="ss-primary ss-plan-buy"
-            href={`/api/pay/checkout?plan=${tierId}`}
+            href={`/api/pay/checkout?plan=${tierId}&offer=${offer}`}
             data-shipsite-checkout
             data-product={tierId}
+            data-shipsite-cta
+            data-shipsite-moment="page"
+            data-shipsite-offer={offer}
+            data-offer={offer}
             rel="nofollow"
           >
-            {tierId === "release-pass" ? "Get the pass" : "Choose " + item.title}
+            {tierId === "single-release"
+              ? "Get the pass"
+              : billing === "year"
+                ? `Choose ${item.title} yearly`
+                : `Choose ${item.title}`}
           </a>
         ) : undefined
       }
@@ -61,23 +97,12 @@ function PlanFromItem({ item, billing, featured }: { item: PlanItem; billing?: "
   );
 }
 
-/** Selling tier ids the Worker's checkout charges with: one per paid plan card.
- * Ids are the approved pricing contract's (read_plan("pricing.md") §3): the
- * yearly cards buy plus-annual / pro-annual, the pass buys release-pass. */
-const TIER_IDS: Record<string, string> = {
-  "Release Pass": "release-pass",
-  "Plus": "plus",
-  "Pro": "pro",
-  "Plus yearly": "plus-annual",
-  "Pro yearly": "pro-annual",
-};
-
 /**
- * /pricing/: four plan cards (Free, Release Pass, Plus recommended, Pro)
- * under a monthly/yearly toggle, the comparison table, billing FAQ, and a
- * closing back to the free tool. The cards carry prices and limits; every
- * paid plan has its own checkout link (data-shipsite-checkout) for the
- * Worker's /api/pay/checkout route.
+ * /pricing/: six plan cards (Free, Single Release, Pro recommended, Studio,
+ * and their yearly editions) under a monthly/yearly toggle, the comparison
+ * table, billing FAQ, and a closing back to the free tool. Every paid plan
+ * has its own checkout link (data-shipsite-checkout) for the Worker's
+ * /api/pay/checkout route; card prices are the contract's frozen prices.
  */
 export default function PricingPage({ content }: NativeRouteProps) {
   const t = uiStringsFor("en");
@@ -86,7 +111,8 @@ export default function PricingPage({ content }: NativeRouteProps) {
   const ctas = content.ctas ?? [];
   const cta = ctas.find((c) => c.primary) ?? ctas[0];
   const plansSec = sections.find((s) => s.id === "plans");
-  const byTitle = (title: string) => (plansSec?.items ?? []).find((i) => i.title === title);
+  const plansItems = plansSec?.items ?? [];
+  const lastId = sections.at(-1)?.id;
   const lastUpdated = sections
     .flatMap((section) => section.table?.rows ?? [])
     .map((row) => row.observedAt)
@@ -94,10 +120,34 @@ export default function PricingPage({ content }: NativeRouteProps) {
     .sort()
     .at(-1);
 
-  const card = (title: string, billing?: "month" | "year", featured?: boolean) => {
-    const item = byTitle(title);
-    return item ? <PlanFromItem key={`${title}-${billing ?? "shared"}`} item={item} billing={billing} featured={featured} /> : null;
+  /** Body-anchored lookup: the monthly and yearly editions of a plan share a
+   * title, so the card set is picked by how each approved sentence starts. */
+  const findPlan = (title: string, edition: "free" | "once" | "intro" | "monthly" | "yearly"): PlanItem | undefined => {
+    const anchored: Record<string, RegExp> = {
+      free: /^\$0\b/,
+      once: /^\$[\d.]+ once\b/,
+      intro: /first month/,
+      monthly: /^\$[\d.]+\/month/,
+      yearly: /^\$[\d.]+ yearly/,
+    };
+    return plansItems.find((i) => i.title === title && anchored[edition].test(i.body));
   };
+
+  const card = (
+    item: PlanItem | undefined,
+    tierId?: string,
+    billing?: "month" | "year",
+    featured?: boolean,
+  ) =>
+    item ? (
+      <PlanFromItem
+        key={`${item.title}-${billing ?? item.body.slice(0, 12)}`}
+        item={item}
+        tierId={tierId}
+        billing={billing}
+        featured={featured}
+      />
+    ) : null;
 
   return (
     <>
@@ -116,12 +166,12 @@ export default function PricingPage({ content }: NativeRouteProps) {
               return (
                 <Section key={sec.id} id={sec.id} title={sec.title}>
                   <Plans periods={{ month: t.billingMonthly, year: t.billingYearly, label: t.billingPeriodLabel }}>
-                    {card("Free")}
-                    {card("Release Pass")}
-                    {card("Plus", "month", true)}
-                    {card("Pro", "month")}
-                    {card("Plus yearly", "year", true)}
-                    {card("Pro yearly", "year")}
+                    {card(findPlan("Free", "free"))}
+                    {card(findPlan("Single Release", "once"), "single-release")}
+                    {card(findPlan("Pro", "intro"), "pro", "month", true)}
+                    {card(findPlan("Studio", "monthly"), "studio", "month")}
+                    {card(findPlan("Pro", "yearly"), "pro-annual", "year", true)}
+                    {card(findPlan("Studio", "yearly"), "studio-annual", "year")}
                   </Plans>
                   <p className="ss-lede lead">{inline(content.heroText ?? "")}</p>
                   <p>{inline(sec.body)}</p>
@@ -184,7 +234,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
             }
             return (
               <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>
-                {faq.length > 0 ? <Faq items={faq} /> : null}
+                {faq.length > 0 && (sec.id === "faq" || sec.id === lastId) ? <Faq items={faq} /> : null}
               </Section>
             );
           })}

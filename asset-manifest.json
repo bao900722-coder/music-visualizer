@@ -2,13 +2,18 @@
   "available": [
     "/images/creator-exporting-video.png",
     "/images/vision-manifest.json",
-    "/images/entities/free-styles-12.svg",
-    "/images/entities/plans-price.svg",
-    "/images/entities/plans-exports.svg",
-    "/images/entities/plans-resolution.svg",
-    "/images/entities/plans-fps.svg",
-    "/images/entities/plans-styles.svg",
-    "/images/entities/plans-billing.svg"
+    "/images/entities/style-classic-bars.svg",
+    "/images/entities/style-mirrored-bars.svg",
+    "/images/entities/style-circular-spectrum.svg",
+    "/images/entities/style-waveform-line.svg",
+    "/images/entities/style-ring-of-fire.svg",
+    "/images/entities/style-terrain.svg",
+    "/images/entities/style-galaxy.svg",
+    "/images/entities/style-particles.svg",
+    "/images/entities/free.svg",
+    "/images/entities/single-release.svg",
+    "/images/entities/pro.svg",
+    "/images/entities/studio.svg"
   ],
   "missing": []
 }

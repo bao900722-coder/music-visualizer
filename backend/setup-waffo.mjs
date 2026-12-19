@@ -18,47 +18,48 @@ if (!merchantId || !privateKey || !storeId || !projectId) {
 }
 
 // Tier ids are the approved pricing contract's (read_plan("pricing.md") §3):
-// release-pass, plus, plus-annual, pro, pro-annual. Products made earlier under
-// the legacy ids (release_pass, plus_yearly, pro_yearly) keep their price; new
-// ids get their own products tagged with the contract tier id in metadata.
+// single-release, pro, pro-annual, studio, studio-annual. Products made earlier
+// under the legacy tiers (release-pass $5, plus $9, plus-annual $90, pro $19,
+// pro-annual $190) are archived on sight: a price change makes a new product
+// and archives the old one, never edits a price.
 const TIERS = [
   {
-    tier: "release-pass",
+    tier: "single-release",
     kind: "onetime",
-    name: "Release Pass",
-    description: "One-time $5 pass for 7 days of full Music Visualizer exports.",
-    price: "5.00",
-  },
-  {
-    tier: "plus",
-    kind: "subscription",
-    billingPeriod: "monthly",
-    name: "Plus",
-    description: "Music Visualizer Plus, $9 per month.",
-    price: "9.00",
-  },
-  {
-    tier: "plus-annual",
-    kind: "subscription",
-    billingPeriod: "yearly",
-    name: "Plus Annual",
-    description: "Music Visualizer Plus, $90 per year (two months free).",
-    price: "90.00",
+    name: "Single Release",
+    description: "One $4.99 Music Visualizer export at up to 4K 60fps, all styles.",
+    price: "4.99",
   },
   {
     tier: "pro",
     kind: "subscription",
     billingPeriod: "monthly",
     name: "Pro",
-    description: "Music Visualizer Pro, $19 per month.",
-    price: "19.00",
+    description: "Music Visualizer Pro, $7 per month, 120 exports at up to 4K 60fps.",
+    price: "7.00",
   },
   {
     tier: "pro-annual",
     kind: "subscription",
     billingPeriod: "yearly",
     name: "Pro Annual",
-    description: "Music Visualizer Pro, $190 per year (two months free).",
+    description: "Music Visualizer Pro, $70 per year (120 exports a month).",
+    price: "70.00",
+  },
+  {
+    tier: "studio",
+    kind: "subscription",
+    billingPeriod: "monthly",
+    name: "Studio",
+    description: "Music Visualizer Studio, $19 per month, 400 exports, batch of 10.",
+    price: "19.00",
+  },
+  {
+    tier: "studio-annual",
+    kind: "subscription",
+    billingPeriod: "yearly",
+    name: "Studio Annual",
+    description: "Music Visualizer Studio, $190 per year (400 exports a month).",
     price: "190.00",
   },
 ];

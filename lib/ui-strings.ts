@@ -29,7 +29,7 @@ const primary = {
   toolPlay: "Play",
   toolPause: "Pause",
   toolRecord: "Record video",
-  toolStop: "Stop",
+  toolStop: "Stop and save",
   toolDownload: "Download video",
   toolLoading: "Loading your track…",
   toolRecording: "Recording…",
@@ -44,10 +44,10 @@ const primary = {
   toolRes1080: "1080p",
   toolRes720: "720p",
   toolStyleLabel: "Visual style",
-  styleFrequencyBars: "Frequency bars",
+  styleBars: "Bars",
   styleWaveform: "Waveform",
-  styleRadialCircle: "Radial circle",
-  toolIdleHint: "The amber spectrum breathes at rest — wake it with a song.",
+  styleCircle: "Circle",
+  toolIdleHint: "The spectrum breathes at rest — wake it with a song.",
   toolNoFileHint: "Choose an audio file first, then press Play.",
   toolReadyHint: "Press Play to see the style react to your song in real time.",
   toolErrorDecode: "That file could not be decoded as audio. Try an MP3, WAV, M4A or OGG file.",
@@ -96,6 +96,8 @@ const primary = {
   toolShapeSquare: "1:1 — Spotify Canvas",
   toolRes4k: "4K",
   toolCanvasLabel: "Live visualizer canvas",
+  toolAriaLabel: "Music visualizer tool",
+  toolSamplePrefix: "Sample:",
   offerReleaseButton: "Unlock 7 days of Pro — $5",
   offerReleaseTerms: "$5 once — no subscription. Plus is $9/month when you ship often.",
   offerExportTitle: "Export done — go sharper next time",
@@ -116,6 +118,10 @@ const primary = {
   limit4kWorkaround: "Stay on 1080p — it's free, full length and watermark-free.",
   limitQuotaTitle: "This month's 30 free exports are used up",
   limitQuotaWorkaround: "They reset next month — Plus gives 120 exports a month.",
+
+  // page labels the site's own code writes
+  tableChecked: "checked",
+  tableSource: "source",
   closingLine: "Your song deserves a video that moves with it.",
 } satisfies Record<string, string>;
 

@@ -1,34 +1,25 @@
 {
   "title": "Refund Policy — Music Visualizer",
-  "description": "When a Music Visualizer purchase is refunded: failed video exports, duplicate charges and cancellations. Subscriptions can be cancelled anytime.",
+  "description": "Refund Policy for Music Visualizer: data practices, commitments, and how to reach the operator.",
   "h1": "Refund Policy",
-  "heroText": "",
+  "heroText": "This page states the refund policy for Music Visualizer. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "when-we-refund",
-      "title": "When you get a refund",
-      "body": "Paid plans exist for one result: a finished, watermark-free video export. If the tool fails to produce yours — the export breaks, the file is corrupt, or a style that renders fine in the real-time preview will not export — write through the [contact form](/contact/) within 14 days of the charge with the date, the amount and what went wrong, and we refund it in full."
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
-      "id": "duplicates-and-errors",
-      "title": "Duplicate or wrong charges",
-      "body": "A charge you did not make, or the same charge taken twice, is refunded in full, no questions asked. Tell us the date and amount through the contact form and we fix it first, then look into the cause."
-    },
-    {
-      "id": "cancellations",
-      "title": "Cancelling a subscription",
-      "body": "Monthly and yearly plans can be cancelled anytime. Cancelling stops the next renewal; the plan you already paid for stays active until the end of that period, and that period is not refunded, because the exports it allows are available to you the whole time. How to cancel and what each plan includes is on the [pricing page](/pricing/)."
-    },
-    {
-      "id": "release-pass",
-      "title": "The Release Pass",
-      "body": "The $5 Release Pass is a one-time purchase, not a subscription, so there is nothing to cancel. It covers the days listed at purchase, and it is refunded on the same terms as everything else: if the exports do not work, tell us within 14 days and we refund it."
-    },
-    {
-      "id": "how-refunds-arrive",
-      "title": "How a refund arrives",
-      "body": "Refunds go back to the card or account the payment came from, through the payment provider. Banks take a few days to show them. One refund request per purchase is enough; we confirm every refund by reply through the contact form."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "dateModified": "2026-12-19"
+  }
 }
