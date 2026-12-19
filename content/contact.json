@@ -1,48 +1,58 @@
 {
-  "title": "Contact — Music Visualizer",
-  "description": "Write to the owner of this music visualizer site through the message form: a result that looks wrong, a missing feature, a billing question or a privacy request.",
-  "h1": "Contact",
-  "heroText": "This site is an independent site run by its owner — one person, no support desk. The message form below reaches the owner directly, and replies come from the owner personally.",
-  "ctas": [],
+  "title": "Contact Music Visualizer – Support & Feedback",
+  "description": "Questions about a render, a plan or your data? Write through the form. Tell us what you were making and what went wrong, and we will reply.",
+  "h1": "Contact Music Visualizer",
+  "heroText": "One form, read by the person who runs the site. Write in plain words and you will get a plain answer.",
+  "ctas": [
+    {
+      "label": "See the pricing",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
       "id": "what-to-write",
       "title": "What to write about",
-      "body": "",
+      "body": "Anything about the tool or your account is welcome here.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Include the track's rough profile (genre, tempo if you know it), the style you used, the result you got and the result you expected. That is enough to reproduce it."
+          "body": "Tell us the audio file type, the visual style you chose and what you expected instead. That is usually enough to reproduce it."
         },
         {
           "title": "A missing feature",
-          "body": "Say what you tried to do and where you got stuck. Feature requests shape the roadmap, and the honest ones are read first."
+          "body": "Say what you were trying to make and where the tool fell short. Requests like these decide what gets built next."
         },
         {
           "title": "A billing or plan question",
-          "body": "Name the plan and the date of the charge. Payment runs through our payment provider; the owner can look up a charge and answer against the refund terms."
+          "body": "Charges, cancelling, what a plan includes — the [refunds page](/refund/) and the pricing FAQ cover the common cases; write for anything they do not answer."
         },
         {
-          "title": "A privacy or deletion request",
-          "body": "Ask for your contact form messages to be deleted, or ask anything about the privacy policy. Requests are actioned, not filed."
+          "title": "Privacy or deletion",
+          "body": "Ask what is stored about you or ask for it to be deleted. Since your audio never leaves your device, there is usually very little to find."
         }
       ]
     },
     {
-      "id": "limits",
-      "title": "What the site cannot help with",
-      "body": "The site makes visualizer videos; it is not a general audio editing or mastering service, and it cannot recover a file you did not save or a video your browser lost before download. Copyright disputes over music you used belong between you and the rights holder."
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "One line about what you were making, and one about what happened. For a render problem, the file type and the style are the two details that matter; for a billing question, the date of the charge."
     },
     {
-      "id": "form-note",
-      "title": "Sending the message",
-      "body": "Include an email address you actually check if you want a reply — the form keeps your message for the owner and the reply goes back through it."
+      "id": "cannot-help",
+      "title": "What we cannot help with",
+      "body": "We cannot clear copyright for your music or grant permission to use someone else's track — that sits with the rights holder. We also cannot recover an exported video after you have downloaded it, because nothing is kept on our side."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "name": "Contact — Music Visualizer",
-    "url": "https://site.example/contact/"
+    "@type": "Article",
+    "headline": "Contact Music Visualizer",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Music Visualizer",
+      "url": "https://visualizer.yizuolab.com/"
+    }
   }
 }

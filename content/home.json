@@ -1,166 +1,70 @@
 {
-  "title": "Music Visualizer — Free, No Watermark, No Sign-Up",
-  "description": "Turn a song into a music visualizer video in your browser — free, no watermark, no sign-up, nothing uploaded. Full-length 1080p export on the free plan.",
-  "h1": "Free Music Visualizer",
-  "heroText": "Pick a song, choose a visual style, and export a finished video right here in your browser. Music Visualizer renders everything on your own device: nothing is uploaded, no account is needed, and the download carries no watermark. The [pricing page](/pricing/) shows exactly what each plan adds.",
+  "title": "Music Visualizer – Free Online Video Maker, No Watermark",
+  "description": "Turn an audio file into a music visualizer video in your browser. Free 1080p export, no watermark, no sign-up, 16:9, 9:16 and 1:1 for YouTube, Reels and Canvas.",
+  "h1": "Music Visualizer – Free Online Video Maker, No Watermark",
+  "heroText": "This free music visualizer turns your audio file into a video on your own device. Your music is decoded locally, the visuals react to it in real time, and the finished MP4 downloads straight to your computer. Nothing is uploaded, and the export carries no watermark.",
   "ctas": [
     {
-      "label": "Make your video",
+      "label": "Make your music video",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "See the paid plans",
+      "href": "/pricing/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-is",
-      "title": "What a music visualizer is",
-      "body": "A music visualizer turns sound into moving picture: the beat, the volume and the frequency content of a track drive what you see on screen. For a musician it is the video that carries a release; for a short-form creator it is the backdrop that keeps a clip watchable without footage.",
-      "directAnswer": "A music visualizer is a tool that turns a song's audio — its beat, loudness and frequency content — into moving graphics that react to the music in real time, so the finished video pulses in time with the track.",
-      "workedExample": "At 120 BPM the beat lands every 0.5 s (60 ÷ 120). In Frequency bars, each kick makes the low-frequency bar spike to its tallest point and decay until the next hit; in Radial circle, the same energy pushes the ring's spikes outward every 0.5 s, so the circle visibly pulses twice a second — in time with the track, with nothing keyed by hand.",
-      "items": [
-        {
-          "title": "Audio reactive, not a slideshow",
-          "body": "Every frame answers the audio in real time — bars rise with the drums, a waveform visualizer traces the melody, and quiet passages stay calm instead of looping the same motion."
-        },
-        {
-          "title": "One job, repeated",
-          "body": "You make one before every release, so the tool that wins is the one with the fewest steps between your finished track and a downloadable file."
-        }
-      ]
-    },
-    {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Three steps, all on this page, all on your device. Nothing is sent to a server at any point, so there is no queue and no upload bar to wait for.",
+      "body": "Three steps from audio file to finished video, and the whole render happens on your machine.",
       "steps": [
         {
-          "title": "Choose your audio file",
-          "body": "Open the file picker and select a track from your device — an MP3, WAV or any common audio file works. Decoding happens locally, which is why the track never leaves your machine."
+          "title": "1. Add your track",
+          "body": "Choose the audio file you are releasing. It never leaves your device: the sound is decoded in your browser, so there is no upload wait and no copy of your song on anyone's server."
         },
         {
-          "title": "Pick a visual style and preview it live",
-          "body": "Choose one of the styles and watch it react to your song in real time before you commit."
+          "title": "2. Pick a visual style",
+          "body": "Choose the look that fits your track. The visuals are synced to the music in real time, so you watch the style move with your actual song before you commit to anything."
         },
         {
-          "title": "Export the video",
-          "body": "Render the preview to a downloadable MP4 — an mp3 to mp4 conversion in plain terms — with WebM as a fallback where a browser cannot record MP4. The file lands in your downloads folder, watermark-free."
+          "title": "3. Export the video",
+          "body": "Render straight to a downloadable MP4 (WebM as a fallback) in the aspect ratio you need: 16:9 for YouTube, 9:16 for Reels and Spotify Canvas, 1:1 for feed posts. The export is watermark-free."
         }
       ]
     },
     {
-      "id": "use-cases",
-      "title": "Who uses this",
-      "body": "The same three steps serve a small set of very similar jobs. If yours is on this list, the free plan already finishes it.",
-      "image": {
-        "src": "/images/creator-exporting-video.png",
-        "alt": "A music creator working at a laptop in a dim home studio, headphones on",
-        "caption": "The last step of every release: the visualizer video, rendered and ready to upload."
-      },
-      "items": [
-        {
-          "title": "Independent artists shipping a single",
-          "body": "Every release needs a video to sit beside your cover art on YouTube and streaming platforms. Make it the same way each time and your catalogue starts to look like one label."
-        },
-        {
-          "title": "TikTok, Reels and Shorts creators",
-          "body": "Short-form platforms run on vertical video, and an audio-reactive loop gives a clip motion without filming anything. The same render also works as a looping background for a Spotify Canvas."
-        },
-        {
-          "title": "Podcasters and labels",
-          "body": "Cut a promo visual from an episode or a compilation: one track in, one branded-looking video out, no editing timeline involved."
-        },
-        {
-          "title": "DJs and remixers",
-          "body": "Long sets and edits export at full length on the free plan, so an hour of music does not have to be stitched from short clips afterwards."
-        },
-        {
-          "title": "Producers teasing work in progress",
-          "body": "Post a snippet the day it sounds right instead of waiting for artwork and a formal release. The preview shows exactly what the export will look like before you render it."
-        }
-      ]
-    },
-    {
-      "id": "styles-preview",
-      "title": "The style library",
-      "body": "The library covers 24 styles, and the free plan includes 12 of them. They range from classic spectrum bars and waveform treatments to ambient scenes and typography-led looks, each one synced to the audio rather than overlaid on it.",
-      "items": [
-        {
-          "title": "Frequency bars",
-          "body": "Best for beat-led pop, dance and hip-hop: the bars make changes across the frequencies easy to read. To reproduce it, load a track in the visualizer above, open the style selector, choose Frequency bars, preview the song, then export when the motion fits."
-        },
-        {
-          "title": "Waveform",
-          "body": "Best for vocals, acoustic songs and podcasts: the moving trace gives the sound a simple, continuous shape. Load a track above, select Waveform in the existing style selector, preview it, and export when the trace suits the audio."
-        },
-        {
-          "title": "Radial circle",
-          "body": "Best for releases that suit a centered, circular visual: the audio-reactive ring creates a compact focal point. Load a track above, select Radial circle, preview it, then export when the circle responds as you want."
-        }
-      ],
-      "table": {
-        "caption": "What the free plan includes in the style library",
-        "columns": [
-          "Included on the free plan",
-          "Unlocked on paid plans"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "12 of the 24 styles",
-              "All 24 styles, including every new style pack"
-            ],
-            "status": "working",
-            "recordKey": "free-styles-12"
-          }
-        ],
-        "lastCheckedAt": "2026-12-18"
-      }
-    },
-    {
-      "id": "why-free",
-      "title": "Why the free plan is this wide",
-      "body": "Rendering happens on your device, so an export costs the site nothing to serve — there is no render farm bill behind your download. That is why the free plan can carry no watermark, no sign-up and full-length exports, while the paid plans sell genuine additions such as 4K and 60 fps rather than unlocking the basic job. Music Visualizer is an independent site run by its owner."
-    },
-    {
-      "id": "faq",
-      "title": "Questions about the tool",
-      "body": "These cover the points people check before they commit a release to a new tool. If yours is not here, the contact form is the fastest way to ask.",
-      "table": {
-        "caption": "The export, by plan",
-        "columns": ["Export", "Free plan", "Paid plans"],
-        "rows": [
-          { "cells": ["Length", "Full-length tracks", "Full-length tracks"] },
-          { "cells": ["Resolution", "1080p", "Up to 4K"] },
-          { "cells": ["Frame rate", "30 fps", "60 fps on Pro"] },
-          { "cells": ["File format", "MP4, WebM where a browser cannot record MP4", "MP4, WebM where a browser cannot record MP4"] }
-        ]
-      }
+      "id": "styles-overview",
+      "title": "What the styles give you",
+      "body": "A visual style is the moving layer that carries your track. Waveform and spectrum looks put the sound itself on screen; background styles let your cover art sit behind the motion, so the video matches your release artwork. Because everything renders locally, you preview the exact result before you export. Most paid tools in this category put a watermark on their free exports — Specterr's free tier is 720p with a watermark ([Specterr pricing](https://specterr.com/pricing/), read 2026-12-16) and EzVisualizer asks you to sign up before the export ([EzVisualizer pricing](https://ezvisualizer.com/pricing), read 2026-12-16). Here the watermark-free export is the free product, not the upsell."
     }
   ],
   "faq": [
     {
-      "question": "Is my song uploaded anywhere?",
-      "answer": "No. Your audio file is decoded and rendered inside your own browser, and the video is recorded on your device. Nothing is sent to a server during the whole process. If a result ever looks wrong, tell us what you heard and what you expected through the [contact form](/contact/) and it gets fixed."
+      "question": "Is this music visualizer really free?",
+      "answer": "Yes. Free use gives you full-length, watermark-free 1080p 30fps MP4 exports in every aspect ratio, with no sign-up. The free tier covers 10 exports per month, resetting on the 1st. Paid plans only add things the free tier does not promise: 4K 60fps, a brand kit and batch exports."
     },
     {
-      "question": "What files does it take, and what does it output?",
-      "answer": "It takes a common audio file such as MP3 or WAV and returns a finished video. The export is an MP4 file, with WebM as the fallback format on browsers that cannot record MP4. Output resolution depends on your plan: 1080p on the free plan, up to 4K on the paid plans."
+      "question": "Do I need to install anything or create an account?",
+      "answer": "No. The tool runs entirely in your browser on a recent desktop browser such as Chrome or Edge. There is no app to install, no plug-in and no account needed for the free export — you can go from opening the page to a finished video without signing in."
     },
     {
-      "question": "What does the free plan include, exactly?",
-      "answer": "Full-length 1080p exports at 30 fps, no watermark, no sign-up, 12 of the 24 styles, and 30 exports a month. The Plus plan ($9/month) raises that to 4K, all 24 styles, saved presets and a commercial-use licence; Pro ($19/month) adds 60 fps, a brand kit and batch export; a $5 Release Pass buys seven days of Pro for one release. Details are on the [pricing page](/pricing/)."
+      "question": "Is my music uploaded anywhere?",
+      "answer": "No. Your audio is decoded and rendered on your own device, and the video is recorded there too. The finished MP4 is saved by your browser the same way any download is. Nothing you load into the tool is sent to a server."
     },
     {
-      "question": "Does it work on a phone?",
-      "answer": "Yes. The tool is built to complete the whole export on a mid-range phone, not only on a laptop. Use a current version of Chrome, Edge or Safari, and expect a longer song to take proportionally longer to render — the preview plays in real time, the export does not."
+      "question": "What formats and resolutions do I get?",
+      "answer": "Free exports are 1080p at 30fps as MP4 (WebM as a fallback), in 16:9, 9:16 and 1:1, so one song covers YouTube, Reels, Spotify Canvas and feed posts. Paid plans export in 4K at 60fps; the Release Pass gives 5 such exports for a one-time $4.99."
     },
     {
-      "question": "Are there other free music visualizers?",
-      "answer": "Yes, and honest ones are worth knowing. SoundTools is fully free with 14 styles and no account ([soundtools.io](https://soundtools.io/music-visualizer/), read 16 Dec 2026), and vizz.fm caps its free export at 30 seconds with full-length export on a paid plan ([vizz.fm](https://vizz.fm/), read 18 Dec 2026). This site's free plan covers full-length exports and needs no account."
+      "question": "How many videos can I make?",
+      "answer": "The free tier allows 10 exports per month and the counter resets on the 1st. If you release more often than that, the Creator plan covers 30 exports a month and the Release Pass covers a one-off single with 5 paid 4K exports that never expire."
     },
     {
-      "question": "Where do I learn the whole process, not just the tool?",
-      "answer": "The how-it-works section above covers the whole loop: choose a track, preview styles against it until one matches your release artwork, then export. Short-form feeds read best with the bold, high-contrast looks, and long uploads keep their full length on the free plan — when the frame looks right, render it in the tool above."
+      "question": "What if a result looks wrong or a style is missing?",
+      "answer": "Write to us through the form on the [contact page](/contact/) and include the audio format you used, the style you picked and what you expected. If you want a walkthrough of the whole release-day job first, the [guide](/how-to-make-a-music-visualizer/) covers it step by step."
     }
   ],
   "schema": {
@@ -169,74 +73,70 @@
       {
         "@type": "SoftwareApplication",
         "name": "Music Visualizer",
-        "url": "https://site.example/",
+        "url": "https://visualizer.yizuolab.com/",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web browser",
-        "description": "Browser-based music visualizer: renders a song into a watermark-free video on the visitor's own device, no upload, no sign-up required.",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Free",
-            "price": "0",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Plus",
-            "price": "9",
-            "priceCurrency": "USD",
-            "unitText": "month"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro",
-            "price": "19",
-            "priceCurrency": "USD",
-            "unitText": "month"
-          },
-          {
-            "@type": "Offer",
-            "name": "Release Pass",
-            "price": "5",
-            "priceCurrency": "USD",
-            "unitText": "one-time"
-          }
-        ]
+        "operatingSystem": "Any (web browser)",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Free 1080p watermark-free exports; paid plans from $4.99"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Music Visualizer"
+        }
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What is a music visualizer?",
+            "name": "Is this music visualizer really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A music visualizer is a tool that turns a song's audio — its beat, loudness and frequency content — into moving graphics that react to the music in real time, so the finished video pulses in time with the track."
+              "text": "Yes. Free use gives you full-length, watermark-free 1080p 30fps MP4 exports in every aspect ratio, with no sign-up. The free tier covers 10 exports per month, resetting on the 1st. Paid plans only add things the free tier does not promise: 4K 60fps, a brand kit and batch exports."
             }
           },
           {
             "@type": "Question",
-            "name": "Is my song uploaded anywhere?"
+            "name": "Do I need to install anything or create an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The tool runs entirely in your browser on a recent desktop browser such as Chrome or Edge. There is no app to install, no plug-in and no account needed for the free export — you can go from opening the page to a finished video without signing in."
+            }
           },
           {
             "@type": "Question",
-            "name": "What files does it take, and what does it output?"
+            "name": "Is my music uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Your audio is decoded and rendered on your own device, and the video is recorded there too. The finished MP4 is saved by your browser the same way any download is. Nothing you load into the tool is sent to a server."
+            }
           },
           {
             "@type": "Question",
-            "name": "What does the free plan include, exactly?"
+            "name": "What formats and resolutions do I get?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Free exports are 1080p at 30fps as MP4 (WebM as a fallback), in 16:9, 9:16 and 1:1, so one song covers YouTube, Reels, Spotify Canvas and feed posts. Paid plans export in 4K at 60fps; the Release Pass gives 5 such exports for a one-time $4.99."
+            }
           },
           {
             "@type": "Question",
-            "name": "Does it work on a phone?"
+            "name": "How many videos can I make?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The free tier allows 10 exports per month and the counter resets on the 1st. If you release more often than that, the Creator plan covers 30 exports a month and the Release Pass covers a one-off single with 5 paid 4K exports that never expire."
+            }
           },
           {
             "@type": "Question",
-            "name": "Are there other free music visualizers?"
-          },
-          {
-            "@type": "Question",
-            "name": "Where do I learn the whole process, not just the tool?"
+            "name": "What if a result looks wrong or a style is missing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Write to us through the form on the contact page and include the audio format you used, the style you picked and what you expected. If you want a walkthrough of the whole release-day job first, the guide covers it step by step."
+            }
           }
         ]
       }
