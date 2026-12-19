@@ -707,6 +707,21 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
 
 /* ---------- contact page ---------- */
 .ss-doc-contact { max-width: 1060px; }
+
+/* ---------- one content edge ---------- */
+/* Chrome, painted bands and page documents all read from the kit's feature
+   line — the same grid line the header row and footer columns sit on. The
+   kit centres page docs (max-width + margin-inline: auto) and pushes banded
+   sections to the full line; at the site's widths that put a band box 16px
+   off the shared edge on phones and docs 20–59px off it on desktop. They are
+   pinned to the line instead. Legal pages keep their centred reading column
+   on purpose (a deliberate measure move, nothing beside it). */
+main > .ss-band { grid-column: feature; }
+main > .ss-band > .ss-container { inline-size: 100%; margin-inline: 0; }
+main > .ss-doc { grid-column: feature; }
+.ss-doc-guide,
+.ss-doc-pricing,
+.ss-doc-contact { margin-inline: 0; }
 .ss-contact-row {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
