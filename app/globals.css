@@ -746,6 +746,16 @@ main .ss-plan li::before {
 /* ---------- reading measure: paragraphs never span the whole column ---------- */
 main p { max-width: 700px; }
 main li p { max-width: 700px; }
+/* Keep every page aligned to the shared kit rail, including nested bands and
+   footer columns; document copy can narrow inside this rail but never move it. */
+.ss-section.ss-lines { margin-inline: 0; padding-inline: 16px; }
+.ss-doc { width: min(100%, 780px); box-sizing: border-box; }
+.ss-doc-pricing { width: min(100%, 1160px); }
+.ss-footer-columns, .ss-footer-small { box-sizing: border-box; padding-inline: 0; }
+main .ss-section, .ss-doc { box-sizing: border-box; }
+/* Reading text uses natural tracking; spacing belongs to headings and labels. */
+main p, main li, main dd { letter-spacing: normal; }
+main .ss-plan, main .ss-pipeline, main .ss-contact-note { padding: 20px; }
 
 /* ---------- pricing: filled plan cards, no 1px outlines, no FAQ hairlines ---------- */
 .ss-plan { border: 0; box-shadow: none; }
