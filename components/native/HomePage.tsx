@@ -210,6 +210,40 @@ export default function HomePage({ content }: NativeRouteProps) {
             const asPoints = sec.items.length <= 2;
             return (
               <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>
+                {sec.id === "what-is" && sec.directAnswer ? (
+                  <div className="viz-answer">
+                    <h3>What is a music visualizer?</h3>
+                    <p>{sec.directAnswer}</p>
+                  </div>
+                ) : null}
+                {sec.id === "what-is" && sec.workedExample ? (
+                  <figure className="viz-beatmap">
+                    <svg
+                      viewBox="0 0 320 104"
+                      width="320"
+                      height="104"
+                      role="img"
+                      aria-label="One beat of a 120 BPM track drawn as bars: the low-frequency bar peaks at each 0.5-second hit and decays until the next."
+                    >
+                      <g fill="var(--accent)">
+                        <rect x="14" y="30" width="52" height="58" rx="4" />
+                        <rect x="94" y="55" width="52" height="33" rx="4" opacity="0.6" />
+                        <rect x="174" y="74" width="52" height="14" rx="4" opacity="0.4" />
+                        <rect x="254" y="82" width="52" height="6" rx="4" opacity="0.25" />
+                      </g>
+                      <line x1="8" y1="88" x2="312" y2="88" stroke="var(--line)" strokeWidth="1" />
+                      <g fill="var(--muted)" fontSize="12">
+                        <text x="40" y="101" textAnchor="middle">0.0 s</text>
+                        <text x="120" y="101" textAnchor="middle">0.5 s</text>
+                        <text x="200" y="101" textAnchor="middle">1.0 s</text>
+                        <text x="280" y="101" textAnchor="middle">1.5 s</text>
+                      </g>
+                    </svg>
+                    <figcaption>
+                      <strong>Worked example — a 120 BPM track.</strong> {sec.workedExample}
+                    </figcaption>
+                  </figure>
+                ) : null}
                 {sec.id === "what-is" ? <WhatIsPipeline /> : null}
                 {asPoints ? (
                   <Points items={sec.items.map((item) => ({ title: item.title, text: item.body }))} />
