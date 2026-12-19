@@ -105,7 +105,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
       <main id="main">
         <PriceView />
         <div className="ss-doc ss-doc-pricing">
-          <PageIntro h1={content.h1} />
+          <PageIntro h1={<span className="text-display">{content.h1}</span>} />
           {lastUpdated ? (
             <p className="ss-plan-terms">
               Last updated <time dateTime={lastUpdated}>{formatDate(lastUpdated)}</time>
