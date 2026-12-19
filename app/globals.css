@@ -669,6 +669,10 @@ main .ss-plan li::before {
 @media (min-width: 72rem) {
   .ss-doc-pricing .ss-plans { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+@media (max-width: 640px) {
+  .ss-footer > .ss-container { width: 100%; }
+  .ss-footer-columns, .ss-footer-small { width: 100%; margin-inline: 0; }
+}
 .ss-th-label { color: var(--muted); font-size: 13px; font-weight: 500; }
 /* Plan-name columns keep their words on one line on phones; the extra width
    spills into the .ss-scroll wrapper instead of wrapping the header. */
@@ -748,9 +752,9 @@ main p { max-width: 700px; }
 main li p { max-width: 700px; }
 /* Keep every page aligned to the shared kit rail, including nested bands and
    footer columns; document copy can narrow inside this rail but never move it. */
-.ss-section.ss-lines { margin-inline: 0; padding-inline: 16px; }
-.ss-doc { width: min(100%, 780px); box-sizing: border-box; }
-.ss-doc-pricing { width: min(100%, 1160px); }
+.ss-section.ss-lines { margin-inline: 0; padding-inline: 0; }
+.ss-doc { width: 100%; max-width: 780px; box-sizing: border-box; margin-inline: auto; }
+.ss-doc-pricing { width: 100%; max-width: 1160px; }
 .ss-footer-columns, .ss-footer-small { box-sizing: border-box; padding-inline: 0; }
 main .ss-section, .ss-doc { box-sizing: border-box; }
 /* Reading text uses natural tracking; spacing belongs to headings and labels. */
