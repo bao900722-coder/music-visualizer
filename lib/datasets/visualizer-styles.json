@@ -1,0 +1,481 @@
+{
+ "collection": "visualizer-styles",
+ "observedAt": "2026-12-19T10:03:18.731Z",
+ "recordCount": 58,
+ "records": [
+  {
+   "name": "Classic Bars",
+   "fields": {
+    "look": "Vertical bars rising from the bottom of the screen, each bar representing a frequency range",
+    "how-it-moves": "Bar height is driven by that frequency's amplitude",
+    "best-for": "Music with clear bass hits and melodic elements",
+    "character": "Simple, immediately recognizable",
+    "compatibility": "Works with every genre",
+    "tier": "Universal style, available on all devices",
+    "appearance": "The quintessential equalizer look"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Mirrored Bars",
+   "fields": {
+    "look": "Classic Bars mirrored top-to-bottom, creating a symmetric diamond effect",
+    "how-it-moves": "Bars expand from the center outward",
+    "character": "More visually polished than Classic Bars",
+    "best-for": "Showcase videos where you want a professional look",
+    "tier": "Universal style, available on all devices"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Circular Spectrum",
+   "fields": {
+    "look": "Frequency bars arranged in a circle with spikes radiating outward",
+    "how-it-moves": "The center pulses with the bass and the rotating hue makes it hypnotic",
+    "character": "The crowd-pleaser, makes people stop scrolling on TikTok",
+    "tier": "Universal style, available on all devices"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Waveform Line",
+   "fields": {
+    "look": "Draws the raw audio waveform like an oscilloscope, a smooth line that wobbles and snaps to the audio",
+    "how-it-moves": "Lower sensitivity gives a subtle, minimal look; higher sensitivity creates dramatic oscillation",
+    "best-for": "Ambient and electronic music",
+    "tier": "Universal style, available on all devices"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Ring of Fire",
+   "fields": {
+    "look": "Circular concept combined with glow effects and dramatic spikes",
+    "how-it-moves": "The inner circle pulses, the outer spikes shoot outward, and the entire ring glows with the bass energy",
+    "best-for": "Energetic music such as hip-hop, EDM, and rock",
+    "tier": "Universal style, available on all devices"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Terrain",
+   "fields": {
+    "look": "A 3D mesh landscape like flying over alien mountains sculpted by the beat",
+    "how-it-moves": "The terrain deforms in real-time as the audio plays, creating a dramatic sense of movement",
+    "data-driven-by": "Frequency data",
+    "best-for": "Bass-heavy or cinematic tracks",
+    "tier": "Desktop-only WebGL style",
+    "browsers": "Desktop Chrome, Firefox, and Edge"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Galaxy",
+   "fields": {
+    "look": "A 3D rotating particle cloud",
+    "how-it-moves": "Stars orbit and shift density as the music plays, creating a deep-space atmosphere that breathes with the beat",
+    "reactivity": "Pulses and glows with audio energy",
+    "tier": "Desktop-only WebGL style",
+    "browsers": "Desktop Chrome, Firefox, and Edge"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Blob",
+   "fields": {
+    "look": "A 3D icosphere that deforms and morphs in response to audio frequencies",
+    "how-it-moves": "The surface ripples and stretches as different frequency bands drive different vertices",
+    "character": "Organic, alien, and hypnotic",
+    "tier": "Desktop-only WebGL style",
+    "browsers": "Desktop Chrome, Firefox, and Edge"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Particles",
+   "fields": {
+    "look": "A sphere of particles driven by curl-noise",
+    "how-it-moves": "Particles swirl, expand, and contract with the audio; calm music creates smooth flowing motion, loud drops send particles scattering outward in dramatic bursts",
+    "tier": "Desktop-only WebGL style",
+    "browsers": "Desktop Chrome, Firefox, and Edge"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Starfield",
+   "fields": {
+    "look": "Places you at the center of 50,000 glowing star sprites flying through deep space",
+    "how-it-moves": "Quiet audio produces a gentle drift; loud bass sends stars surging toward you and the field tilts and rotates with the energy",
+    "tier": "Desktop-only WebGL style",
+    "browsers": "Desktop Chrome, Firefox, and Edge"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Glow Pills",
+   "fields": {
+    "look": "Thousands of soft, glowing particle orbs forming a luminous cloud shape",
+    "how-it-moves": "Each orb listens to its own frequency band and brightens or blooms when that frequency peaks; louder bass expands the orbit, pushing particles",
+    "tier": "Desktop-only WebGL style",
+    "browsers": "Desktop Chrome, Firefox, and Edge"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Free, no watermark",
+   "fields": {
+    "soundtools": "✅ Always free",
+    "renderforest": "❌ Watermark on free",
+    "echowave": "⚠️ Limited free",
+    "veed": "❌ Watermark on free"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "No account required",
+   "fields": {
+    "soundtools": "✅",
+    "renderforest": "❌",
+    "echowave": "❌",
+    "veed": "❌"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Privacy (no server upload)",
+   "fields": {
+    "soundtools": "✅ Browser-only",
+    "renderforest": "❌ Server upload",
+    "echowave": "❌ Server upload",
+    "veed": "❌ Server upload"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Live microphone input",
+   "fields": {
+    "soundtools": "✅",
+    "renderforest": "❌",
+    "echowave": "❌",
+    "veed": "❌"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Instant (no server wait)",
+   "fields": {
+    "soundtools": "✅ Real-time",
+    "renderforest": "❌ Server render",
+    "echowave": "❌ Server render",
+    "veed": "❌ Server render"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Video export",
+   "fields": {
+    "soundtools": "✅ Desktop",
+    "renderforest": "✅",
+    "echowave": "✅",
+    "veed": "✅"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Custom background image",
+   "fields": {
+    "soundtools": "✅",
+    "renderforest": "✅",
+    "echowave": "✅",
+    "veed": "✅"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "TikTok / Reels portrait mode",
+   "fields": {
+    "soundtools": "✅",
+    "renderforest": "⚠️",
+    "echowave": "⚠️",
+    "veed": "✅"
+   },
+   "sourceUrl": "https://soundtools.io/music-visualizer/"
+  },
+  {
+   "name": "Free",
+   "fields": {
+    "price": "US$0",
+    "included": "720p MP4, 12 templates, watermark, personal use. Free exports are limited to ten anonymous exports per UTC day; sign in to continue after that."
+   },
+   "sourceUrl": "https://makevisualizer.com/pricing"
+  },
+  {
+   "name": "100 credits",
+   "fields": {
+    "price": "US$9 once",
+    "included": "One balance for 1080p, no-watermark commercial video exports and four-track audio separation. Credits expire one year after payment."
+   },
+   "sourceUrl": "https://makevisualizer.com/pricing"
+  },
+  {
+   "name": "Pro · recommended",
+   "fields": {
+    "price": "US$29 once",
+    "included": "Unlimited single-track 1080p exports during the operating life of the v1 service, no watermark, commercial use, plus 100 credits once. Pro video exports do not spend credits; AI separation does."
+   },
+   "sourceUrl": "https://makevisualizer.com/pricing"
+  },
+  {
+   "name": ".github",
+   "fields": {
+    "name": ".github"
+   },
+   "sourceUrl": "https://github.com/projectM-visualizer/projectm"
+  },
+  {
+   "name": "cmake",
+   "fields": {
+    "name": "cmake"
+   },
+   "sourceUrl": "https://github.com/projectM-visualizer/projectm"
+  },
+  {
+   "name": "docs",
+   "fields": {
+    "name": "docs"
+   },
+   "sourceUrl": "https://github.com/projectM-visualizer/projectm"
+  },
+  {
+   "name": "presets",
+   "fields": {
+    "name": "presets"
+   },
+   "sourceUrl": "https://github.com/projectM-visualizer/projectm"
+  },
+  {
+   "name": "scripts",
+   "fields": {
+    "name": "scripts"
+   },
+   "sourceUrl": "https://github.com/projectM-visualizer/projectm"
+  },
+  {
+   "name": "src",
+   "fields": {
+    "name": "src"
+   },
+   "sourceUrl": "https://github.com/projectM-visualizer/projectm"
+  },
+  {
+   "name": "tests",
+   "fields": {
+    "name": "tests"
+   },
+   "sourceUrl": "https://github.com/projectM-visualizer/projectm"
+  },
+  {
+   "name": "vendor",
+   "fields": {
+    "name": "vendor"
+   },
+   "sourceUrl": "https://github.com/projectM-visualizer/projectm"
+  },
+  {
+   "name": ".clang-format",
+   "fields": {
+    "name": ".clang-format"
+   },
+   "sourceUrl": "https://github.com/projectM-visualizer/projectm"
+  },
+  {
+   "name": ".clang-tidy",
+   "fields": {
+    "name": ".clang-tidy"
+   },
+   "sourceUrl": "https://github.com/projectM-visualizer/projectm"
+  },
+  {
+   "name": ".gitignore",
+   "fields": {
+    "name": ".gitignore"
+   },
+   "sourceUrl": "https://github.com/projectM-visualizer/projectm"
+  },
+  {
+   "name": ".gitmodules",
+   "fields": {
+    "name": ".gitmodules"
+   },
+   "sourceUrl": "https://github.com/projectM-visualizer/projectm"
+  },
+  {
+   "name": "AUTHORS.txt",
+   "fields": {
+    "name": "AUTHORS.txt"
+   },
+   "sourceUrl": "https://github.com/projectM-visualizer/projectm"
+  },
+  {
+   "name": "CMakeLists.txt",
+   "fields": {
+    "name": "CMakeLists.txt"
+   },
+   "sourceUrl": "https://github.com/projectM-visualizer/projectm"
+  },
+  {
+   "name": "COPYING",
+   "fields": {
+    "name": "COPYING"
+   },
+   "sourceUrl": "https://github.com/projectM-visualizer/projectm"
+  },
+  {
+   "name": "LICENSE.txt",
+   "fields": {
+    "name": "LICENSE.txt"
+   },
+   "sourceUrl": "https://github.com/projectM-visualizer/projectm"
+  },
+  {
+   "name": "README.md",
+   "fields": {
+    "name": "README.md"
+   },
+   "sourceUrl": "https://github.com/projectM-visualizer/projectm"
+  },
+  {
+   "name": "background.png",
+   "fields": {
+    "name": "background.png"
+   },
+   "sourceUrl": "https://github.com/projectM-visualizer/projectm"
+  },
+  {
+   "name": "config.h.cmake.in",
+   "fields": {
+    "name": "config.h.cmake.in"
+   },
+   "sourceUrl": "https://github.com/projectM-visualizer/projectm"
+  },
+  {
+   "name": "features.cmake",
+   "fields": {
+    "name": "features.cmake"
+   },
+   "sourceUrl": "https://github.com/projectM-visualizer/projectm"
+  },
+  {
+   "name": "policy.txt",
+   "fields": {
+    "name": "policy.txt"
+   },
+   "sourceUrl": "https://github.com/projectM-visualizer/projectm"
+  },
+  {
+   "name": "vcpkg-configuration.json",
+   "fields": {
+    "name": "vcpkg-configuration.json"
+   },
+   "sourceUrl": "https://github.com/projectM-visualizer/projectm"
+  },
+  {
+   "name": "vcpkg.json",
+   "fields": {
+    "name": "vcpkg.json"
+   },
+   "sourceUrl": "https://github.com/projectM-visualizer/projectm"
+  },
+  {
+   "name": ".vscode",
+   "fields": {
+    "name": ".vscode"
+   },
+   "sourceUrl": "https://github.com/zachwinter/kaleidosync"
+  },
+  {
+   "name": "public",
+   "fields": {
+    "name": "public"
+   },
+   "sourceUrl": "https://github.com/zachwinter/kaleidosync"
+  },
+  {
+   "name": ".env",
+   "fields": {
+    "name": ".env"
+   },
+   "sourceUrl": "https://github.com/zachwinter/kaleidosync"
+  },
+  {
+   "name": ".env.example",
+   "fields": {
+    "name": ".env.example"
+   },
+   "sourceUrl": "https://github.com/zachwinter/kaleidosync"
+  },
+  {
+   "name": ".prettierrc",
+   "fields": {
+    "name": ".prettierrc"
+   },
+   "sourceUrl": "https://github.com/zachwinter/kaleidosync"
+  },
+  {
+   "name": "auto-imports.d.ts",
+   "fields": {
+    "name": "auto-imports.d.ts"
+   },
+   "sourceUrl": "https://github.com/zachwinter/kaleidosync"
+  },
+  {
+   "name": "components.d.ts",
+   "fields": {
+    "name": "components.d.ts"
+   },
+   "sourceUrl": "https://github.com/zachwinter/kaleidosync"
+  },
+  {
+   "name": "index.html",
+   "fields": {
+    "name": "index.html"
+   },
+   "sourceUrl": "https://github.com/zachwinter/kaleidosync"
+  },
+  {
+   "name": "package.json",
+   "fields": {
+    "name": "package.json"
+   },
+   "sourceUrl": "https://github.com/zachwinter/kaleidosync"
+  },
+  {
+   "name": "procfile",
+   "fields": {
+    "name": "procfile"
+   },
+   "sourceUrl": "https://github.com/zachwinter/kaleidosync"
+  },
+  {
+   "name": "server.js",
+   "fields": {
+    "name": "server.js"
+   },
+   "sourceUrl": "https://github.com/zachwinter/kaleidosync"
+  },
+  {
+   "name": "tsconfig.json",
+   "fields": {
+    "name": "tsconfig.json"
+   },
+   "sourceUrl": "https://github.com/zachwinter/kaleidosync"
+  },
+  {
+   "name": "vite.config.ts",
+   "fields": {
+    "name": "vite.config.ts"
+   },
+   "sourceUrl": "https://github.com/zachwinter/kaleidosync"
+  }
+ ]
+}

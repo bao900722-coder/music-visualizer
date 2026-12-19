@@ -62,7 +62,7 @@ export default function GuidePage({ content }: NativeRouteProps) {
     <>
       <SiteHeader config={siteConfig} />
       <main id="main">
-        <div className="ss-doc">
+        <div className="ss-doc ss-doc-guide">
           <PageIntro h1={content.h1} lede={inline(content.heroText ?? "")} />
           {sections.map((sec) => {
             if (sec.id === "steps" && sec.items?.length) {

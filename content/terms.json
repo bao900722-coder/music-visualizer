@@ -1,84 +1,60 @@
 {
-  "title": "Terms of Service — Music Visualizer",
-  "description": "The terms of service for this music visualizer site: acceptable use, billing terms for paid plans, and what happens if a user breaches the terms.",
-  "h1": "Terms of service",
-  "heroText": "By using this site you agree to these terms. They cover the free browser tool, the paid plans, and what happens when either side ends the agreement.",
-  "ctas": [],
+  "title": "Terms of Service | Music Visualizer",
+  "description": "The terms for using Music Visualizer: use audio you have the rights to, exports are watermark-free, and what happens if the terms are breached.",
+  "h1": "Terms of Service",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "See plans and prices",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "the-service",
-      "title": "The service",
-      "body": "The site turns an audio file you choose into a video, rendered on your own device, and offers paid plans that raise export limits. The site is independent and is not affiliated with any platform its exports are used on, including Spotify, YouTube or TikTok; their names are used descriptively."
-    },
-    {
-      "id": "your-content",
-      "title": "Your content and your rights",
-      "body": "You keep all rights to the audio you load and the video you export. You confirm you hold the rights to the material you use. Exporting a video built from music you have no right to use is a copyright matter between you and the rights holder, not a license this site grants."
+      "id": "acceptance",
+      "title": "Accepting these terms",
+      "body": "By using Music Visualizer you agree to these terms. The service turns an audio file you choose into a video on your own device, applying visualizer styles — an audio spectrum visualizer with spectrum bars, waveforms and more — with beat sync to the music, and gives you a downloadable, watermark-free export. Paid plans are described on the [pricing page](/pricing/)."
     },
     {
       "id": "acceptable-use",
       "title": "Acceptable use",
-      "body": "",
-      "items": [
-        {
-          "title": "Use it lawfully",
-          "body": "Do not use the site to produce unlawful content, to infringe others' rights, or to interfere with the service or its payment flow."
-        },
-        {
-          "title": "One account per person",
-          "body": "One account per person on paid plans; do not resell access."
-        }
-      ]
+      "body": "Use only audio and artwork you own or have permission to use. You are responsible for the material you visualize and for respecting copyright. Do not use the service to infringe others' rights, to distribute unlawful content, or to interfere with the site's operation."
     },
     {
-      "id": "billing",
-      "title": "Paid plans and billing",
-      "body": "",
-      "table": {
-        "caption": "Billing at a glance",
-        "columns": ["Action", "Where it happens", "What it does"],
-        "rows": [
-          { "cells": ["Renewal", "Automatically, on the schedule shown on the pricing page", "The plan continues until you cancel"] },
-          { "cells": ["Cancellation", "The billing portal, linked on the pricing page as “Manage or cancel your plan” — sign in with the Google account you paid with and follow the cancellation steps", "Stops future charges and keeps the plan's allowance until the end of the paid period"] },
-          { "cells": ["Refunds", "The refund policy page", "Refunds follow that policy"] },
-          { "cells": ["Prices", "Shown in US dollars", "The payment provider may charge your card in your currency"] }
-        ]
-      }
+      "id": "your-content",
+      "title": "Your content and your exports",
+      "body": "Your audio stays on your device and the videos you export are yours. We claim no rights over them. The site's name, design and code remain the property of the site's owner."
     },
     {
       "id": "term-and-termination",
       "title": "Term and termination",
-      "body": "",
-      "items": [
-        {
-          "title": "While you use the site",
-          "body": "These terms apply while you use the site."
-        },
-        {
-          "title": "If you breach them",
-          "body": "For example by unlawful use, payment abuse or interfering with the service, the consequences are: suspension of your access, termination of the service to you, cancellation of a purchased plan or pass without refund, and refusal of further support."
-        },
-        {
-          "title": "Leaving on your own",
-          "body": "You can stop using the site at any time; paid periods already paid for run their course unless the breach clause applies."
-        }
-      ]
+      "body": "These terms apply while you use the site. If you breach them, the owner may suspend or end your access, refuse further support, and cancel remaining cloud entitlements on a paid plan. If you have a paid subscription, you can stop using it and cancel any time; cancellation is handled as described on the [refunds and cancellation page](/refund/)."
     },
     {
-      "id": "liability",
-      "title": "No warranty, limits of liability",
-      "body": "The site is provided as is. Because rendering runs on your device, results depend on your browser and hardware. To the extent the law allows, the site is not liable for indirect or consequential losses, and its total liability for any claim is limited to what you paid the site in the previous twelve months."
+      "id": "disclaimer",
+      "title": "Disclaimer and liability",
+      "body": "The service is provided as is, without warranties. To the extent the law allows, the owner is not liable for indirect or consequential loss arising from your use of the site, and nothing here limits liability that cannot be limited by law."
     },
     {
-      "id": "contact-clause",
-      "title": "Questions",
-      "body": "Questions about these terms go through the contact form. The laws of the site owner's place of business apply; nothing here takes away rights consumer law gives you."
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "The owner may update these terms as the service changes. The date of the current version is shown on this page, and continued use of the site after a change means you accept the updated terms."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use the exported videos commercially?",
+      "answer": "Yes, if you hold the rights to the audio and artwork you visualized. Exports carry no watermark, and the site claims no rights over what you make. If your source material is licensed, follow that license's terms."
+    },
+    {
+      "question": "What happens if I break these terms?",
+      "answer": "The owner may suspend or terminate your access, cancel any remaining paid entitlements, and decline further support. Serious breaches such as copyright infringement or attempts to interfere with the site can lead to a permanent ban."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of Service — Music Visualizer",
-    "url": "https://site.example/terms/"
+    "@type": "Article",
+    "headline": "Terms of Service"
   }
 }

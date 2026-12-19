@@ -1,4 +1,5 @@
 import { siteConfig } from "../../lib/site-config";
+import type { ReactNode } from "react";
 import { Closing, Faq, PlanCard, Plans, Section, inline } from "@/components/Layout";
 import { PageIntro, SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import PriceView from "@/components/site/PriceView";
@@ -19,17 +20,26 @@ type PlanItem = NonNullable<Sectionish["items"]>[number];
  * "$9 per month." is the card's price and period; everything after it is
  * the card's terms. Every word of the body stays on the card, in order.
  */
-function planFields(body: string): { price: string; period?: string; terms?: string } {
+function planFields(body: string): { price: ReactNode; period?: string; terms?: string } {
   const text = body.trim();
   const match = /^(\$[\d.]+)( per month| once| per year)?(?:[,.;]\s*|\s+)/.exec(text);
   if (!match) {
     // Free: the body names its $0 in prose; the price stands alone.
     return { price: "$0", terms: text };
   }
+  // An intro price ("$1 for your first month (then $7.99 a month)"): the big
+  // price is what the buyer pays today, the regular price is struck beside it,
+  // and the terms say what it becomes ("Then $7.99 a month.").
+  const then = /\(then \$([\d.]+) (a month|a year)\)/.exec(text);
+  const unit = then?.[2] === "a year" ? "a year" : "a month";
+  let terms = text.slice(match[0].length).replace(/^,/, "").trimStart() || undefined;
+  if (then) {
+    terms = terms?.replace(/^for your first month \(then \$[\d.]+ a (?:month|year)\)\.?\s*/i, `Then $${then[1]} ${unit}. `);
+  }
   return {
-    price: match[1],
-    period: match[2]?.trim(),
-    terms: text.slice(match[0].length).replace(/^,/, "").trimStart() || undefined,
+    price: then ? (<>{match[1]} <s>${then[1]}</s></>) : match[1],
+    period: match[2]?.trim() ?? (then ? "for the first month" : undefined),
+    terms,
   };
 }
 
@@ -51,6 +61,9 @@ function PlanFromItem({ item, billing, featured }: { item: PlanItem; billing?: "
             href={`/api/pay/checkout?plan=${tierId}`}
             data-shipsite-checkout
             data-product={tierId}
+            data-shipsite-cta
+            data-shipsite-moment="page"
+            data-shipsite-offer={tierId}
             rel="nofollow"
           >
             {tierId === "release-pass" ? "Get the pass" : "Choose " + item.title}
@@ -63,17 +76,17 @@ function PlanFromItem({ item, billing, featured }: { item: PlanItem; billing?: "
 
 /** Selling tier ids the Worker's checkout charges with: one per paid plan card.
  * Ids are the approved pricing contract's (read_plan("pricing.md") §3): the
- * yearly cards buy plus-annual / pro-annual, the pass buys release-pass. */
+ * yearly cards buy creator-annual / studio-annual, the pass buys release-pass. */
 const TIER_IDS: Record<string, string> = {
   "Release Pass": "release-pass",
-  "Plus": "plus",
-  "Pro": "pro",
-  "Plus yearly": "plus-annual",
-  "Pro yearly": "pro-annual",
+  "Creator": "creator",
+  "Studio": "studio",
+  "Creator yearly": "creator-annual",
+  "Studio yearly": "studio-annual",
 };
 
 /**
- * /pricing/: four plan cards (Free, Release Pass, Plus recommended, Pro)
+ * /pricing/: four plan cards (Free, Release Pass, Creator recommended, Studio)
  * under a monthly/yearly toggle, the comparison table, billing FAQ, and a
  * closing back to the free tool. The cards carry prices and limits; every
  * paid plan has its own checkout link (data-shipsite-checkout) for the
@@ -118,10 +131,10 @@ export default function PricingPage({ content }: NativeRouteProps) {
                   <Plans periods={{ month: t.billingMonthly, year: t.billingYearly, label: t.billingPeriodLabel }}>
                     {card("Free")}
                     {card("Release Pass")}
-                    {card("Plus", "month", true)}
-                    {card("Pro", "month")}
-                    {card("Plus yearly", "year", true)}
-                    {card("Pro yearly", "year")}
+                    {card("Creator", "month", true)}
+                    {card("Studio", "month")}
+                    {card("Creator yearly", "year", true)}
+                    {card("Studio yearly", "year")}
                   </Plans>
                   <p className="ss-lede lead">{inline(content.heroText ?? "")}</p>
                   <p>{inline(sec.body)}</p>
@@ -171,7 +184,7 @@ export default function PricingPage({ content }: NativeRouteProps) {
                               ci === 0 ? (
                                 <th key={ci} scope="row">{cell}</th>
                               ) : (
-                                <td key={ci} className={ci === 2 ? "ss-cell-hl" : undefined}>{inline(cell)}</td>
+                                <td key={ci} className={ci === 1 ? "ss-cell-hl" : undefined}>{inline(cell)}</td>
                               ),
                             )}
                           </tr>
@@ -191,7 +204,31 @@ export default function PricingPage({ content }: NativeRouteProps) {
         </div>
         <Closing
           title={t.pricingClosing}
-          action={cta ? <a className="ss-primary" href={cta.href}>{cta.label}</a> : undefined}
+          action={
+            cta ? (
+              (() => {
+                // A checkout link in the approved copy (/api/pay/checkout?plan=…)
+                // keeps its funnel tags: the product is the plan in the href.
+                const plan = new URL(cta.href, "https://x.invalid").searchParams.get("plan");
+                return plan ? (
+                  <a
+                    className="ss-primary"
+                    href={cta.href}
+                    data-shipsite-checkout
+                    data-product={plan}
+                    data-shipsite-cta
+                    data-shipsite-moment="page"
+                    data-shipsite-offer={plan}
+                    rel="nofollow"
+                  >
+                    {cta.label}
+                  </a>
+                ) : (
+                  <a className="ss-primary" href={cta.href}>{cta.label}</a>
+                );
+              })()
+            ) : undefined
+          }
         />
       </main>
       <SiteFooter config={siteConfig} />

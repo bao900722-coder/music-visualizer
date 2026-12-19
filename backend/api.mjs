@@ -1,12 +1,11 @@
 // The site's own API routes, served by worker.mjs before the static assets.
-// Backend contract: read_plan("backend-contract.md"). This site launches free-first
-// (publicSalesAllowed=false in lib/site-config.json): no page links into /api/auth or
-// /api/pay yet, but every route the contract declares answers honestly, and sign-in and
-// checkout switch themselves on when the owner adds the keys (GOOGLE_CLIENT_ID /
+// Backend contract: read_plan("backend-contract.md"). Sales are enabled
+// (lib/site-config.json publicSalesAllowed=true): sign-in and checkout switch
+// themselves on when the owner adds the keys (GOOGLE_CLIENT_ID /
 // GOOGLE_CLIENT_SECRET; PAYMENT_MERCHANT_ID / PAYMENT_PRIVATE_KEY on production,
 // PAYMENT_TEST_* on preview).
 import { createVerify, createHash, createSign } from "node:crypto";
-import { PLAN_LIMITS, PLAN_PRICES, tierAllowance, periodNow, nextPeriodStart, upgradeHint } from "./limits.mjs";
+import { PLAN_LIMITS, PLAN_PRICES, INTRO_OFFER, tierAllowance, periodNow, nextPeriodStart, upgradeHint } from "./limits.mjs";
 
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
 const SESSION_COOKIE = "shipsite_session";
@@ -251,18 +250,16 @@ function waffoProducts(env) {
   }
 }
 
-// The contract tier ids checkout accepts (read_plan("pricing.md") §3): release-pass,
-// plus, plus-annual, pro, pro-annual. Free needs no checkout. The legacy underscore
-// ids stay as aliases so a link printed earlier still buys the same plan.
+// The contract tier ids checkout accepts (read_plan("pricing.md") §3): creator,
+// creator-annual, studio, studio-annual, release-pass. Free needs no checkout.
+// The old plus/pro ids sell nothing in the contract now, so they are refused.
 const CHECKOUT_TIERS = {
   "release-pass": "release-pass",
-  "plus": "plus",
-  "plus-annual": "plus-annual",
-  "pro": "pro",
-  "pro-annual": "pro-annual",
+  "creator": "creator",
+  "creator-annual": "creator-annual",
+  "studio": "studio",
+  "studio-annual": "studio-annual",
   "release_pass": "release-pass",
-  "plus_yearly": "plus-annual",
-  "pro_yearly": "pro-annual",
 };
 
 // The keys the checkout charges with, chosen by the environment this Worker runs in
@@ -295,18 +292,27 @@ async function waffoCreateSession(env, tier, user, origin, orderId = null) {
   // Waffo's create-session contract: productId and currency are required;
   // buyerEmail, successUrl and metadata are documented and metadata rides through
   // to the webhook. There is no productType field — the product's own kind decides.
+  // The intro offer (contract intro_offer): Creator's first month at $1 for new
+  // customers. The checkout prefills the promotion code Waffo generated for this
+  // environment's coupon (WAFFO_COUPON_CODE_CREATOR — Waffo assigns its own code,
+  // not the requested one; see backend/setup-waffo.mjs), and Waffo checks the
+  // code's per-customer limit of 1 when the order is placed. The code is sent
+  // only when this environment's coupon id and code are bound in wrangler.toml,
+  // so an unconfigured deployment never offers a stale discount; if the code
+  // attempt is rejected, the next attempt opens a full-price session.
+  const promo = tier === INTRO_OFFER.tier && env.WAFFO_COUPON_CREATOR && env.WAFFO_COUPON_CODE_CREATOR ? String(env.WAFFO_COUPON_CODE_CREATOR) : null;
   const base = { productId, currency: "USD" };
-  const attempts = [
-    {
-      ...base,
-      buyerEmail: user?.email || undefined,
-      successUrl: orderId
-        ? `${new URL("/api/pay/return", origin).toString()}?order=${encodeURIComponent(orderId)}`
-        : new URL("/api/pay/return", origin).toString(),
-      metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID || "", shipsite_tier_id: tier, plan: tier, user_sub: user?.google_sub || user?.sub || null, email: user?.email || null, order_id: orderId || null },
-    },
-    base,
-  ];
+  const withBuyer = {
+    ...base,
+    buyerEmail: user?.email || undefined,
+    successUrl: orderId
+      ? `${new URL("/api/pay/return", origin).toString()}?order=${encodeURIComponent(orderId)}`
+      : new URL("/api/pay/return", origin).toString(),
+    metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID || "", shipsite_tier_id: tier, plan: tier, user_sub: user?.google_sub || user?.sub || null, email: user?.email || null, order_id: orderId || null },
+  };
+  const attempts = promo
+    ? [{ ...withBuyer, promotionCode: promo, metadata: { ...withBuyer.metadata, shipsite_intro: "1" } }, withBuyer, base]
+    : [withBuyer, base];
   let lastErr = "";
   for (const bodyObj of attempts) {
     const body = JSON.stringify(bodyObj);
@@ -324,7 +330,7 @@ async function waffoCreateSession(env, tier, user, origin, orderId = null) {
       // Waffo's documented response shape: { data: { sessionId, checkoutUrl, ... } }
       const checkoutUrl = data?.data?.checkoutUrl || data?.data?.session?.checkoutUrl || data?.session?.checkoutUrl || data?.checkoutUrl || data?.session?.checkout_url || null;
       const sessionId = data?.data?.sessionId || data?.data?.session?.id || data?.session?.id || data?.id || data?.data?.session?.sessionId || data?.session?.session_id || null;
-      if (checkoutUrl) return { checkoutUrl, sessionId: sessionId ? String(sessionId) : null };
+      if (checkoutUrl) return { checkoutUrl, sessionId: sessionId ? String(sessionId) : null, promoApplied: Boolean(bodyObj.promotionCode) };
       lastErr = `no checkoutUrl in response: ${JSON.stringify(data).slice(0, 300)}`;
     } else {
       const message = data?.errors?.[0]?.message || JSON.stringify(data).slice(0, 300);
@@ -405,11 +411,18 @@ async function handleCheckout(request, env) {
     if (session.sessionId) {
       await env.DB.prepare("UPDATE orders SET session_id = ? WHERE id = ?").bind(String(session.sessionId), orderId).run();
     }
+    if (session.promoApplied && tier === INTRO_OFFER.tier) {
+      // The intro offer opened: the buyer pays the intro price for the first
+      // period, so the persisted order's approved amount is the intro price.
+      // The webhook grants only when the settled amount matches this row.
+      await env.DB.prepare("UPDATE orders SET amount_cents = ? WHERE id = ?")
+        .bind(Math.round(Number(INTRO_OFFER.price_usd) * 100), orderId).run();
+    }
     // checkout_started is a server-only event (owner-accounts.md), written here
     // only once the provider accepted the session — never for a failed start.
     try {
       await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, NULL)")
-        .bind(`evs_${randomHex(8)}`, "checkout_started", "/api/pay/checkout", JSON.stringify({ plan_id: tier, offer_id: null, order_id: orderId, provider: "waffo", guest: !user }), new Date().toISOString()).run();
+        .bind(`evs_${randomHex(8)}`, "checkout_started", "/api/pay/checkout", JSON.stringify({ plan_id: tier, offer_id: session.promoApplied ? "intro-first-month" : null, order_id: orderId, provider: "waffo", guest: !user }), new Date().toISOString()).run();
     } catch (err) {
       console.error("checkout_started_event_failed", err && err.message);
     }
@@ -434,10 +447,10 @@ async function handlePortal(request, env) {
   // Waffo has no customer-portal API, so this page says in plain words what the
   // buyer's subscription is and exactly how to cancel or change it.
   const price = PLAN_PRICES[tier] ?? null;
-  const period = tier.endsWith("-annual") ? "per year" : tier === "release-pass" ? "one-time (7 days of Pro)" : "per month";
+  const period = tier.endsWith("-annual") ? "per year" : tier === "release-pass" ? "one-time" : "per month";
   const body = `<p>You are signed in as <strong>${escapeHtml(user.email || user.sub || "your account")}</strong>.</p>
 <p>Your plan: <strong>${escapeHtml(tier)}</strong>${price ? ` — $${price} ${period}` : ""}.</p>
-<p>To cancel or change your subscription, send us a message through the <a href="/contact/">contact form</a> (or reply to your payment receipt email) and say which plan to cancel. We cancel it with the payment platform within one business day and you keep access until the end of the period you paid for. A one-time pass needs no cancelling — it simply ends after 7 days.</p>`;
+<p>To cancel or change your subscription, send us a message through the <a href="/contact/">contact form</a> (or reply to your payment receipt email) and say which plan to cancel. We cancel it with the payment platform within one business day and you keep access until the end of the period you paid for. A one-time Release Pass needs no cancelling — its exports never expire.</p>`;
   return noticePage("Manage your plan", body, "/pricing/", "Back to pricing");
 }
 
@@ -545,7 +558,7 @@ async function handleWebhook(request, env) {
   const orderId = data.order_id || event.order_id || null;
   // The canonical tier id is the one this site put in the checkout metadata;
   // the provider's own plan/tier field is only a fallback.
-  const plan = event.metadata?.shipsite_tier_id || data.plan || data.tier || event.metadata?.plan || "plus";
+  const plan = event.metadata?.shipsite_tier_id || data.plan || data.tier || event.metadata?.plan || null;
   const userSub = data.user_sub || data.google_sub || event.metadata?.user_sub || null;
   const email = data.email || data.buyerEmail || data.buyer_email || event.metadata?.email || null;
   // Hoisted: the refund branch below keys the order row by the provider's session
@@ -583,16 +596,19 @@ async function handleWebhook(request, env) {
     // the receipt lookup works by email and a later sign-in with that same email
     // lands on the paid plan (see handleGoogleCallback).
     let granted = false;
-    if (userSub) {
-      const res = await env.DB.prepare("UPDATE users SET tier = ? WHERE google_sub = ?").bind(plan, userSub).run();
+    // Only a contract tier grants entitlement: an unknown or free plan in the
+    // metadata marks the order paid but grants nothing.
+    const grantTier = plan && PLAN_LIMITS[plan] && plan !== "free" ? plan : null;
+    if (grantTier && userSub) {
+      const res = await env.DB.prepare("UPDATE users SET tier = ? WHERE google_sub = ?").bind(grantTier, userSub).run();
       granted = (res.meta?.changes || 0) > 0;
     }
-    if (!granted && email) {
-      const res = await env.DB.prepare("UPDATE users SET tier = ? WHERE email = ?").bind(plan, email).run();
+    if (grantTier && !granted && email) {
+      const res = await env.DB.prepare("UPDATE users SET tier = ? WHERE email = ?").bind(grantTier, email).run();
       granted = (res.meta?.changes || 0) > 0;
       if (!granted) {
         const emailId = `u_${(await sha256Hex(email)).slice(0, 16)}`;
-        await env.DB.prepare("INSERT INTO users (id, google_sub, email, tier, created_at) VALUES (?, NULL, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET tier = excluded.tier").bind(emailId, email, plan, Date.now()).run();
+        await env.DB.prepare("INSERT INTO users (id, google_sub, email, tier, created_at) VALUES (?, NULL, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET tier = excluded.tier").bind(emailId, email, grantTier, Date.now()).run();
       }
     }
     // A guest order is keyed only by the visitor session (guest:<visitorKey>). Now

@@ -1,34 +1,45 @@
 {
-  "title": "Refund Policy — Music Visualizer",
-  "description": "When a Music Visualizer purchase is refunded: failed video exports, duplicate charges and cancellations. Subscriptions can be cancelled anytime.",
-  "h1": "Refund Policy",
+  "title": "Refunds & Cancellation | Music Visualizer",
+  "description": "How refunds and cancellation work on Music Visualizer: cancel a subscription any time, what happens to your credits, and when a refund applies.",
+  "h1": "Refunds & Cancellation",
   "heroText": "",
-  "ctas": [],
+  "ctas": [
+    {
+      "label": "Compare the plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "when-we-refund",
-      "title": "When you get a refund",
-      "body": "Paid plans exist for one result: a finished, watermark-free video export. If the tool fails to produce yours — the export breaks, the file is corrupt, or a style that renders fine in the real-time preview will not export — write through the [contact form](/contact/) within 14 days of the charge with the date, the amount and what went wrong, and we refund it in full."
-    },
-    {
-      "id": "duplicates-and-errors",
-      "title": "Duplicate or wrong charges",
-      "body": "A charge you did not make, or the same charge taken twice, is refunded in full, no questions asked. Tell us the date and amount through the contact form and we fix it first, then look into the cause."
-    },
-    {
-      "id": "cancellations",
+      "id": "cancelling-a-subscription",
       "title": "Cancelling a subscription",
-      "body": "Monthly and yearly plans can be cancelled anytime. Cancelling stops the next renewal; the plan you already paid for stays active until the end of that period, and that period is not refunded, because the exports it allows are available to you the whole time. How to cancel and what each plan includes is on the [pricing page](/pricing/)."
+      "body": "Creator and Studio can be cancelled any time from your account, and cancellation stops the next charge. You keep your plan's exports and quality — up to 4K/60fps — until the end of the period you have already paid for."
     },
     {
-      "id": "release-pass",
-      "title": "The Release Pass",
-      "body": "The $5 Release Pass is a one-time purchase, not a subscription, so there is nothing to cancel. It covers the days listed at purchase, and it is refunded on the same terms as everything else: if the exports do not work, tell us within 14 days and we refund it."
+      "id": "refunds",
+      "title": "When you get a refund",
+      "body": "If a paid plan does not work for you, write to us within 14 days of the charge through the [contact page](/contact/) and we will refund it. Tell us the email on the account and what went wrong. One-time purchases like the Release Pass are refunded on the same terms if the exports are still unused."
     },
     {
-      "id": "how-refunds-arrive",
-      "title": "How a refund arrives",
-      "body": "Refunds go back to the card or account the payment came from, through the payment provider. Banks take a few days to show them. One refund request per purchase is enough; we confirm every refund by reply through the contact form."
+      "id": "charge-disputes",
+      "title": "Before you dispute a charge",
+      "body": "Please message us first. Refunds handled directly with us are faster than a card dispute, and we would rather fix the problem than lose you over it."
     }
-  ]
+  ],
+  "faq": [
+    {
+      "question": "What happens to unused credits when I cancel?",
+      "answer": "You keep using your plan at full limits until the paid period ends, and your monthly allowance does not carry over after that. A Release Pass runs on its own 7-day clock from the day it was bought, whether or not you hold a subscription."
+    },
+    {
+      "question": "Do Release Pass exports expire?",
+      "answer": "Yes. The pass's 5 exports never expire, so you can use them whenever a release needs them. On Creator and Studio the monthly allowance does not carry over: it resets to your plan's full amount on the 1st of each month."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Refunds & Cancellation"
+  }
 }

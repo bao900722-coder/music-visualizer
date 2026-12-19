@@ -1,35 +1,55 @@
 {
-  "title": "Privacy Policy — Music Visualizer",
-  "description": "How this music visualizer handles your data: audio files never leave your device, and contact form messages are kept only so the site's owner can reply.",
-  "h1": "Privacy policy",
-  "heroText": "This site is an audio tool that runs in your browser. The short version: your music files never leave your device, and the only data the site keeps is a message you send us on purpose.",
-  "ctas": [],
+  "title": "Privacy Policy | Music Visualizer",
+  "description": "How Music Visualizer handles your data: your audio is processed on your own device and never uploaded, and the contact form is the only place we keep what you write.",
+  "h1": "Privacy Policy",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Read the terms of service",
+      "href": "/terms/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "what-we-process",
-      "title": "What the site processes",
-      "body": "The visualizer decodes your audio file locally, in your browser, and records the video on your device. The file is never uploaded to a server. The site has no file storage for your audio, no account database for the free tool, and no analytics profile tied to a name."
+      "id": "how-the-tool-handles-your-audio",
+      "title": "Your audio stays on your device",
+      "body": "Music Visualizer works entirely in your browser. When you pick an audio file, it is decoded and rendered locally into a video on your own device, with no upload at any step."
     },
     {
-      "id": "what-we-keep",
-      "title": "What the site keeps",
-      "body": "A message sent through the contact form is kept so the owner can read it and reply. If you ask for a paid plan, the payment provider processes the payment and keeps the records a business must keep; the site itself does not store card numbers. Cancellation and deletion requests go through the same contact form."
+      "id": "data-we-do-not-collect",
+      "title": "What we do not collect",
+      "body": "We do not receive, store or see your audio files, your exported videos or your browsing history on this site. Because rendering happens on your device, there is no server copy of your music to protect — there is none at all."
+    },
+    {
+      "id": "contact-form",
+      "title": "The contact form",
+      "body": "If you write to us through the form on the [contact page](/contact/), we keep what you send (your name or email and the message) only to answer you. We do not add you to any mailing list. Ask us in the same form if you want a message deleted."
     },
     {
       "id": "cookies",
       "title": "Cookies",
-      "body": "The free tool needs no cookies to work. Any cookie the site sets serves sign-in or payment for a paid plan, and nothing else. Details are on the [cookies page](/cookies/)."
+      "body": "The site uses a small number of cookies and similar storage to keep the site working and to understand usage. The [cookies page](/cookies/) lists what is set and how to control it."
     },
     {
-      "id": "changes",
-      "title": "Changes to this policy",
-      "body": "If the policy changes, the updated date on this page changes with it. Questions about anything here: send them through the contact form."
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you upload the music I visualize?",
+      "answer": "No. Your audio file is decoded and rendered into a video on your own device. Nothing is uploaded to our servers at any point, so we never hold a copy of your music or your exported video."
+    },
+    {
+      "question": "Who runs Music Visualizer?",
+      "answer": "Music Visualizer is an independent site run by its owner. You can reach the owner through the message form on the contact page."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy — Music Visualizer",
-    "url": "https://site.example/privacy/"
+    "@type": "Article",
+    "headline": "Privacy Policy"
   }
 }

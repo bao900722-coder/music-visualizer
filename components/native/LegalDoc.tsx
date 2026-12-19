@@ -36,7 +36,7 @@ export default function LegalDoc({
     <>
       <SiteHeader config={siteConfig} />
       <main id="main">
-        <div className="ss-doc">
+        <article className="ss-doc">
           <PageIntro h1={content.h1} lede={lede} />
           {sections.map((sec) => (
             <Section key={sec.id} id={sec.id} title={sec.title}>
@@ -69,7 +69,7 @@ export default function LegalDoc({
               ) : null}
             </Section>
           ))}
-        </div>
+        </article>
       </main>
       <SiteFooter config={siteConfig} />
     </>
