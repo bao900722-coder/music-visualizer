@@ -755,6 +755,13 @@ main li p { max-width: 700px; }
 .ss-doc { width: 100%; max-width: 780px; box-sizing: border-box; margin-inline: auto; }
 .ss-doc-pricing { width: 100%; max-width: 1160px; }
 .ss-footer-columns, .ss-footer-small { box-sizing: border-box; padding-inline: 0; }
+/* Kit sections use their rail's negative bleed for bands; restore the shared
+   container edge on narrow screens so content does not escape the page rail. */
+@media (max-width: 640px) {
+  main .ss-section.ss-lines { margin-inline: 0; padding-inline: 0; }
+  .ss-doc { width: 100%; max-width: 100%; }
+  .ss-footer-columns, .ss-footer-small { width: 100%; margin-inline: 0; }
+}
 main .ss-section, .ss-doc { box-sizing: border-box; }
 /* Reading text uses natural tracking; spacing belongs to headings and labels. */
 main p, main li, main dd { letter-spacing: normal; }
