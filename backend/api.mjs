@@ -239,7 +239,7 @@ function hasPaymentKeys(env) {
 }
 
 // Product ids the backend checkout charges with, set per environment by the Waffo
-// setup step (backend/setup-waffo.mjs): {"release_pass":"PROD_...","plus":"...","pro":"..."}.
+// setup step (backend/setup-waffo.mjs): {"single-release":"PROD_...","pro":"...","studio":"..."}.
 function waffoProducts(env) {
   if (!env.WAFFO_PRODUCTS) return {};
   try {
@@ -251,17 +251,22 @@ function waffoProducts(env) {
   }
 }
 
-// The contract tier ids checkout accepts (read_plan("pricing.md") §3): release-pass,
-// plus, plus-annual, pro, pro-annual. Free needs no checkout. The legacy underscore
-// ids stay as aliases so a link printed earlier still buys the same plan.
+// The contract tier ids checkout accepts (read_plan("pricing.md") §3): single-release,
+// pro, pro-annual, studio, studio-annual. Free needs no checkout. Ids printed under the
+// retired tiers (release-pass, plus, plus-annual and the legacy underscores) stay as
+// aliases so a link from an earlier round still opens a checkout; the tier they name is
+// the contract's, so the price charged and the entitlement granted are the contract's.
 const CHECKOUT_TIERS = {
-  "release-pass": "release-pass",
-  "plus": "plus",
-  "plus-annual": "plus-annual",
+  "single-release": "single-release",
   "pro": "pro",
   "pro-annual": "pro-annual",
-  "release_pass": "release-pass",
-  "plus_yearly": "plus-annual",
+  "studio": "studio",
+  "studio-annual": "studio-annual",
+  "release-pass": "single-release",
+  "release_pass": "single-release",
+  "plus": "pro",
+  "plus-annual": "pro-annual",
+  "plus_yearly": "pro-annual",
   "pro_yearly": "pro-annual",
 };
 
@@ -434,10 +439,10 @@ async function handlePortal(request, env) {
   // Waffo has no customer-portal API, so this page says in plain words what the
   // buyer's subscription is and exactly how to cancel or change it.
   const price = PLAN_PRICES[tier] ?? null;
-  const period = tier.endsWith("-annual") ? "per year" : tier === "release-pass" ? "one-time (7 days of Pro)" : "per month";
+  const period = tier.endsWith("-annual") ? "per year" : tier === "single-release" ? "one-time" : "per month";
   const body = `<p>You are signed in as <strong>${escapeHtml(user.email || user.sub || "your account")}</strong>.</p>
 <p>Your plan: <strong>${escapeHtml(tier)}</strong>${price ? ` — $${price} ${period}` : ""}.</p>
-<p>To cancel or change your subscription, send us a message through the <a href="/contact/">contact form</a> (or reply to your payment receipt email) and say which plan to cancel. We cancel it with the payment platform within one business day and you keep access until the end of the period you paid for. A one-time pass needs no cancelling — it simply ends after 7 days.</p>`;
+<p>To cancel or change your subscription, send us a message through the <a href="/contact/">contact form</a> (or reply to your payment receipt email) and say which plan to cancel. We cancel it with the payment platform within one business day and you keep access until the end of the period you paid for. A one-time purchase needs no cancelling — it was never a subscription.</p>`;
   return noticePage("Manage your plan", body, "/pricing/", "Back to pricing");
 }
 
@@ -544,8 +549,10 @@ async function handleWebhook(request, env) {
   const data = event.data || event;
   const orderId = data.order_id || event.order_id || null;
   // The canonical tier id is the one this site put in the checkout metadata;
-  // the provider's own plan/tier field is only a fallback.
-  const plan = event.metadata?.shipsite_tier_id || data.plan || data.tier || event.metadata?.plan || "plus";
+  // the provider's own plan/tier field is only a fallback. A legacy tier id
+  // (release-pass, plus) normalizes to the contract tier it names.
+  const requested = event.metadata?.shipsite_tier_id || data.plan || data.tier || event.metadata?.plan || "";
+  const plan = CHECKOUT_TIERS[requested] || requested || "free";
   const userSub = data.user_sub || data.google_sub || event.metadata?.user_sub || null;
   const email = data.email || data.buyerEmail || data.buyer_email || event.metadata?.email || null;
   // Hoisted: the refund branch below keys the order row by the provider's session

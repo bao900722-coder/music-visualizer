@@ -126,16 +126,20 @@ async function listProducts(withMeta) {
 }
 
 function findExisting(list, tier, name, useMeta) {
+  // A retired product (archived on a price change) must not be found again,
+  // or the next run would mismatch its price instead of upserting the new one.
+  const retired = (p) => /archiv|inactive|retired/i.test(String(p?.status ?? ""));
   if (useMeta) {
     const byMeta = list.find(
       (p) =>
         p?.metadata?.shipsite_project_id === projectId &&
-        p?.metadata?.shipsite_tier_id === tier,
+        p?.metadata?.shipsite_tier_id === tier &&
+        !retired(p),
     );
     if (byMeta) return byMeta;
   }
   // Fallback: exact name inside this site's own store only.
-  return list.find((p) => p?.name === name) ?? null;
+  return list.find((p) => p?.name === name && !retired(p)) ?? null;
 }
 
 function priceOf(p) {
@@ -157,21 +161,33 @@ const existing = await listProducts(true);
 
 for (const t of TIERS) {
   const pool = t.kind === "onetime" ? existing.onetime : existing.subscription;
-  const found = findExisting(pool, t.tier, t.name, existing.meta);
+  let found = findExisting(pool, t.tier, t.name, existing.meta);
   if (found) {
     const usd = priceOf(found);
     if (usd && usd !== t.price) {
-      console.error(`PRICE MISMATCH ${t.tier}: waffo=${usd} contract=${t.price} — not edited`);
-      process.exit(4);
+      // A price change makes a new product and archives the old one, never
+      // edits a price (the legacy $19 Pro carries this tier id under the old
+      // contract). Archive it, then create the contract's product below.
+      console.log(`PRICE CHANGED ${t.tier}: waffo=${usd} contract=${t.price} — archiving the old product`);
+      const retirePath =
+        t.kind === "onetime"
+          ? "/v1/actions/onetime-product/update-status"
+          : "/v1/actions/subscription-product/update-status";
+      const a = await call(retirePath, { id: found.id, status: "inactive" });
+      if (a.status !== 200) {
+        console.error(`ARCHIVE FAILED ${found.id}`, a.status, a.text || JSON.stringify(a.data));
+        process.exit(4);
+      }
+      console.log(`ARCHIVED old ${t.tier} -> ${found.id}`);
+      found = null;
     }
-    products[t.tier] = found.id;
-    console.log(`UPSURVIVED ${t.tier} -> ${found.id} (exists, USD ${usd ?? "?"}, status ${found.status ?? "?"})`);
-    if (t.kind === "onetime") {
-      await activate("/v1/actions/onetime-product/update-status", found.id, found.status);
-    } else {
-      await activate("/v1/actions/subscription-product/update-status", found.id, found.status);
+    if (found) {
+      products[t.tier] = found.id;
+      console.log(`UPSURVIVED ${t.tier} -> ${found.id} (exists, USD ${usd ?? "?"}, status ${found.status ?? "?"})`);
+      if (t.kind === "onetime") await activate("/v1/actions/onetime-product/update-status", found.id, found.status);
+      else await activate("/v1/actions/subscription-product/update-status", found.id, found.status);
+      continue;
     }
-    continue;
   }
   const prices = { USD: { amount: t.price, taxCategory: "digital_goods" } };
   const body = {
@@ -200,6 +216,35 @@ for (const t of TIERS) {
   } else {
     await activate("/v1/actions/subscription-product/update-status", id, product?.status);
   }
+}
+
+// Products made under the retired tiers (release-pass $5, plus $9,
+// plus-annual $90) have no contract tier: archive them on sight so the store
+// holds only what the contract sells. Tidiness, not correctness — never fatal.
+const LEGACY_TIERS = [
+  { tier: "release-pass", kind: "onetime" },
+  { tier: "plus", kind: "subscription" },
+  { tier: "plus-annual", kind: "subscription" },
+];
+for (const l of LEGACY_TIERS) {
+  const pool = l.kind === "onetime" ? existing.onetime : existing.subscription;
+  const stale = pool.find(
+    (p) =>
+      p?.metadata?.shipsite_project_id === projectId &&
+      p?.metadata?.shipsite_tier_id === l.tier &&
+      !/archiv|inactive|retired/i.test(String(p?.status ?? "")),
+  );
+  if (!stale) continue;
+  const retirePath =
+    l.kind === "onetime"
+      ? "/v1/actions/onetime-product/update-status"
+      : "/v1/actions/subscription-product/update-status";
+  const a = await call(retirePath, { id: stale.id, status: "inactive" });
+  console.log(
+    a.status === 200
+      ? `ARCHIVED retired ${l.tier} -> ${stale.id}`
+      : `ARCHIVE FAILED (kept) ${l.tier} ${a.status} ${a.text || JSON.stringify(a.data)}`,
+  );
 }
 
 console.log(`WAFFO_PRODUCTS_JSON=${JSON.stringify(products)}`);

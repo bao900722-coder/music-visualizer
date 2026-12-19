@@ -439,6 +439,10 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
 .ss-faq details[open] summary { color: var(--accent); }
 .ss-faq details[open] summary::after { transform: rotate(180deg); }
 .ss-faq .ss-faq-a { color: var(--muted); padding: 0 0 16px; font-size: 16px; max-width: 760px; }
+/* The kit draws a hairline above the list and under each item; this design
+   separates by tone and space instead, so the borders go on every page. */
+main .ss-faq { border-block-start: 0; }
+main .ss-faq details, main .ss-faq-item { border: 0; }
 
 /* tables keep real table lines only */
 .ss-table {
@@ -472,25 +476,25 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
 @media (min-width: 64rem) {
   .ss-plans-wrap { margin-inline: calc(-1 * var(--ss-gutter)); }
 }
-.ss-plan {
+/* Plan name and price share the card's first row (name left, price right),
+   so the name never reads as a small label sitting on top of the price. */
+main .ss-plan {
   background: var(--surface);
   border-radius: var(--radius-lg);
   padding: 24px;
   display: grid;
-  gap: 14px;
-  align-content: start;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  gap: 12px 16px;
 }
-.ss-plan[data-featured="true"] {
-  background: var(--surface-alt);
-  border: 2px solid var(--accent);
-}
-.ss-plan-name { font-size: 20px; margin: 0; font-family: var(--font-display); }
-.ss-plan-price { font-size: 34px; font-weight: 700; font-family: var(--font-display); line-height: 1.1; }
-.ss-plan-price .ss-plan-unit { font-size: 15px; font-weight: 500; color: var(--muted); }
-.ss-plan-terms { color: var(--muted); font-size: 14px; margin: 0; }
-.ss-plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.ss-plan li { display: flex; gap: 10px; align-items: baseline; font-size: 15px; color: var(--text); }
-.ss-plan li::before {
+main .ss-plan-name { grid-area: 1 / 1; align-self: center; font-size: 20px; margin: 0; font-family: var(--font-display); }
+main .ss-plan-price { grid-area: 1 / 2; justify-self: end; text-align: right; font-size: 34px; font-weight: 700; font-family: var(--font-display); line-height: 1.1; }
+main .ss-plan-price .ss-plan-unit { font-size: 15px; font-weight: 500; color: var(--muted); }
+main .ss-plan-terms { grid-area: 2 / 1 / 3 / 3; color: var(--muted); font-size: 15px; margin: 0; }
+main .ss-plan > .ss-plan-action { grid-area: 4 / 1 / 5 / 3; }
+main .ss-plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; align-content: start; }
+main .ss-plan li { display: flex; gap: 10px; align-items: baseline; font-size: 16px; color: var(--text); }
+main .ss-plan li::before {
   content: "";
   flex: 0 0 auto;
   width: 8px;
@@ -681,7 +685,6 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
   gap: 4px;
   padding: 12px 14px;
   background: var(--surface-alt);
-  border: 1px solid var(--line-ctl);
   border-radius: var(--radius);
   font-size: 14px;
   font-weight: 600;
@@ -724,8 +727,19 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
 .ss-write-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
 .ss-write-list h3 { font-size: 15px; margin: 0 0 4px; color: var(--text); }
 .ss-write-list p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+/* guidance notes under the form: three compact text blocks, separated by
+   space alone (no rules, no boxes) */
+.ss-contact-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 32px 40px;
+  margin-top: 64px;
+}
+.ss-contact-note h2 { font-size: 18px; margin: 0 0 10px; }
+.ss-contact-note p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
 @media (max-width: 900px) {
   .ss-contact-row { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .ss-contact-notes { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 48px; }
   .ss-contact-main, .ss-contact-aside, .ss-contact-form, .ss-contact-field { min-width: 0; max-width: 100%; }
 }
 

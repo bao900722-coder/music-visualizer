@@ -47,7 +47,7 @@ SHIPSITE_PROJECT_ID = "prj_a7548662-ccf"
 WAFFO_STORE_ID = "STO_7jtXaP8nnFqhkL4TJ60p4K"
 # Test price ids (test-version products in the same store, made by
 # backend/setup-waffo.mjs run with the PAYMENT_TEST_* key).
-WAFFO_PRODUCTS = '{"release-pass":"PROD_0FiWLPPIPywCeYQmt3oAIR","plus":"PROD_3XpuKR07cJlAfisIE5uESO","plus-annual":"PROD_0s1PojtqwswwQsRdeQc5a7","pro":"PROD_2Ug8jvbHVKORICgMlBzHpL","pro-annual":"PROD_5B7pKB0BUXB0O8hQUZYthM"}'
+WAFFO_PRODUCTS = '{"single-release":"PROD_5nhTiNc89ZIZRYWCkiJzzj","pro":"PROD_3bm5pz3TL3qlnNh4il5ALn","pro-annual":"PROD_49kW1j3VZRsRlfXmiQgDsu","studio":"PROD_0EbiVJib22IP0XN8FeGbPK","studio-annual":"PROD_2rO7n0IFGLdiU7TPs3srFJ"}'
 
 [[env.preview.d1_databases]]
 binding = "DB"
@@ -78,7 +78,7 @@ SHIPSITE_PROJECT_ID = "prj_a7548662-ccf"
 WAFFO_STORE_ID = "STO_7jtXaP8nnFqhkL4TJ60p4K"
 # Live price ids (prod-version products, made by backend/setup-waffo.mjs run with
 # the live PAYMENT_* key). Idempotent: reruns find and reuse, never duplicate.
-WAFFO_PRODUCTS = '{"release-pass":"PROD_6zUK0aPhLSrCCnbhj8CFSD","plus":"PROD_3Gw2anKOqbv09q9whHiDl2","plus-annual":"PROD_3lYCpxjLLaxeb9sqte7YAF","pro":"PROD_1VYO8mutzfvtwDtiQI831E","pro-annual":"PROD_3lWMMFlXWAAafi7WhmrWrV"}'
+WAFFO_PRODUCTS = '{"single-release":"PROD_41imqXnn23FhDdyz7YB3WR","pro":"PROD_4PKozgXwpPiXGMUErTl8sJ","pro-annual":"PROD_3NxdpEv36HBtWnXsE3SjCr","studio":"PROD_0NrexbrFSccSZKArvWqjsN","studio-annual":"PROD_3XwInpTusSEHD2oGAvm5Hz"}'
 
 [[env.production.d1_databases]]
 binding = "DB"

@@ -31,6 +31,11 @@ const DIMENSIONS: Record<"1080p" | "720p", Record<Shape, [number, number]>> = {
   "720p": { landscape: [1280, 720], vertical: [720, 1280], square: [720, 720] },
 };
 
+// A saved clip shorter than this reads as a glitch, not a video: when the
+// stop is pressed almost immediately, the recorder is held until it holds
+// this much, then closes and saves. The readout keeps counting meanwhile.
+const MIN_RECORD_MS = 1600;
+
 // A real, beat-driven track visitors can try the tool with without having a
 // file at hand: "Delusion 32" by Jason Shaw (audionautix.com), CC BY 3.0,
 // served from public/audio/. Credited beside the button that loads it.
@@ -216,6 +221,7 @@ export default function VisualizerStudio({
   const mimeRef = useRef<string | null>(null);
   const recStartRef = useRef<number | null>(null);
   const recTimerRef = useRef<number | null>(null);
+  const stopTimerRef = useRef<number | null>(null);
   const fileRef = useRef<{ name: string } | null>(null);
 
   phaseRef.current = phase;
@@ -232,14 +238,15 @@ export default function VisualizerStudio({
 
   const dims = DIMENSIONS[res][shape];
 
-  // The pricing contract's entry offer: the Release Pass, $5 once, seven days
-  // of Pro. The cards take it as data, never a typed price.
+  // The pricing contract's entry offer: Pro's first month at $3.50, then
+  // $7/month (new customers only). The cards take it as data, never a typed
+  // price.
   const OFFER: PaywallOffer = {
-    id: "release-pass",
-    tierId: "release-pass",
-    button: t.offerReleaseButton,
-    terms: t.offerReleaseTerms,
-    href: "/api/pay/checkout?plan=release-pass",
+    id: "pro-intro",
+    tierId: "pro",
+    button: t.offerEntryButton,
+    terms: t.offerEntryTerms,
+    href: "/api/pay/checkout?plan=pro",
   };
 
   // Funnel measurement (exp-20261217-measure-trust): this tool reports its own
@@ -458,12 +465,38 @@ export default function VisualizerStudio({
   }, [ensureGraph, fail, finishRecording, t.toolErrorNoFile, t.toolErrorRecord]);
 
   const stopRecording = useCallback(() => {
+    const rec = recorderRef.current;
+    if (!rec || rec.state === "inactive") {
+      if (recTimerRef.current) {
+        window.clearInterval(recTimerRef.current);
+        recTimerRef.current = null;
+      }
+      return;
+    }
+    if (stopTimerRef.current) {
+      // A hold toward the minimum length is already running; nothing to do.
+      return;
+    }
+    // The hold: a stop pressed within the first second and a half still
+    // saves a clip of MIN_RECORD_MS, so the file always holds real music.
+    // The readout keeps counting while it runs and nothing else changes.
+    const held = MIN_RECORD_MS - (Date.now() - (recStartRef.current ?? Date.now()));
+    if (held > 0) {
+      stopTimerRef.current = window.setTimeout(() => {
+        stopTimerRef.current = null;
+        if (recTimerRef.current) {
+          window.clearInterval(recTimerRef.current);
+          recTimerRef.current = null;
+        }
+        if (rec.state !== "inactive") rec.stop();
+      }, held);
+      return;
+    }
     if (recTimerRef.current) {
       window.clearInterval(recTimerRef.current);
       recTimerRef.current = null;
     }
-    const rec = recorderRef.current;
-    if (rec && rec.state !== "inactive") rec.stop();
+    rec.stop();
   }, []);
 
   const onMeta = () => {
@@ -481,9 +514,13 @@ export default function VisualizerStudio({
   };
 
   const onEnded = () => {
-    // A song that ends during a recording must not end the recording: the
-    // canvas keeps its idle motion and the visitor stops it themselves.
-    if (recorderRef.current && recorderRef.current.state === "recording") return;
+    // The video is the song: when the song ends during a recording, the
+    // recorder closes and saves by itself, so the file's length matches
+    // the song's length and the result lands without a further press.
+    if (recorderRef.current && recorderRef.current.state === "recording") {
+      stopRecording();
+      return;
+    }
     setPhase((p) => (p === "playing" ? "done" : p));
   };
 
@@ -542,6 +579,7 @@ export default function VisualizerStudio({
   useEffect(
     () => () => {
       if (recTimerRef.current) window.clearInterval(recTimerRef.current);
+      if (stopTimerRef.current) window.clearTimeout(stopTimerRef.current);
       if (fileUrlRef.current) URL.revokeObjectURL(fileUrlRef.current);
       if (videoUrlRef.current) URL.revokeObjectURL(videoUrlRef.current);
       if (ctxRef.current) ctxRef.current.close().catch(() => { /* the page is leaving */ });
@@ -605,7 +643,7 @@ export default function VisualizerStudio({
                   accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg,.aac,.oga"
                   data-tool-input="audio-file"
                   className="ss-file-input"
-                  aria-label={t.toolAudioLabel}
+                  title="audio_file"
                   onChange={(e) => pickFile(e.target.files?.[0])}
                 />
                 {file ? t.toolReplace : t.toolChooseFile}
@@ -620,22 +658,30 @@ export default function VisualizerStudio({
               <span className="ss-field-label" id="mvz-style-label">{t.toolStyleLabel}</span>
               <div
                 id="mvz-style"
-                role="group"
+                role="radiogroup"
+                aria-label={t.toolStyleLabel}
                 aria-labelledby="mvz-style-label"
                 className="mvz-style-group"
                 data-tool-input="visual-style"
+                tabIndex={-1}
               >
                 {styleOptions.map((s) => (
-                  <button
+                  <label
                     key={s.key}
-                    type="button"
-                    className="style-chip"
+                    className={"style-chip" + (style === s.key ? " style-chip-on" : "")}
                     data-style={s.key}
-                    aria-pressed={style === s.key}
-                    onClick={() => setStyle(s.key)}
+                    aria-pressed={style === s.key ? "true" : "false"}
                   >
-                    {s.label}
-                  </button>
+                    <input
+                      type="radio"
+                      className="ss-radio-input"
+                      name="visual-style"
+                      value={s.key}
+                      checked={style === s.key}
+                      onChange={() => setStyle(s.key)}
+                    />
+                    <span>{s.label}</span>
+                  </label>
                 ))}
               </div>
             </div>
@@ -643,25 +689,24 @@ export default function VisualizerStudio({
               <button
                 type="button"
                 className="ss-primary primary"
-                data-jtbd-action="play"
-                onClick={() => {
-                  void togglePlay();
-                }}
+                data-jtbd-action="record"
                 aria-disabled={file ? undefined : true}
-                aria-label={phase === "playing" ? t.toolAudioPauseLabel : t.toolAudioPlayLabel}
+                onClick={() => {
+                  void (phase === "recording" ? stopRecording() : startRecording());
+                }}
               >
-                {file ? (phase === "playing" ? t.toolPause : t.toolPlay) : t.toolNotReady}
+                {phase === "recording" ? t.toolStop : file ? t.toolRecord : t.toolNotReady}
               </button>
               <button
                 type="button"
                 className="ss-secondary"
                 aria-disabled={file ? undefined : true}
                 onClick={() => {
-                  void (phase === "recording" ? stopRecording() : startRecording());
+                  void togglePlay();
                 }}
-                aria-label={phase === "recording" ? t.toolStop : t.toolRecord}
+                aria-label={phase === "playing" ? t.toolAudioPauseLabel : t.toolAudioPlayLabel}
               >
-                {phase === "recording" ? t.toolStop : t.toolRecord}
+                {file ? (phase === "playing" ? t.toolPause : t.toolPlay) : t.toolNotReady}
               </button>
               {phase === "recording" ? (
                 <span className="viz-rec" role="status">

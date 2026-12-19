@@ -1,5 +1,5 @@
 import { siteConfig } from "../../lib/site-config";
-import { Section, inline } from "@/components/Layout";
+import { inline } from "@/components/Layout";
 import { PageIntro, SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import ContactForm from "@/components/site/ContactForm";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -9,9 +9,10 @@ import type { NativeRouteProps } from "./registry";
 type Sectionish = NonNullable<NativeRouteProps["content"]["sections"]>[number];
 
 /**
- * /contact/: the working form is the page's protagonist, "What to write
- * about" beside it, and the remaining approved sections under the row in
- * the copy's order. On a phone the form comes first, fields full-width.
+ * /contact/: the working form is the page's protagonist and the approved
+ * sections under it render as compact guidance blocks (the page is a form
+ * page, not a long read, so no on-this-page rail). On a phone the form
+ * comes first, fields full-width.
  */
 export default function ContactPage({ content }: NativeRouteProps) {
   const t = uiStringsFor("en");
@@ -48,11 +49,16 @@ export default function ContactPage({ content }: NativeRouteProps) {
                 </aside>
               ) : null}
             </div>
-            {rest.map((sec) => (
-              <Section key={sec.id} id={sec.id} title={sec.title}>
-                <p>{inline(sec.body ?? "")}</p>
-              </Section>
-            ))}
+            {rest.length ? (
+              <div className="ss-contact-notes">
+                {rest.map((sec) => (
+                  <section key={sec.id} id={sec.id} className="ss-contact-note">
+                    <h2>{sec.title}</h2>
+                    <p>{inline(sec.body ?? "")}</p>
+                  </section>
+                ))}
+              </div>
+            ) : null}
           </article>
         </div>
       </main>

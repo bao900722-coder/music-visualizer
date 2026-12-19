@@ -63,6 +63,7 @@ export default function GuidePage({ content }: NativeRouteProps) {
       <SiteHeader config={siteConfig} />
       <main id="main">
         <div className="ss-doc">
+          <article>
           <PageIntro h1={content.h1} lede={inline(content.heroText ?? "")} />
           {sections.map((sec) => {
             if (sec.id === "steps" && sec.items?.length) {
@@ -107,6 +108,7 @@ export default function GuidePage({ content }: NativeRouteProps) {
               </Section>
             );
           })}
+          </article>
         </div>
         <Closing
           title={t.closingLine}
