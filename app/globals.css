@@ -619,7 +619,7 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
 
 /* ---------- inner pages: intro and document column ---------- */
 .ss-pageintro { max-width: 900px; margin-inline: auto; padding-block: clamp(30px, 5vw, 56px) var(--ss-section); }
-.ss-pageintro h1 { font-size: clamp(30px, 4.5vw, 42px); margin: 0 0 12px; }
+.ss-pageintro h1 { font-size: var(--step-4); margin: 0 0 12px; }
 .ss-pageintro .ss-lede { margin: 0; }
 /* One reading measure across the document pages: the kit's --ss-measure
    (--ss-flow > p) holds 80ch, which in the check's font runs past 90
