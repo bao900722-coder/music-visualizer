@@ -26,11 +26,11 @@
         },
         {
           "title": "Plus yearly",
-          "body": "$7.50 per month, billed $90 a year — 17% below the regular monthly rate ($9 a month is $108 a year). Everything the monthly Plus plan carries comes with it: the same 120 exports, 4K, 30 fps and all 24 styles."
+          "body": "$7.50 per month, billed $90 a year — 17% below the regular monthly rate ($9 a month is $108 a year). Same allowances as the monthly Plus above, renewing each year on your purchase date unless you cancel first."
         },
         {
           "title": "Pro",
-          "body": "$19 per month. Built for daily posting across YouTube, TikTok, Reels and Spotify Canvas: 400 exports every month at up to 4K resolution and 60 fps, all 24 styles included."
+          "body": "$19 per month. Built for daily posting across YouTube, TikTok, Reels and Spotify Canvas: 400 exports every month at up to 4K resolution and 60 fps, with the brand kit and batch export that only Pro carries."
         },
         {
           "title": "Pro yearly",
@@ -38,7 +38,7 @@
         },
         {
           "title": "Release Pass",
-          "body": "$5 once, for 7 days. Good for 10 exports a month at up to 4K resolution and 60 fps. A short plan for one release week — no subscription to remember to cancel."
+          "body": "$5 once, for 7 days. Good for 10 exports a month at the same 4K, 60 fps ceiling as Pro. A short plan for one release week — no subscription to remember to cancel."
         }
       ]
     },
@@ -144,7 +144,7 @@
     },
     {
       "question": "How do I cancel?",
-      "answer": "Cancellation works to a date, not to a moment: the plan and its export allowance keep running until the period you already paid for ends, and nothing is charged after that. Example: you start Plus on 3 March and cancel on 20 March — the plan and its 120 exports run until 3 April, and your card is not charged again. The Release Pass needs no cancelling."
+      "answer": "Cancellation works to a date, not to a moment: the plan and its export allowance keep running until the period you already paid for ends, and nothing is charged after that. Example: you start Plus on 3 March and cancel on 20 March — the plan and its allowances run until 3 April, and your card is not charged again. The Release Pass needs no cancelling."
     },
     {
       "question": "Do I get a refund?",
