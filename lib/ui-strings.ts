@@ -51,6 +51,7 @@ const primary = {
   toolErrorNoFile: "Choose an audio file first — then record.",
   toolErrorRecord: "This browser refused the recording. Try Chrome, Edge or Safari.",
   toolStatusRecording: "Recording {seconds}s of visualizer…",
+  toolStatusDegraded: "Previewed in full — this browser can't save the video file. Chrome, Edge or Safari saves the MP4.",
   toolStatusDone: "Video ready — {format}, {duration}, {size}.",
   toolStatusExported: "Export logged — {n} of {m} left this month.",
   toolPaidNote: "Paid plans add 4K, 60 fps and more monthly exports — see pricing.",

@@ -204,6 +204,9 @@ export default function VisualizerStudio({
   const [video, setVideo] = useState<{ url: string; name: string; bytes: number; ext: string; seconds: number } | null>(null);
   const [recSecs, setRecSecs] = useState(0);
   const [dragOver, setDragOver] = useState(false);
+  // Set when the record press could not build a recorder (no MediaRecorder
+  // in this browser): the run degrades to a live preview instead of erroring.
+  const [degraded, setDegraded] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const ctxRef = useRef<AudioContext | null>(null);
@@ -225,6 +228,7 @@ export default function VisualizerStudio({
   const recStartRef = useRef<number | null>(null);
   const recFloorRef = useRef<number | null>(null);
   const recTimerRef = useRef<number | null>(null);
+  const degradedRef = useRef(false);
   const fileRef = useRef<{ name: string } | null>(null);
 
   phaseRef.current = phase;
@@ -271,6 +275,8 @@ export default function VisualizerStudio({
     if (!picked || !picked.size) return;
     setError(null);
     setQuotaHit(false);
+    degradedRef.current = false;
+    setDegraded(false);
     if (mayReport() && !sample) {
       taskOpenRef.current = true;
       trackSeen("task_start", taskStartedRef.current ? { retry: true } : {});
@@ -417,6 +423,57 @@ export default function VisualizerStudio({
     save.remove();
   }, [fail, logExport, t.toolErrorRecord]);
 
+  // Browsers without MediaRecorder (older WebKit builds among them) cannot
+  // save the canvas to a video file, but the visualizer itself still plays.
+  // Instead of an error the record press gives that degraded result: the
+  // preview runs in full and the status says plainly that the file save
+  // needs Chrome, Edge or Safari.
+  const finishDegraded = useCallback(() => {
+    degradedRef.current = false;
+    if (recTimerRef.current) {
+      window.clearInterval(recTimerRef.current);
+      recTimerRef.current = null;
+    }
+    const a = audioRef.current;
+    if (a && !a.paused) a.pause();
+    setPhase("done");
+    if (mayReport() && taskOpenRef.current) {
+      taskOpenRef.current = false;
+      trackSeen("task_complete", { preview_only: true });
+    }
+  }, []);
+
+  const runDegraded = useCallback(async () => {
+    try {
+      const ok = await ensureGraph();
+      if (!ok) throw new Error("no audio graph");
+      const ctx = ctxRef.current;
+      if (ctx && ctx.state === "suspended") {
+        try {
+          await ctx.resume();
+        } catch {
+          /* keep going */
+        }
+      }
+      const a = audioRef.current;
+      if (a && a.paused) {
+        if (a.ended || (durationRef.current > 0 && a.currentTime >= durationRef.current - 0.05)) a.currentTime = 0;
+        await a.play();
+      }
+      degradedRef.current = true;
+      setDegraded(true);
+      recStartRef.current = Date.now();
+      setRecSecs(0);
+      setPhase("recording");
+      if (recTimerRef.current) window.clearInterval(recTimerRef.current);
+      recTimerRef.current = window.setInterval(() => {
+        setRecSecs(Math.floor((Date.now() - (recStartRef.current ?? Date.now())) / 1000));
+      }, 500);
+    } catch {
+      fail("record_refused", t.toolErrorRecord);
+    }
+  }, [ensureGraph, fail, t.toolErrorRecord]);
+
   const startRecording = useCallback(async () => {
     if (!fileRef.current || !audioRef.current) {
       fail("no_file", t.toolErrorNoFile);
@@ -426,7 +483,7 @@ export default function VisualizerStudio({
     const canvas = canvasRef.current;
     const mime = pickMime();
     if (!mime || !canvas || typeof canvas.captureStream !== "function") {
-      fail("record_refused", t.toolErrorRecord);
+      await runDegraded();
       return;
     }
     setError(null);
@@ -452,14 +509,21 @@ export default function VisualizerStudio({
       }
       const stream = canvas.captureStream(30);
       destRef.current?.stream.getAudioTracks().forEach((track) => stream.addTrack(track));
-      const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 9_000_000, audioBitsPerSecond: 192_000 });
+      let rec: MediaRecorder;
+      try {
+        rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 9_000_000, audioBitsPerSecond: 192_000 });
+      } catch {
+        // Some builds accept captureStream but reject our options or the
+        // profile itself; a bare constructor takes the browser's default.
+        rec = new MediaRecorder(stream);
+      }
       chunksRef.current = [];
       rec.ondataavailable = (event) => {
         if (event.data && event.data.size) chunksRef.current.push(event.data);
       };
       rec.onstop = finishRecording;
       recorderRef.current = rec;
-      mimeRef.current = mime;
+      mimeRef.current = rec.mimeType || mime;
       recStartRef.current = Date.now();
       rec.start(1000);
       setRecSecs(0);
@@ -469,9 +533,9 @@ export default function VisualizerStudio({
         setRecSecs(Math.floor((Date.now() - (recStartRef.current ?? Date.now())) / 1000));
       }, 500);
     } catch {
-      fail("record_refused", t.toolErrorRecord);
+      await runDegraded();
     }
-  }, [ensureGraph, fail, finishRecording, t.toolErrorNoFile, t.toolErrorRecord]);
+  }, [ensureGraph, fail, finishRecording, runDegraded, t.toolErrorNoFile]);
 
   // A stop press lands the video: MediaRecorder needs a little material, so
   // a stop inside the first 1.25 s waits out the rest of that floor before
@@ -487,13 +551,17 @@ export default function VisualizerStudio({
     }
     const close = () => {
       recFloorRef.current = null;
+      if (degradedRef.current) {
+        finishDegraded();
+        return;
+      }
       const rec = recorderRef.current;
       if (rec && rec.state !== "inactive") rec.stop();
     };
     const elapsed = Date.now() - (recStartRef.current ?? Date.now());
     if (elapsed < 1250) recFloorRef.current = window.setTimeout(close, 1250 - elapsed);
     else close();
-  }, []);
+  }, [finishDegraded]);
 
   const onMeta = () => {
     const a = audioRef.current;
@@ -514,6 +582,10 @@ export default function VisualizerStudio({
     // the recording stops and saves on its own.
     if (recorderRef.current && recorderRef.current.state === "recording") {
       stopRecording();
+      return;
+    }
+    if (degradedRef.current) {
+      finishDegraded();
       return;
     }
     setPhase((p) => (p === "playing" ? "done" : p));
@@ -598,8 +670,10 @@ export default function VisualizerStudio({
     ? error.message
     : video
       ? formatMessage(t.toolStatusDone, { format: video.ext.toUpperCase(), duration: fmtTime(video.seconds), size: humanSize(video.bytes) })
-      : phase === "recording"
-        ? formatMessage(t.toolStatusRecording, { seconds: String(recSecs) })
+      : degraded && phase === "done"
+        ? t.toolStatusDegraded
+        : phase === "recording"
+          ? formatMessage(t.toolStatusRecording, { seconds: String(recSecs) })
         : phase === "playing"
           ? formatMessage(t.toolStatusPlaying, { style: styleLabel })
           : file
