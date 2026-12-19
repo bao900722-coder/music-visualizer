@@ -63,6 +63,10 @@ export type PageSection = {
   video?: PageVideo;
   table?: PageTable;
   steps?: { title: string; body: string; image?: PageImage }[];
+  /** Single-sentence direct answer shown at the top of an explainer section. */
+  directAnswer?: string;
+  /** Short original worked example that expands the direct answer. */
+  workedExample?: string;
 };
 
 export type PageContent = {

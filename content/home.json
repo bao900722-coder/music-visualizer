@@ -15,6 +15,8 @@
       "id": "what-is",
       "title": "What a music visualizer is",
       "body": "A music visualizer turns sound into moving picture: the beat, the volume and the frequency content of a track drive what you see on screen. For a musician it is the video that carries a release; for a short-form creator it is the backdrop that keeps a clip watchable without footage.",
+      "directAnswer": "A music visualizer is a tool that turns a song's audio — its beat, loudness and frequency content — into moving graphics that react to the music in real time, so the finished video pulses in time with the track.",
+      "workedExample": "At 120 BPM the beat lands every 0.5 s (60 ÷ 120). In Frequency bars, each kick makes the low-frequency bar spike to its tallest point and decay until the next hit; in Radial circle, the same energy pushes the ring's spikes outward every 0.5 s, so the circle visibly pulses twice a second — in time with the track, with nothing keyed by hand.",
       "items": [
         {
           "title": "Audio reactive, not a slideshow",
@@ -204,6 +206,14 @@
       {
         "@type": "FAQPage",
         "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a music visualizer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A music visualizer is a tool that turns a song's audio — its beat, loudness and frequency content — into moving graphics that react to the music in real time, so the finished video pulses in time with the track."
+            }
+          },
           {
             "@type": "Question",
             "name": "Is my song uploaded anywhere?"

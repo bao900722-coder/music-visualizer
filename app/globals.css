@@ -670,6 +670,22 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
 .viz-pipe-node small { font-size: 12.5px; font-weight: 400; color: var(--muted); }
 .viz-pipe-arrow { align-self: center; flex: 0 0 auto; color: var(--accent); font-size: 18px; }
 .viz-pipeline figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+
+/* ---------- home: direct answer and the 120 BPM worked example ---------- */
+.viz-answer {
+  max-width: 80ch;
+  margin: 0 0 20px;
+  padding: 16px 20px;
+  background: var(--surface-alt);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+}
+.viz-answer h3 { margin: 0 0 6px; font-size: 16px; }
+.viz-answer p { margin: 0; font-size: 16.5px; color: var(--text); }
+.viz-beatmap { margin: 0 0 24px; max-width: 80ch; }
+.viz-beatmap svg { max-width: 100%; height: auto; }
+.viz-beatmap figcaption { margin-top: 6px; font-size: 13.5px; color: var(--muted); }
+.viz-beatmap figcaption strong { color: var(--text); font-weight: 600; }
 .ss-table-plans tbody td { color: var(--text); }
 .ss-table-plans tbody th { color: var(--muted); font-weight: 500; }
 .ss-cell-hl { background: color-mix(in srgb, var(--accent) 9%, transparent); }
