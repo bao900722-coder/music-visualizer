@@ -103,10 +103,10 @@ export default function GuidePage({ content }: NativeRouteProps) {
             return (
               <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>
                 {sec.table ? <DocTable table={sec.table} /> : null}
-                {faq.length > 0 ? <Faq items={faq} /> : null}
               </Section>
             );
           })}
+          {faq.length > 0 ? <Faq items={faq} /> : null}
         </div>
         <Closing
           title={t.closingLine}
