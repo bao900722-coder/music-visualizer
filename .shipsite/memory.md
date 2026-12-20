@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-20 · Checkout failures are recorded server-side in D1 (checkout_failed events with provider error detail + store_gate flag, orders marked failed; portal/restore 403s write sign_in_required) and abandoned unpaid checkouts are  — why: Owner chat orq_r1hxqs5619/orq_rq78b11eoe/orq_rbsdr1x30w/orq_r1cp2069jd: the buyer-visible payment failure must stay honest while the drop between buy click and payment page stays measurable; store gate prodEnabled:false is Waffo-side and only the owner can cle (from run_39432213-50c)
 - 2026-12-18 · /api/pay/checkout never forces sign-in: a signed-out buyer gets a guest order (guest:<visitorKey>) and is 302'd straight to Waffo's hosted checkout, which collects the buyer's email; the entitlement is granted after paym — why: Owner request orq_r98pfecuxk ("支付还是没有处理好啊"): the forced Google sign-in before checkout was the paid-flow defect; verified 302 to pancake.waffo.ai checkout with no cookies on the dev Worker. (from run_503eb4b2-55c)
 
 ## Open issues
