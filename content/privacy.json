@@ -1,46 +1,51 @@
 {
   "title": "Privacy Policy | Music Visualizer",
-  "description": "How Music Visualizer handles your data: your audio is processed on your own device and never uploaded, and the contact form is the only place we keep what you write.",
+  "description": "How Music Visualizer handles audio, account and payment data, including payments processed by Waffo.",
   "h1": "Privacy Policy",
   "heroText": "",
   "ctas": [
-    {
-      "label": "Read the terms of service",
-      "href": "/terms/",
-      "primary": false
-    }
+    { "label": "Read the terms of service", "href": "/terms/", "primary": false }
   ],
   "sections": [
     {
       "id": "how-the-tool-handles-your-audio",
       "title": "Your audio stays on your device",
-      "body": "Music Visualizer works entirely in your browser. When you pick an audio file, it is decoded and rendered locally into a video on your own device, with no upload at any step."
+      "body": "Music Visualizer works in your browser. When you choose an audio file, it is decoded and rendered locally into a video on your own device, with no upload at any step."
     },
     {
       "id": "data-we-do-not-collect",
       "title": "What we do not collect",
-      "body": "We do not receive, store or see your audio files, your exported videos or your browsing history on this site. Because rendering happens on your device, there is no server copy of your music to protect — there is none at all."
+      "body": "We do not receive, store or see your audio files or exported videos. Rendering happens on your device, so there is no server copy of your music."
     },
     {
       "id": "contact-form",
       "title": "The contact form",
-      "body": "If you write to us through the form on the [contact page](/contact/), we keep what you send (your name or email and the message) only to answer you. We do not add you to any mailing list. Ask us in the same form if you want a message deleted."
+      "body": "If you write to us through the form on the [contact page](/contact/), we keep your name or email and message to respond. We do not add you to a mailing list. Ask us through the same form if you want a message deleted."
     },
     {
       "id": "cookies",
-      "title": "Cookies",
-      "body": "The site uses a small number of cookies and similar storage to keep the site working and to understand usage. The [cookies page](/cookies/) lists what is set and how to control it."
+      "title": "Cookies and usage data",
+      "body": "The site uses cookies and similar storage to keep the site working and understand usage. The [cookies page](/cookies/) lists what is set and how to control it. We may record anonymous usage and job summaries, such as a job's length, format and whether it succeeded; these do not include audio content or file names."
+    },
+    {
+      "id": "payments-and-wAffo",
+      "title": "Payments processed by Waffo",
+      "body": "When you choose a paid plan, checkout is provided by Waffo. Payment and checkout information you submit, such as payment details and contact or account information requested during checkout, is sent to Waffo and processed under Waffo's privacy policy. We receive information needed to manage your order and provide the purchase, such as order status and entitlement information; we do not receive or store your full payment card details. Waffo may share information with its service providers as described in its privacy policy. For details about Waffo's handling of payment information, see [Waffo's privacy policy](https://docs.waffo.ai/mor/account-reviews/privacy-policy#sharing-disclosure)."
     },
     {
       "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "title": "Your files",
+      "body": "Processing runs on your device and uploads no file. The site records only an anonymous summary of each job, never a file's content or name."
     }
   ],
   "faq": [
     {
       "question": "Do you upload the music I visualize?",
-      "answer": "No. Your audio file is decoded and rendered into a video on your own device. Nothing is uploaded to our servers at any point, so we never hold a copy of your music or your exported video."
+      "answer": "No. Your audio file is decoded and rendered on your own device; it is not uploaded to our servers."
+    },
+    {
+      "question": "Who processes payments?",
+      "answer": "Paid checkout is provided by Waffo. Information you submit during checkout is processed by Waffo under its privacy policy. We receive order and entitlement information needed to provide your purchase."
     },
     {
       "question": "Who runs Music Visualizer?",
