@@ -348,11 +348,11 @@ function noticePage(title, bodyHtml, backHref, backLabel) {
 }
 
 // A checkout that could not start tells the buyer why, in plain words, instead of
-// bouncing silently back to the pricing page. The payment platform's store approval
-// (prodEnabled) is a gate only the owner can clear in the provider's dashboard.
+// bouncing silently back to the pricing page. Distinguish Waffo's explicit live-payment
+// refusal from unrelated failures without suggesting that retrying will resolve it.
 function checkoutFailedPage(origin, tier, error) {
-  const body = /not approved for production/i.test(error)
-    ? "<p>Your payment could not start yet: the store's live payments are still going through the payment platform's approval (a short identity check). The plans and prices on the pricing page are final — please try again a little later.</p>"
+  const body = /not approved for production payments/i.test(error)
+    ? "<p>Waffo rejected starting live checkout. No payment was taken. Please contact site support for help; do not retry on the assumption that payment is ready.</p>"
     : "<p>We could not open the payment page just now. This is usually momentary — please try again. If it keeps failing, contact us and we will look into it.</p>";
   return noticePage("Checkout could not start", body, `/pricing/?checkout=failed&plan=${encodeURIComponent(tier)}`, "Back to pricing");
 }
