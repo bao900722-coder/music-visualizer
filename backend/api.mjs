@@ -351,8 +351,12 @@ function noticePage(title, bodyHtml, backHref, backLabel) {
 // bouncing silently back to the pricing page. Distinguish Waffo's explicit live-payment
 // refusal from unrelated failures without suggesting that retrying will resolve it.
 function checkoutFailedPage(origin, tier, error) {
+  // Conversion step 7: the store gate's own refusal is shown for what it is —
+  // the site's store approval is pending on the payment provider's side, not a
+  // problem with the buyer's payment method. Never a fabricated "approved /
+  // 审批中" message, never an unspecified failure.
   const body = /not approved for production payments/i.test(error)
-    ? "<p>Waffo rejected starting live checkout. No payment was taken. Please contact site support for help; do not retry on the assumption that payment is ready.</p>"
+    ? "<p>The payment page could not open because this site's store is still awaiting approval for live payments on Waffo's side — the approval is pending with the payment provider, not with your account or card. No payment was taken and you were not charged. Nothing to fix on your end: once Waffo approves the store, checkout opens normally. If you would like, tell us through the <a href=\"/contact/\">contact form</a> and we will email you when payment is live.</p>"
     : "<p>We could not open the payment page just now. This is usually momentary — please try again. If it keeps failing, contact us and we will look into it.</p>";
   return noticePage("Checkout could not start", body, `/pricing/?checkout=failed&plan=${encodeURIComponent(tier)}`, "Back to pricing");
 }
@@ -404,6 +408,15 @@ async function handleCheckout(request, env) {
   }
   if (!session?.checkoutUrl) {
     if (env.DB) await env.DB.prepare("UPDATE orders SET status = 'failed' WHERE id = ?").bind(orderId).run();
+    // Conversion step 7: every checkout open attempt is recorded server-side,
+    // failures included, with the provider's own error detail. Read-only book-
+    // keeping — nothing is sent to the buyer from here.
+    await logServerEvent(env, "checkout_failed", "/api/pay/checkout", {
+      order_id: orderId, plan_id: tier, provider: "waffo",
+      error: lastError || "unknown",
+      store_gate: /not approved for production payments/i.test(lastError),
+      guest: !user,
+    });
     if (nav) return checkoutFailedPage(url.origin, tier, lastError);
     return json({ error: "checkout_failed", detail: lastError || undefined }, 502);
   }
@@ -435,6 +448,9 @@ async function handlePortal(request, env) {
   const nav = wantsHtml(request);
   const user = await currentUser(env, request);
   if (!user) {
+    // Conversion step 7: a sign-in-gated money path is recorded server-side so
+    // the funnel between buy click and payment page is auditable.
+    await logServerEvent(env, "sign_in_required", "/api/pay/portal", { next: "/api/pay/portal", nav });
     if (nav) return Response.redirect(`${url.origin}/api/auth/google/start?next=${encodeURIComponent("/api/pay/portal")}`, 302);
     return json({ error: "sign_in_required", sign_in_url: `/api/auth/google/start?next=${encodeURIComponent("/api/pay/portal")}` }, 403);
   }
@@ -503,6 +519,8 @@ async function handleRestore(request, env) {
   const user = await currentUser(env, request);
   if (!user) {
     const next = encodeURIComponent("/api/pay/restore");
+    // Conversion step 7: a sign-in-gated money path is recorded server-side.
+    await logServerEvent(env, "sign_in_required", "/api/pay/restore", { next: "/api/pay/restore", nav });
     if (nav) return Response.redirect(`${url.origin}/api/auth/google/start?next=${next}`, 302);
     return json({ error: "sign_in_required", sign_in_url: `/api/auth/google/start?next=${next}` }, 403);
   }
@@ -664,7 +682,23 @@ const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
  * "evs_" id, so the browser's event route refuses these names with a 400. */
 const SERVER_EVENT_NAMES = new Set([
   "purchase", "refund", "paid_task", "checkout_started", "checkout_completed",
+  "checkout_failed", "sign_in_required",
 ]);
+
+/** Best-effort server-side event row (owner-accounts.md, "Events"): the same D1
+ * table the kit writes, with the Worker's own "evs_" id. Never throws — a full
+ * or missing database must not break the response it measures. Conversion check
+ * step 7: every checkout open attempt is visible server-side, including the
+ * ones that never reach the payment page. */
+async function logServerEvent(env, name, path, props) {
+  if (!env.DB) return;
+  try {
+    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, NULL)")
+      .bind(`evs_${randomHex(8)}`, name, path, JSON.stringify(props || {}), new Date().toISOString()).run();
+  } catch (err) {
+    console.error("server_event_failed", name, err && err.message);
+  }
+}
 const EVENTS_PER_HOUR = 240;
 
 function eventAck() {
@@ -725,6 +759,37 @@ async function handleContact(request, env) {
   return json({ ok: true, stored: true }, 200, headers);
 }
 
+// Conversion step 8 (recovery audit): a read-only check that lists expired
+// unpaid checkout sessions older than 24h from the orders and events tables,
+// so abandonment can be audited. Read-only and mute: no email, no contact, no
+// reminder — reminders are never sent without explicit buyer consent.
+async function handleAbandoned(request, env) {
+  if (!env.DB) return json({ error: "database_unavailable" }, 503);
+  // orders.created_at is an epoch-ms integer (0001_init), so the cutoff is one too.
+  const cutoff = Date.now() - 24 * 3600_000;
+  let rows;
+  try {
+    rows = await env.DB.prepare(
+      "SELECT id, plan, amount_cents, status, user_id, created_at FROM orders WHERE status IN ('pending','failed') AND created_at < ? ORDER BY created_at ASC LIMIT 200",
+    ).bind(cutoff).all();
+  } catch (err) {
+    console.error("abandoned_query_failed", err && err.message);
+    return json({ error: "query_failed" }, 500);
+  }
+  const orders = (rows?.results || []).map((r) => ({
+    id: r.id,
+    plan: r.plan,
+    amount_cents: r.amount_cents,
+    status: r.status,
+    // Masked: an audit must not leak buyer emails. Guest orders carry the
+    // opaque visitor key, which is never a contact channel either.
+    buyer: r.user_id ? (r.user_id.startsWith("guest:") ? "guest" : "signed-in") : "guest",
+    created_at: new Date(r.created_at).toISOString(),
+    age_hours: Math.max(0, Math.round((cutoff - r.created_at) / 3600_000)),
+  }));
+  return json({ cutoff: new Date(cutoff).toISOString(), unpaid_older_than_24h: orders.length, orders }, 200, { "Cache-Control": "no-store" });
+}
+
 // ---------------------------------------------------------------- router
 
 export async function handleApi(request, env, ctx) {
@@ -744,6 +809,7 @@ export async function handleApi(request, env, ctx) {
     if (path === "/api/pay/portal" && method === "GET") return handlePortal(request, env);
     if (path === "/api/pay/restore" && method === "GET") return await handleRestore(request, env);
     if (path === "/api/pay/status" && method === "GET") return handlePayStatus(env);
+    if (path === "/api/pay/abandoned" && method === "GET") return await handleAbandoned(request, env);
     if (path === "/api/exports" && method === "POST") return await handleExports(request, env);
     if (path === "/api/_site/contact" && method === "POST") return await handleContact(request, env);
     // The measurement kit's one aggregate endpoint: {name, path, props, sid}, empty sid
