@@ -378,7 +378,7 @@ async function handleCheckout(request, env) {
   const products = waffoProducts(env);
   if (!hasPaymentKeys(env) || !products[tier]) {
     // Payments are not ready yet: say so in plain words, never a silent bounce.
-    if (nav) return noticePage("Payments are not connected yet", "<p>Online payment is being set up for this site. Please check back soon — the plans and prices on the pricing page are already final.</p>", "/pricing/", "Back to pricing");
+    if (nav) return noticePage("Checkout could not start", "<p>We could not open the payment page just now. This is usually momentary — please try again. If it keeps failing, <a href=\"/contact/\">contact us</a> and we will look into it.</p>", "/pricing/", "Back to pricing");
     return json({ error: "payment_not_connected" }, 503);
   }
   // Persist the opaque order bound to the buyer — or, for a guest purchase, the
