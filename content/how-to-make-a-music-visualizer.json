@@ -52,7 +52,7 @@
     {
       "id": "compare-styles",
       "title": "Audition and compare the three visual styles",
-      "body": "The tool ships three styles — Frequency bars, Waveform and Radial pulse — and the preview reacts to your audio in real time, so audition them on the track you will actually publish instead of guessing from thumbnails. Play the same loud passage in each style and watch which one carries its energy: bars suit beat-driven and electronic music, a smooth waveform suits lo-fi, podcast and acoustic material, and the radial style fills the widescreen frame symmetrically around its centre of motion. Switching styles never restarts the render and costs nothing, so this comparison — a real part of how to make a music visualizer video — happens while you listen, not after you export."
+      "body": "The tool ships three styles — Frequency bars, Waveform and Radial pulse — and the preview reacts to your audio in real time, so audition them on the track you will actually publish instead of guessing from thumbnails. Play the same loud passage in each style and watch which one carries its energy: bars suit beat-driven and electronic music, a smooth waveform suits lo-fi, podcast and acoustic material, and the radial style fills the widescreen frame symmetrically around its centre of motion. Switching styles never restarts the render and costs nothing, so this comparison — a real part of how to make a music visualizer video — happens while you listen, not after you export. If you already know bars are the style for you, the [audio spectrum visualizer](/audio-spectrum-visualizer/) opens the same tool preset to that style."
     },
     {
       "id": "check-resolution",

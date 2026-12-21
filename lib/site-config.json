@@ -240,6 +240,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-19"
+    },
+    {
+      "path": "/audio-spectrum-visualizer/",
+      "contentKey": "audio-spectrum-visualizer",
+      "role": "tool_variant",
+      "title": "Audio Spectrum Visualizer – Free Online, No Watermark",
+      "description": "Turn any song into an animated frequency-spectrum video in your browser. Free 1080p export, no watermark, no sign-up, in 16:9, 9:16 and 1:1.",
+      "index": true,
+      "navLabel": "Spectrum visualizer",
+      "lastModified": "2026-12-21",
+      "canonical": "/audio-spectrum-visualizer/"
     }
   ],
   "nav": [
@@ -254,6 +265,10 @@
     {
       "label": "Guide",
       "href": "/how-to-make-a-music-visualizer/"
+    },
+    {
+      "label": "Spectrum visualizer",
+      "href": "/audio-spectrum-visualizer/"
     }
   ],
   "navGroups": [],
@@ -915,6 +930,10 @@
         {
           "label": "How to make a music visualizer video",
           "href": "/how-to-make-a-music-visualizer/"
+        },
+        {
+          "label": "Audio spectrum visualizer",
+          "href": "/audio-spectrum-visualizer/"
         }
       ]
     },

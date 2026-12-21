@@ -1,0 +1,104 @@
+{
+  "title": "Audio Spectrum Visualizer – Free Online, No Watermark",
+  "description": "Turn any song into an animated frequency-spectrum video in your browser. Free 1080p export, no watermark, no sign-up, in 16:9, 9:16 and 1:1.",
+  "h1": "Audio Spectrum Visualizer",
+  "heroText": "Add a track and watch the frequency spectrum rise and fall with the music. The tool below is already set to spectrum bars — pick your song, style the frame, and render the video right here in your browser.",
+  "ctas": [
+    {
+      "label": "Render your spectrum video",
+      "href": "/audio-spectrum-visualizer/#visualizer",
+      "primary": true
+    },
+    {
+      "label": "Compare all three visual styles",
+      "href": "/how-to-make-a-music-visualizer/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "visualizer",
+      "title": "The spectrum visualizer, ready to run",
+      "body": "This is the site's own visualizer, preset to the spectrum-bars style so the page opens on the job you came to do. Drop in an audio file and the preview starts moving immediately: the bars dance to the bass, mids and treble while the track plays. Everything — decoding, preview, rendering and export — happens in your browser. No account, no upload, no plugin. Load a track below and you will have a feel for the result in about ten seconds."
+    },
+    {
+      "id": "what-is-a-spectrum-visualizer",
+      "title": "What a spectrum visualizer is",
+      "body": "A spectrum visualizer splits your track into frequency bands and draws each one as a bar: low frequencies on the left, highs on the right. When the kick lands, the left side jumps; when a vocal or hi-hat comes in, the middle and right edges follow. Because the picture maps directly to what you are hearing, it is the most honest of the visual styles — every change in the music has a visible answer. A spectrum look fits best when the track is beat-driven or bass-heavy and you want the video to hit as hard as the song: electronic, hip-hop, EDM and energetic pop all suit it. If your material is gentler — lo-fi, acoustic, spoken voice — a smooth waveform often flatters it more, and a radial style fills the frame symmetrically instead of left to right. [The full guide to making a music visualizer](/how-to-make-a-music-visualizer/) walks through auditioning all three styles on your own track."
+    },
+    {
+      "id": "controls",
+      "title": "Style the frame your way",
+      "body": "The spectrum is the motion; the rest of the frame is yours to set. Around the bars you can choose the exact spectrum style variant, pick colors that match your artwork or release branding, and add your cover art and track title so the video reads as yours, not as a template. Then set the shape for where it will post: 16:9 for YouTube and landscape players, 9:16 for Reels, Shorts and TikTok, and 1:1 for square feed posts. Every combination previews live before you commit to a render."
+    },
+    {
+      "id": "steps",
+      "title": "How to use it",
+      "body": "Four steps, all on this page. Nothing leaves your device at any point.",
+      "items": [
+        {
+          "title": "Add your audio file",
+          "body": "Drop in an MP3, WAV or other common audio file. Your browser decodes it locally — the track is never uploaded to a server, so it stays on your machine from first playback to finished video."
+        },
+        {
+          "title": "Pick the spectrum style and colors",
+          "body": "The bars are already selected; tune the variant, colors, cover art and text until the frame matches the release. The preview updates as you change each setting."
+        },
+        {
+          "title": "Set the aspect ratio",
+          "body": "Choose 16:9 for YouTube, 9:16 for Reels and Shorts, or 1:1 for feed posts. Switching ratio never loses your track or your styling."
+        },
+        {
+          "title": "Record and download the MP4",
+          "body": "Start the render and the tool records the live preview to a finished video, then hands you the download. The file is ready to post the moment it lands."
+        }
+      ]
+    },
+    {
+      "id": "free-export",
+      "title": "What the free export includes",
+      "body": "The export is free, and free means the full experience: 1080p at 30 fps as an MP4, with a WebM fallback if your browser prefers it, no watermark, no sign-up, and full track length — a three-minute song renders as a three-minute video. The only limit is the free tier's export allowance of 10 renders per month, which resets on the 1st. Nothing about the picture is held back to sell an upgrade."
+    },
+    {
+      "id": "export-tips",
+      "title": "Export tips",
+      "body": "Three habits save a wasted render.",
+      "items": [
+        {
+          "title": "Match the ratio to the platform first",
+          "body": "Decide where the video is going before you style anything. A 16:9 export letterboxed into Reels, or a 9:16 export padded onto YouTube, looks like an afterthought — the ratio set in step three is the one that decides how the video lands."
+        },
+        {
+          "title": "Test a short section before the full render",
+          "body": "Before committing a full-length render, play just the loudest passage and confirm the bars, colors and cover art look right at that moment. The preview is the render; if that passage looks right, the export will too."
+        },
+        {
+          "title": "If an export fails",
+          "body": "Rare, but if it happens: send the contact form with your audio format, the spectrum style you had selected, and what you expected to happen. That is enough to reproduce the problem and get you rendering again."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Render your first spectrum",
+      "body": "The tool is still up there, still set to spectrum bars. Add a track and see the spectrum move — then render and download it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the audio spectrum visualizer free to use?",
+      "answer": "Yes. The full export experience is free, including complete tracks with no watermark and no account required — the only constraint is the monthly export allowance described above, which replenishes at the start of each month."
+    },
+    {
+      "question": "Is my music uploaded anywhere?",
+      "answer": "No. Your file is decoded by your own browser and the video is rendered on your own device, so the track never leaves your machine — you can even disconnect from the internet mid-session and keep working."
+    },
+    {
+      "question": "What formats and resolutions do I get?",
+      "answer": "Exactly what the export section above lists: full HD at 30 frames per second, delivered as MP4 (or WebM where your browser prefers it), in whichever of the three aspect ratios you selected."
+    },
+    {
+      "question": "How many videos can I export each month?",
+      "answer": "Ten on the free tier. The count starts fresh on the 1st of each month, so a typical release schedule of a few tracks per release cycle fits comfortably."
+    }
+  ]
+}
