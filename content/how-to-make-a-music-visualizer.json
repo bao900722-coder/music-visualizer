@@ -50,6 +50,31 @@
       "body": "Choose the frame the destination needs before you style anything. YouTube's player is 16:9 widescreen, so pick the 16:9 canvas — 1920 × 1080 — and the visualizer fills the player edge to edge with no black bars. The tool also offers a 9:16 vertical canvas for Shorts, TikTok and Reels, and you can switch between the two at any time without losing your track. Getting the frame right is where a music visualizer video for YouTube is won or lost: a vertical export on a widescreen channel looks cropped, and a widescreen export in a vertical feed is letterboxed. YouTube's own [recommended upload settings](https://support.google.com/youtube/answer/1722171) ask for 16:9 at 1920 × 1080 — exactly what the tool renders."
     },
     {
+      "id": "vertical-clip",
+      "title": "Choosing an audio clip for vertical publishing",
+      "body": "Choose the complete track or the exact passage you intend to publish, and make sure it plays cleanly before rendering. A 9:16 music visualizer video works best when the important sound and visual movement can be judged within the chosen clip; use a clean source file supported by your browser such as MP3, WAV, M4A or FLAC. The audio stays on your device."
+    },
+    {
+      "id": "select-vertical-ratio",
+      "title": "Select a 9:16 aspect ratio in the tool",
+      "body": "Open the [music visualizer tool](/), choose your audio, and use its aspect-ratio control to select 9:16 instead of 16:9. The tool supports both canvases, so confirm the vertical preview before exporting for Shorts, TikTok or Reels."
+    },
+    {
+      "id": "preview-vertical",
+      "title": "Preview subject placement and audio response",
+      "body": "Play the track in the preview and check that the visual subject or motion remains comfortably inside the tall frame, rather than being clipped near an edge. Watch a quiet passage and a louder beat: the bars, waveform or radial pulse should respond to the audio and remain readable in the vertical composition. If the placement or response does not suit the clip, adjust the visual style and preview again."
+    },
+    {
+      "id": "export-vertical",
+      "title": "Export MP4 and check aspect ratio and sound",
+      "body": "Export the preview as MP4. Open the downloaded file and verify that it is vertical (9:16), the picture fills the frame without unintended bars or cropping, and the sound is present and stays in sync from the beginning through the ending. A vertical music visualizer export should be checked in the same kind of player or feed where you plan to publish it."
+    },
+    {
+      "id": "adjust-vertical",
+      "title": "Return to the tool and adjust if the result is unsuitable",
+      "body": "If the MP4 is framed poorly, the subject is cut off, or the sound or visual response is not right, return to the [tool](/), change the aspect ratio or visual style as needed, preview the same passage again, and export another MP4. Check the new file rather than assuming a setting change fixed the result."
+    },
+    {
       "id": "compare-styles",
       "title": "Audition and compare the three visual styles",
       "body": "The tool ships three styles — Frequency bars, Waveform and Radial pulse — and the preview reacts to your audio in real time, so audition them on the track you will actually publish instead of guessing from thumbnails. Play the same loud passage in each style and watch which one carries its energy: bars suit beat-driven and electronic music, a smooth waveform suits lo-fi, podcast and acoustic material, and the radial style fills the widescreen frame symmetrically around its centre of motion. Switching styles never restarts the render and costs nothing, so this comparison — a real part of how to make a music visualizer video — happens while you listen, not after you export."
