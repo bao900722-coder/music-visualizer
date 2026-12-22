@@ -39,6 +39,25 @@
       "id": "styles-overview",
       "title": "What the styles give you",
       "body": "A visual style is the moving layer that carries your track. Frequency bars render the spectrum live, Waveform draws the sound's own shape, and Radial pulse throws spikes and rings around a centre dot that moves with the beat — all three react to your actual song on the canvas as it plays. Because everything renders locally, you preview the exact result before you export. Most paid tools in this category put a watermark on their free exports — Specterr's free tier is 720p with a watermark ([Specterr pricing](https://specterr.com/pricing/), read 2026-12-16) and EzVisualizer asks you to sign up before the export ([EzVisualizer pricing](https://ezvisualizer.com/pricing), read 2026-12-16). Here the watermark-free export is the free product, not the upsell."
+    },
+    {
+      "id": "music-visualizer-for-youtube",
+      "title": "Music visualizer for YouTube",
+      "body": "Pick 16:9 and the tool renders the 1920 × 1080 frame YouTube fills full-width at 1080p, exported as MP4 at 30 fps — the format YouTube's own upload page recommends. Three things decide whether it reads well on a watch page:",
+      "items": [
+        {
+          "title": "Dimensions",
+          "body": "Set 16:9 before you load the track so the canvas is composed at 1920 × 1080 from the first frame; upscaling a square or vertical render later softens the bars."
+        },
+        {
+          "title": "Pacing",
+          "body": "Choose the passage that carries the song — usually the chorus — by seeking the preview there before you press Record & download; the export covers the full length, so the motion stays audio-driven rather than looping."
+        },
+        {
+          "title": "Safe margins",
+          "body": "The tool adds no watermark or chrome, but YouTube overlays its own player controls and progress bar near the bottom edge: keep the visual's lowest bars off the bottom ~15% of the frame, and check in the preview that spikes never touch it. Watch the exported file back once at full screen — the preview shows the same canvas you get in the file."
+        }
+      ]
     }
   ],
   "faq": [

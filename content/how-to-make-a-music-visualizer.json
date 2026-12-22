@@ -50,6 +50,44 @@
       "body": "Choose the frame the destination needs before you style anything. YouTube's player is 16:9 widescreen, so pick the 16:9 canvas — 1920 × 1080 — and the visualizer fills the player edge to edge with no black bars. The tool also offers a 9:16 vertical canvas for Shorts, TikTok and Reels, and you can switch between the two at any time without losing your track. Getting the frame right is where a music visualizer video for YouTube is won or lost: a vertical export on a widescreen channel looks cropped, and a widescreen export in a vertical feed is letterboxed. YouTube's own [recommended upload settings](https://support.google.com/youtube/answer/1722171) ask for 16:9 at 1920 × 1080 — exactly what the tool renders."
     },
     {
+      "id": "vertical-916",
+      "title": "Make the 9:16 vertical version",
+      "body": "For Shorts, Reels and TikTok, switch the canvas to 9:16 before you style anything — the tool's vertical frame renders at 1080 × 1920, the size those platforms ask for, and switching the ratio never loses your track or your style choices. Two things change on a vertical canvas, and both are checked in the preview rather than guessed at. First, safe margins: the platform's own interface — captions, buttons and the progress bar — covers parts of the screen edges on playback, so place your cover art and track title inside the middle of the frame and confirm in the live preview that nothing you added touches the top or bottom edge; the tool adds no chrome of its own, so what the preview shows is exactly what exports. Second, pacing: the bars, waveform or radial motion are driven by your audio, so play the passage you will lead with — the first seconds are what a feed shows — and if it opens on a quiet stretch, move the track's start or pick a style that carries quiet passages better. The table below lists the vertical values to confirm, and each one is visible in the tool before you export.",
+      "table": {
+        "caption": "9:16 vertical export settings to confirm",
+        "columns": ["Setting", "What the tool uses", "How to check it yourself"],
+        "rows": [
+          { "cells": ["Canvas", "1080 × 1920, 9:16", "The ratio control shows 9:16 selected; the preview frame is taller than wide"] },
+          { "cells": ["Frame rate", "30 fps", "Stated on the export; motion in the preview runs as smoothly as the widescreen preview"] },
+          { "cells": ["Container", "MP4 (WebM fallback)", "The downloaded file's extension is .mp4"] },
+          { "cells": ["Watermark", "None", "Play the downloaded file — no logo or overlay appears in any corner"] }
+        ]
+      }
+    },
+    {
+      "id": "vertical-check",
+      "title": "Check the vertical export before you post",
+      "body": "Every one of these checks takes seconds and uses only the downloaded file, so you know the video is right before it goes in front of an audience. After the render finishes and the download lands:",
+      "items": [
+        {
+          "title": "Play it once end to end",
+          "body": "Confirm the picture moves with the music for the whole length and the file ends when the track ends — a cut-off ending is the fault most often caught only after posting."
+        },
+        {
+          "title": "Check the file's properties",
+          "body": "The file's details should read 1080 × 1920: that is the 9:16 canvas the tool rendered, and a player showing black bars around it means the wrong file was uploaded."
+        },
+        {
+          "title": "Watch the first and last few seconds",
+          "body": "Sync drift shows at the edges: the picture should answer the first beat you hear and the last one. If either drifts, re-render the same settings — the preview that looked right is the render you keep."
+        },
+        {
+          "title": "Look at it in the destination app",
+          "body": "Open the file where it will post, or play it in a 9:16-shaped window, and check your cover art and title survive the platform's overlays at the edges you left as margins."
+        }
+      ]
+    },
+    {
       "id": "compare-styles",
       "title": "Audition and compare the three visual styles",
       "body": "The tool ships three styles — Frequency bars, Waveform and Radial pulse — and the preview reacts to your audio in real time, so audition them on the track you will actually publish instead of guessing from thumbnails. Play the same loud passage in each style and watch which one carries its energy: bars suit beat-driven and electronic music, a smooth waveform suits lo-fi, podcast and acoustic material, and the radial style fills the widescreen frame symmetrically around its centre of motion. Switching styles never restarts the render and costs nothing, so this comparison — a real part of how to make a music visualizer video — happens while you listen, not after you export. If you already know bars are the style for you, the [audio spectrum visualizer](/audio-spectrum-visualizer/) opens the same tool preset to that style."

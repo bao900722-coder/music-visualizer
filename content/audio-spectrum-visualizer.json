@@ -59,6 +59,29 @@
       "body": "The export is free, and free means the full experience: 1080p at 30 fps as an MP4, with a WebM fallback if your browser prefers it, no watermark, no sign-up, and full track length — a three-minute song renders as a three-minute video. The only limit is the free tier's export allowance of 10 renders per month, which resets on the 1st. Nothing about the picture is held back to sell an upgrade."
     },
     {
+      "id": "worked-example",
+      "title": "A worked example you can verify yourself",
+      "body": "Nothing below asks you to trust a screenshot: every checkpoint is something you see or measure on your own machine, in one short session. Pick any track from your own library — a song you know well works best, because you already know where its loudest moments fall. Load it, and as the preview plays, watch the left edge of the bars answer the kick while the right side answers hats and vocals; if a passage you expected to be loud sits still, that is your preview telling you the truth about the track, not a glitch. Switch the ratio to 9:16 and back to 16:9 — your track, style, colors and cover art stay exactly where you left them, which you can confirm at a glance. Render, download, then check the file itself: its properties should read 1920 × 1080 (or 1080 × 1920 on the vertical canvas) at 30 fps, its length should match the track's, and playing it shows the bars, your cover art and your title with no logo or overlay anywhere in the frame. If all four hold, the export did what the page promises — verified by you, on your file, without uploading anything.",
+      "items": [
+        {
+          "title": "The preview answers the music you know",
+          "body": "On a track you already know, the loud parts move and the quiet parts calm down. That is the whole test of a spectrum visualizer, and the preview shows it before you spend a render."
+        },
+        {
+          "title": "Ratio switches keep your work",
+          "body": "Change 16:9 to 9:16 to 1:1 and back: the track keeps playing, the styling stays. Nothing to redo, nothing to re-upload."
+        },
+        {
+          "title": "The file's own properties confirm the export",
+          "body": "Resolution and duration live in the downloaded file's details, not in the tool's word for it. Match them against the track and the ratio you chose."
+        },
+        {
+          "title": "No watermark, by inspection",
+          "body": "Play the download full screen and look at the corners: the frame contains only what you styled — bars, colors, cover art, title."
+        }
+      ]
+    },
+    {
       "id": "export-tips",
       "title": "Export tips",
       "body": "Three habits save a wasted render.",
