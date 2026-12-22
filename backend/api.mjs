@@ -341,6 +341,17 @@ async function waffoCreateSession(env, tier, user, origin, orderId = null) {
   throw new Error(lastErr || "waffo session failed");
 }
 
+// Conversion step 8 (recovery, consent-gated): the opt-in shown on the
+// checkout-failed and payment-returned notice pages. Unchecked by default;
+// stored only for a signed-in buyer with a verified email on the account.
+function remindConsentForm(orderId) {
+  return `<form method="post" action="/api/pay/remind-consent" style="margin-top:1.25rem;padding:1rem;border:1px solid #cbd5cf;border-radius:8px">
+<input type="hidden" name="order_id" value="${escapeHtml(orderId)}">
+<label style="display:flex;gap:.5rem;align-items:flex-start"><input type="checkbox" name="consent" value="1"> <span>Forgot to pay before finishing this purchase? We can send you one payment reminder email — sent only once.</span></label>
+<button type="submit" style="margin-top:.75rem;background:#0b5d3b;color:#fff;border:0;border-radius:6px;padding:.5rem 1rem">Save my choice</button>
+</form>`;
+}
+
 function noticePage(title, bodyHtml, backHref, backLabel) {
   return new Response(
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${title} — Music Visualizer</title><style>body{font-family:system-ui,sans-serif;line-height:1.6;max-width:36rem;margin:0 auto;padding:2rem 1.25rem;color:#17211c;background:#f6f8f7}h1{font-size:1.5rem;line-height:1.3}a{color:#0b5d3b}</style></head><body><h1>${title}</h1>${bodyHtml}<p><a href="${backHref}">${backLabel}</a></p></body></html>`,
@@ -351,7 +362,7 @@ function noticePage(title, bodyHtml, backHref, backLabel) {
 // A checkout that could not start tells the buyer why, in plain words, instead of
 // bouncing silently back to the pricing page. Distinguish Waffo's explicit live-payment
 // refusal from unrelated failures without suggesting that retrying will resolve it.
-function checkoutFailedPage(origin, tier, error) {
+function checkoutFailedPage(origin, tier, error, orderId, canRemind) {
   // Conversion step 7: the store gate's own refusal is shown for what it is —
   // the site's store approval is pending on the payment provider's side, not a
   // problem with the buyer's payment method. Never a fabricated "approved /
@@ -359,7 +370,8 @@ function checkoutFailedPage(origin, tier, error) {
   const body = /not approved for production payments/i.test(error)
     ? "<p>The payment page could not open because this site's store is still awaiting approval for live payments on Waffo's side — the approval is pending with the payment provider, not with your account or card. No payment was taken and you were not charged. Nothing to fix on your end: once Waffo approves the store, checkout opens normally. If you would like, tell us through the <a href=\"/contact/\">contact form</a> and we will email you when payment is live.</p>"
     : "<p>We could not open the payment page just now. This is usually momentary — please try again. If it keeps failing, contact us and we will look into it.</p>";
-  return noticePage("Checkout could not start", body, `/pricing/?checkout=failed&plan=${encodeURIComponent(tier)}`, "Back to pricing");
+  const extra = orderId && canRemind ? remindConsentForm(orderId, "/pricing/") : "";
+  return noticePage("Checkout could not start", body + extra, `/pricing/?checkout=failed&plan=${encodeURIComponent(tier)}`, "Back to pricing");
 }
 
 async function handleCheckout(request, env) {
@@ -418,7 +430,10 @@ async function handleCheckout(request, env) {
       store_gate: /not approved for production payments/i.test(lastError),
       guest: !user,
     });
-    if (nav) return checkoutFailedPage(url.origin, tier, lastError);
+    // Consent opt-in only for a signed-in buyer with a verified email on the
+    // account — a guest order has no verified identity, so it can never be
+    // reminded (owner rule: never contact on unverified evidence).
+    if (nav) return checkoutFailedPage(url.origin, tier, lastError, orderId, Boolean(user && user.email));
     return json({ error: "checkout_failed", detail: lastError || undefined }, 502);
   }
   if (env.DB) {
@@ -493,15 +508,22 @@ async function handlePayReturn(request, env) {
   if (!env.DB) {
     return noticePage("Almost there", "<p>Your payment is being confirmed. Give it a minute and reload the visualizer — your plan turns on as soon as the confirmation lands.</p>", "/", "Back to the visualizer");
   }
-  const order = await env.DB.prepare("SELECT id, plan, status FROM orders WHERE id = ?").bind(orderId).first();
+  const order = await env.DB.prepare("SELECT id, plan, status, user_id, remind_consent, remind_sent_at FROM orders WHERE id = ?").bind(orderId).first();
   if (!order) return json({ error: "order_not_found" }, 404);
   if (wantsHtml(request)) {
     const paid = order.status === "paid";
+    let extra = "";
+    if (!paid) {
+      const user = await currentUser(env, request);
+      if (user && user.email && order.user_id && (String(order.user_id) === String(user.id ?? user.email) || String(order.user_id) === String(user.email))) {
+        extra = remindConsentForm(orderId, "/");
+      }
+    }
     return noticePage(
       paid ? "You're all set" : "Payment processing",
       paid
         ? `<p>Your ${escapeHtml(order.plan)} plan is active. Export with everything unlocked now.</p>`
-        : `<p>We are confirming your payment — this usually takes a minute. Reload in a moment and your ${escapeHtml(order.plan)} plan turns on by itself.</p>`,
+        : `<p>We are confirming your payment — this usually takes a minute. Reload in a moment and your ${escapeHtml(order.plan)} plan turns on by itself.</p>` + extra,
       "/",
       "Back to the visualizer",
     );
@@ -763,10 +785,10 @@ async function handleContact(request, env) {
   return json({ ok: true, stored: true }, 200, headers);
 }
 
-// Conversion step 8 (recovery audit): a read-only check that lists expired
-// unpaid checkout sessions older than 24h from the orders and events tables,
-// so abandonment can be audited. Read-only and mute: no email, no contact, no
-// reminder — reminders are never sent without explicit buyer consent.
+// Conversion step 8 (recovery audit): a read-only check that splits expired
+// unpaid checkouts older than 24h into two buckets so "6 buy clicks, 0 real
+// orders" is answerable. Read-only and mute: no email, no contact — reminders
+// are never sent without explicit buyer consent.
 async function handleAbandoned(request, env) {
   if (!env.DB) return json({ error: "database_unavailable" }, 503);
   // orders.created_at is an epoch-ms integer (0001_init), so the cutoff is one too.
@@ -774,25 +796,99 @@ async function handleAbandoned(request, env) {
   let rows;
   try {
     rows = await env.DB.prepare(
-      "SELECT id, plan, amount_cents, status, user_id, created_at FROM orders WHERE status IN ('pending','failed') AND created_at < ? ORDER BY created_at ASC LIMIT 200",
+      "SELECT id, plan, amount_cents, status, session_id, user_id, remind_consent, remind_sent_at, created_at FROM orders WHERE status IN ('pending','failed') AND created_at < ? ORDER BY created_at ASC LIMIT 200",
     ).bind(cutoff).all();
   } catch (err) {
     console.error("abandoned_query_failed", err && err.message);
     return json({ error: "query_failed" }, 500);
   }
-  const orders = (rows?.results || []).map((r) => ({
-    id: r.id,
-    plan: r.plan,
-    amount_cents: r.amount_cents,
-    status: r.status,
+  // store_gate flags from checkout_failed events: a provider/store failure means
+  // the buyer never reached a payment page — blocked, not abandoning.
+  const storeGate = new Set();
+  try {
+    const ev = await env.DB.prepare(
+      "SELECT props FROM shipsite_events WHERE name = 'checkout_failed' ORDER BY occurred_at DESC LIMIT 500",
+    ).all();
+    for (const row of ev?.results || []) {
+      try {
+        const p = JSON.parse(row.props);
+        if (p && p.order_id && (p.store_gate || /not approved|store.*gate|prodEnabled/i.test(String(p.detail || p.error || "")))) storeGate.add(String(p.order_id));
+      } catch {}
+    }
+  } catch {}
+  const abandoned = [];
+  const provider_failed = [];
+  const reminder_eligible = [];
+  for (const r of rows?.results || []) {
     // Masked: an audit must not leak buyer emails. Guest orders carry the
     // opaque visitor key, which is never a contact channel either.
-    buyer: r.user_id ? (r.user_id.startsWith("guest:") ? "guest" : "signed-in") : "guest",
-    created_at: new Date(r.created_at).toISOString(),
-    age_hours: Math.max(0, Math.round((cutoff - r.created_at) / 3600_000)),
-  }));
-  return json({ cutoff: new Date(cutoff).toISOString(), unpaid_older_than_24h: orders.length, orders }, 200, { "Cache-Control": "no-store" });
+    const guest = !r.user_id || r.user_id.startsWith("guest:");
+    const entry = {
+      id: r.id,
+      plan: r.plan,
+      amount_cents: r.amount_cents,
+      status: r.status,
+      // Never a raw email: identity is shown only as "signed-in (email on file)".
+      buyer: guest ? "guest" : "signed-in (email on file)",
+      created_at: new Date(r.created_at).toISOString(),
+      // The order's own age in hours — the real time elapsed since the buyer
+      // opened the checkout, never a fabricated or reset countdown value.
+      age_hours: Math.max(0, Math.round((Date.now() - r.created_at) / 3600_000)),
+    };
+    if (r.status === "failed" || (r.status === "pending" && !r.session_id)) {
+      // Provider/store failure: the buyer never reached a payment page (a
+      // pending order with no session never got one opened for it).
+      provider_failed.push({ ...entry, store_gate: storeGate.has(String(r.id)), session_opened: Boolean(r.session_id) });
+    } else {
+      // A hosted checkout session was actually opened and never paid.
+      abandoned.push({ ...entry, reminder_eligible: Boolean(!guest && r.remind_consent === 1 && !r.remind_sent_at) });
+      if (!guest && r.remind_consent === 1 && !r.remind_sent_at) reminder_eligible.push({ id: r.id, plan: r.plan, buyer: "signed-in (email on file)" });
+    }
+  }
+  return json({
+    cutoff: new Date(cutoff).toISOString(),
+    abandoned_count: abandoned.length,
+    provider_failed_count: provider_failed.length,
+    reminder_eligible_count: reminder_eligible.length,
+    abandoned,
+    provider_failed,
+    reminder_eligible,
+  }, 200, { "Cache-Control": "no-store" });
 }
+
+// The one-time reminder send path claims the order atomically FIRST: the UPDATE
+// flips remind_sent_at in the same statement that tests it is still null, so the
+// send can never fire twice, even across concurrent runs. The caller sends the
+// email only when this returns true.
+async function claimReminder(env, orderId) {
+  const res = await env.DB.prepare(
+    "UPDATE orders SET remind_sent_at = ? WHERE id = ? AND remind_consent = 1 AND remind_sent_at IS NULL AND status = 'pending'",
+  ).bind(new Date().toISOString(), orderId).run();
+  return Boolean(res?.meta?.changes > 0);
+}
+
+// Explicit, unchecked-by-default buyer consent for exactly one payment reminder.
+// Stored only for a signed-in buyer with a verified email on the account — a
+// guest order has no verified identity, so it can never be reminded.
+async function handleRemindConsent(request, env) {
+  if (!env.DB) return json({ error: "database_unavailable" }, 503);
+  const user = await currentUser(env, request);
+  if (!user || !user.email) return json({ error: "sign_in_required" }, 403);
+  const form = await request.formData();
+  const orderId = String(form.get("order_id") || "");
+  const next = String(form.get("next") || "/");
+  const back = next.startsWith("/") && !next.startsWith("//") ? next : "/";
+  const consent = form.get("consent") === "on" || form.get("consent") === "true";
+  const order = await env.DB.prepare("SELECT id, user_id FROM orders WHERE id = ?").bind(orderId).first();
+  const matches = order && order.user_id && (String(order.user_id) === String(user.id ?? user.email) || String(order.user_id) === String(user.email));
+  if (consent && matches) {
+    await env.DB.prepare("UPDATE orders SET remind_consent = 1 WHERE id = ?").bind(orderId).run();
+  } else if (!consent && matches) {
+    await env.DB.prepare("UPDATE orders SET remind_consent = 0 WHERE id = ?").bind(orderId).run();
+  }
+  return new Response(null, { status: 303, headers: { Location: `${new URL(request.url).origin}${back}` } });
+}
+
 
 // ---------------------------------------------------------------- router
 
@@ -814,6 +910,7 @@ export async function handleApi(request, env, ctx) {
     if (path === "/api/pay/restore" && method === "GET") return await handleRestore(request, env);
     if (path === "/api/pay/status" && method === "GET") return handlePayStatus(env);
     if (path === "/api/pay/abandoned" && method === "GET") return await handleAbandoned(request, env);
+    if (path === "/api/pay/remind-consent" && method === "POST") return await handleRemindConsent(request, env);
     if (path === "/api/exports" && method === "POST") return await handleExports(request, env);
     if (path === "/api/_site/contact" && method === "POST") return await handleContact(request, env);
     // The measurement kit's one aggregate endpoint: {name, path, props, sid}, empty sid
