@@ -43,19 +43,27 @@
     {
       "id": "music-visualizer-for-youtube",
       "title": "Music visualizer for YouTube",
-      "body": "Pick 16:9 and the tool renders the 1920 × 1080 frame YouTube fills full-width at 1080p, exported as MP4 at 30 fps — the format YouTube's own upload page recommends. Three things decide whether it reads well on a watch page:",
+      "body": "Pick the ratio, load the track, choose a style, press Record & download — the same three steps the tool always runs, pointed at a YouTube deliverable. The export comes out as MP4 at 1080p and 30 fps, the resolution and frame rate YouTube's own upload page recommends, and the tool adds no watermark or intro card. What changes between uploads is only the frame:",
       "items": [
         {
-          "title": "Dimensions",
+          "title": "16:9 for the watch page",
           "body": "Set 16:9 before you load the track so the canvas is composed at 1920 × 1080 from the first frame; upscaling a square or vertical render later softens the bars."
         },
         {
-          "title": "Pacing",
-          "body": "Choose the passage that carries the song — usually the chorus — by seeking the preview there before you press Record & download; the export covers the full length, so the motion stays audio-driven rather than looping."
+          "title": "9:16 for Shorts",
+          "body": "Switch the ratio to 9:16 and the same track renders at 1080 × 1920. Compose it separately: a frame built for 16:9 cropped later loses the edges of the bars, so make the Shorts version from its own export."
         },
         {
-          "title": "Safe margins",
-          "body": "The tool adds no watermark or chrome, but YouTube overlays its own player controls and progress bar near the bottom edge: keep the visual's lowest bars off the bottom ~15% of the frame, and check in the preview that spikes never touch it. Watch the exported file back once at full screen — the preview shows the same canvas you get in the file."
+          "title": "Length",
+          "body": "The export covers the full length of the file you load, and the recording plays at the track's own speed. For a loopable visual behind an upload, a trimmed clip you load (a 60-second cut for a Short, a 3-minute radio edit for a video) gives you exactly that long a file."
+        },
+        {
+          "title": "As a track in your editor",
+          "body": "Because the export carries no watermark, it drops straight onto a video track in Premiere, DaVinci Resolve or CapCut. The MP4 already carries your track's audio (192 kbps), so for a plain upload it is the finished file; for a lyric video or artwork piece, mute its audio layer and keep your master on its own track, using the export as the base layer."
+        },
+        {
+          "title": "What it will not do",
+          "body": "It is one reactive layer per export — no logo animation, lyrics or timeline of your own inside the tool, and the free tier tops out at 1080p 30 fps (4K 60 fps is on the paid plans). The recording is real-time, so a five-minute track takes about five minutes to export."
         }
       ]
     }
