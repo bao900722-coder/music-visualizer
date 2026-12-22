@@ -5,6 +5,7 @@
 // GOOGLE_CLIENT_SECRET; PAYMENT_MERCHANT_ID / PAYMENT_PRIVATE_KEY on production,
 // PAYMENT_TEST_* on preview).
 import { createVerify, createHash, createSign } from "node:crypto";
+import { verifyWebhook } from "@waffo/pancake-ts";
 import { PLAN_LIMITS, PLAN_PRICES, INTRO_OFFER, tierAllowance, periodNow, nextPeriodStart, upgradeHint } from "./limits.mjs";
 
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
@@ -556,7 +557,10 @@ async function verifyWaffo(request, env, rawBody) {
     // carries both keys built in. Until sales go live the Worker verifies with the
     // replay-test override envs when present, and refuses everything it cannot verify.
     const pem = env.WAFFO_WEBHOOK_PROD_PUBLIC_KEY || env.WAFFO_WEBHOOK_TEST_PUBLIC_KEY;
-    if (!pem) return false;
+    // No override env: verify against the production and test keys the platform's
+    // SDK (@waffo/pancake-ts) carries built in — this is how live deliveries are
+    // verified in production.
+    if (!pem) return Boolean(verifyWebhook(rawBody, header));
     const verifier = createVerify("RSA-SHA256");
     verifier.update(`${match[1]}.${rawBody}`);
     return verifier.verify(pem, match[2], "hex");
