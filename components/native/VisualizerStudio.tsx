@@ -230,6 +230,10 @@ export default function VisualizerStudio({
   const recTimerRef = useRef<number | null>(null);
   const degradedRef = useRef(false);
   const fileRef = useRef<{ name: string } | null>(null);
+  // One stable id per logical export job, minted when the recording starts and
+  // sent with its completion report so settlement is one row per job (retries
+  // and replay dedupe to the same id).
+  const exportJobRef = useRef<string | null>(null);
 
   phaseRef.current = phase;
   styleRef.current = style;
@@ -372,7 +376,7 @@ export default function VisualizerStudio({
       fetch("/api/exports", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ resolution: 1080, format }),
+        body: JSON.stringify({ resolution: 1080, format, job_id: exportJobRef.current }),
       })
         .then((r) => (r.ok ? r.json() : null))
         .then((d: { exports_used?: number; exports_remaining?: number; exports_limit?: number } | null) => {
@@ -475,6 +479,9 @@ export default function VisualizerStudio({
   }, [ensureGraph, fail, t.toolErrorRecord]);
 
   const startRecording = useCallback(async () => {
+    // Mint the stable job id once per logical export job, before any attempt;
+    // a retry of the same job keeps the id so settlement dedupes to one row.
+    exportJobRef.current = crypto.randomUUID();
     if (!fileRef.current || !audioRef.current) {
       fail("no_file", t.toolErrorNoFile);
       fileInputRef.current?.focus();
