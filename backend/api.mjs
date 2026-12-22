@@ -7,6 +7,7 @@
 import { createVerify, createHash, createSign } from "node:crypto";
 import { verifyWebhook } from "@waffo/pancake-ts";
 import { PLAN_LIMITS, PLAN_PRICES, INTRO_OFFER, tierAllowance, periodNow, nextPeriodStart, upgradeHint } from "./limits.mjs";
+import { settleTrialTask } from "./trial-task.mjs";
 
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
 const SESSION_COOKIE = "shipsite_session";
@@ -680,12 +681,36 @@ async function handleExports(request, env) {
   const allowed = await rateLimit(env.DB, `exp:${key}`, EXPORTS_PER_MINUTE, 60_000);
   const headers = fresh ? { "Set-Cookie": visitorCookie(request) } : {};
   if (!allowed) return json({ error: "rate_limited" }, 429, headers);
+  // The completion report's own stable job id (the client sends the id it minted
+  // when the recording job started): trial_task settlement is one row per
+  // logical job, deduplicated by it. No id → no invented settlement row.
+  let stableJobId = null;
+  try {
+    const body = await request.json();
+    const jid = body && typeof body.job_id === "string" ? body.job_id : "";
+    if (jid.length >= 8 && jid.length <= 128) stableJobId = jid;
+  } catch { /* body was optional */ }
   const period = periodNow();
   await env.DB.prepare("INSERT INTO export_counts (visitor_key, period, used) VALUES (?, ?, 1) ON CONFLICT(visitor_key, period) DO UPDATE SET used = used + 1").bind(key, period).run();
   const used = await usedThisPeriod(env, key, period);
   const user = await currentUser(env, request);
   const tier = user?.tier || "free";
   const allowance = tierAllowance(tier);
+  // Server-only trial_task settlement: measured from the actual entitlement this
+  // report reserved (signed-in tier incl. packs on the users row). Browsers are
+  // refused for this name at /api/events, so only the Worker writes it.
+  if (stableJobId) {
+    await settleTrialTask(env, {
+      stableJobId,
+      access: tier !== "free" ? "paid" : "free",
+      outcome: "ok",
+      costMicros: 0,
+      allowance,
+      hit: used === allowance ? 1 : 0,
+      coveredFrom: null,
+      path: "/api/exports",
+    });
+  }
   const remaining = Math.max(0, allowance - used);
   return json(
     {
@@ -708,7 +733,7 @@ const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
  * "evs_" id, so the browser's event route refuses these names with a 400. */
 const SERVER_EVENT_NAMES = new Set([
   "purchase", "refund", "paid_task", "checkout_started", "checkout_completed",
-  "checkout_failed", "sign_in_required",
+  "checkout_failed", "sign_in_required", "trial_task",
 ]);
 
 /** Best-effort server-side event row (owner-accounts.md, "Events"): the same D1
