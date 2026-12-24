@@ -67,7 +67,27 @@ export default function SpectrumPage({ content }: NativeRouteProps) {
           // The "visualizer" copy describes the tool in the hero above it, so
           // its anchor stays on the tool; the section reads under its own id.
           return (
-            <Section key={sec.id} id={sec.id === "visualizer" ? "about-the-tool" : sec.id} title={sec.title} lead={sec.body} />
+            <Section key={sec.id} id={sec.id === "visualizer" ? "about-the-tool" : sec.id} title={sec.title} lead={sec.body}>
+              {sec.table ? (
+                <div className="ss-scroll">
+                  <table className="ss-table">
+                    {sec.table.caption ? <caption>{sec.table.caption}</caption> : null}
+                    <thead>
+                      <tr>{sec.table.columns.map((col) => <th key={col} scope="col">{col}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                      {sec.table.rows.map((row, ri) => (
+                        <tr key={ri}>
+                          {row.cells.map((cell, ci) =>
+                            ci === 0 ? <th key={ci} scope="row">{cell}</th> : <td key={ci}>{inline(cell)}</td>
+                          )}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : null}
+            </Section>
           );
         })}
         {faq.length > 0 ? (

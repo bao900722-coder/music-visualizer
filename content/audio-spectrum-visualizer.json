@@ -26,6 +26,60 @@
       "body": "A spectrum visualizer splits your track into frequency bands and draws each one as a bar: low frequencies on the left, highs on the right. When the kick lands, the left side jumps; when a vocal or hi-hat comes in, the middle and right edges follow. Because the picture maps directly to what you are hearing, it is the most honest of the visual styles — every change in the music has a visible answer. A spectrum look fits best when the track is beat-driven or bass-heavy and you want the video to hit as hard as the song: electronic, hip-hop, EDM and energetic pop all suit it. If your material is gentler — lo-fi, acoustic, spoken voice — a smooth waveform often flatters it more, and a radial style fills the frame symmetrically instead of left to right. [The full guide to making a music visualizer](/how-to-make-a-music-visualizer/) walks through auditioning all three styles on your own track."
     },
     {
+      "id": "what-the-spectrum-shows",
+      "title": "What the spectrum actually shows",
+      "body": "Under the bars sits a real-time FFT — a fast Fourier transform — which re-analyses the audio dozens of times a second and reports how much energy sits in each frequency band at that instant. Your browser already runs this analysis for the preview, so what you see is computed from your file on your machine, live while the track plays. Three things to know about the picture: the horizontal axis is frequency, from bass on the left to treble on the right; the vertical axis is loudness, drawn on a decibel-like scale where a small visual difference is a large audible one; and each frame is a snapshot, so a bar's height is that band's level right now, not an average over the song. That last point is why the picture moves so much — a hi-hat flicks the right edge for a fraction of a second, a sustained synth pad holds a plateau in the middle."
+    },
+    {
+      "id": "how-to-read-a-spectrum",
+      "title": "How to read a spectrum",
+      "body": "The left third of the bars is the bass region — kick drum and bass guitar live here, roughly the lowest quarter of the frequency range. A beat-driven track shows a pulse on the left edge in time with the kick; if that edge sits flat while the music pumps, the low end is quieter than you think. The middle third carries vocals, guitars, pianos and most lead instruments, so it moves the most on melodic material and forms the 'body' of the picture. The right third is treble — hi-hats, cymbals, the sibilance of a vocal — usually the smallest bars, and often the first place a problem shows. Harsh peaks are the pattern to watch for: one narrow bar that spikes far above its neighbours and stays spiky through the loud parts usually marks a resonance or a piercing frequency in the mix. Watching where the energy sits, band by band, is also the fastest way to judge bass balance: a mix whose left edge towers over everything may drown the vocal, while a picture with almost no left edge sounds thin on small speakers."
+    },
+    {
+      "id": "common-uses",
+      "title": "What people use a spectrum visualizer for",
+      "lead": "The same picture serves a set of everyday jobs around a release — and on this page it doubles as the video itself.",
+      "items": [
+        {
+          "title": "Mixing checks",
+          "body": "Watch which bands answer while the track plays. A part you expected to hear but cannot see — a vocal buried in the mids, a bass line lost under the kick — shows up as a flat band where you expected movement."
+        },
+        {
+          "title": "Mastering comparisons",
+          "body": "Play your track next to a reference and compare how far the bars reach on each side. It is a quick, honest read of which version carries more low end or air."
+        },
+        {
+          "title": "Bass balance",
+          "body": "The left edge of the picture is your low end. Balancing kick against bass until the pulse reads cleanly is much faster when you can see both."
+        },
+        {
+          "title": "Live monitoring",
+          "body": "During a session, the spectrum is a second pair of ears: spikes, dropouts and frequency build-ups show in real time, without stopping playback to solo anything."
+        },
+        {
+          "title": "Music videos and posts",
+          "body": "And the original job of this page: the same live spectrum, styled with your colors and cover art, recorded to a finished video for YouTube, Reels, Shorts or a feed post."
+        }
+      ]
+    },
+    {
+      "id": "spectrum-vs-waveform",
+      "title": "Spectrum view vs waveform view",
+      "body": "This tool offers both, so it helps to know which question each picture answers. A waveform plots amplitude over time: it tells you where the track is loud and quiet, but nothing about which frequencies make it loud. A spectrum plots energy across frequencies right now: it tells you what the sound is made of, but a snapshot alone says little about the song's overall shape. They complement each other, which is why the style switch sits one click away and keeps your track loaded.",
+      "table": {
+        "caption": "What each view answers best",
+        "columns": ["Question", "Spectrum view", "Waveform view"],
+        "rows": [
+          { "cells": ["What is making the sound loud?", "Yes — shows the bands: bass, mids or treble", "No — only how loud in total"] },
+          { "cells": ["Where are the quiet and loud parts of the song?", "Only while you watch it move", "Yes — the whole track's shape at a glance"] },
+          { "cells": ["Is the bass balanced against the rest?", "Yes — the left edge reads directly", "No — lows and highs are merged"] },
+          { "cells": ["Is there a harsh, piercing frequency?", "Yes — a lone spiking bar gives it away", "No — a spike hides inside the overall level"] },
+          { "cells": ["How does it move?", "Bars rise and fall with the music, in real time", "A playhead sweeps a fixed picture"] },
+          { "cells": ["Best for, in this tool", "Beat-driven tracks and reading the mix", "Gentler tracks and trimming to a section"] }
+        ]
+      }
+    },
+    {
       "id": "controls",
       "title": "Style the frame your way",
       "body": "The spectrum is the motion; the rest of the frame is yours to set. Around the bars you can choose the exact spectrum style variant, pick colors that match your artwork or release branding, and add your cover art and track title so the video reads as yours, not as a template. Then set the shape for where it will post: 16:9 for YouTube and landscape players, 9:16 for Reels, Shorts and TikTok, and 1:1 for square feed posts. Every combination previews live before you commit to a render."
@@ -122,6 +176,22 @@
     {
       "question": "How many videos can I export each month?",
       "answer": "Ten on the free tier. The count starts fresh on the 1st of each month, so a typical release schedule of a few tracks per release cycle fits comfortably."
+    },
+    {
+      "question": "Is there a free spectrum visualizer online?",
+      "answer": "Yes — this one. The spectrum runs in your browser with no sign-up, and exporting the visualizer video is free too: 1080p at 30 fps, full track length, no watermark, within the 10-exports-per-month free allowance."
+    },
+    {
+      "question": "Can I upload an MP3 or WAV file?",
+      "answer": "Yes. The tool accepts MP3 and WAV, plus M4A and FLAC. Your file is decoded in your own browser, so nothing is uploaded to a server."
+    },
+    {
+      "question": "Does it work with audio from YouTube?",
+      "answer": "Not directly: the tool reads audio files you choose, not YouTube links. If you have the track as a file you own or have the rights to use — an MP3, WAV, M4A or FLAC export — load that file and the spectrum works exactly the same."
+    },
+    {
+      "question": "How is a spectrum different from a waveform?",
+      "answer": "A waveform shows loudness over time — the song's overall shape — while a spectrum shows which frequencies are present at each moment: bass, mids or treble. The table above compares the two side by side, and this tool offers both as visual styles."
     }
   ]
 }
