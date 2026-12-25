@@ -1,0 +1,83 @@
+{
+  "title": "MP3 to MP4 Visualizer – Free, No Watermark, In-Browser",
+  "description": "Turn an MP3 into an MP4 visualizer video in your browser. Pick a style, preview it synced to your track, export a clean MP4 with no watermark or sign-up.",
+  "h1": "MP3 to MP4 Visualizer",
+  "heroText": "You have the audio. This page turns it into the video. The visualizer below is already preset for the MP3-to-MP4 job: load your MP3, preview the visuals synced to your track, and export a finished MP4 — right here, with no watermark and nothing to sign up for.",
+  "ctas": [
+    {
+      "label": "Render your MP4 now",
+      "href": "/mp3-to-mp4-visualizer/#visualizer",
+      "primary": true
+    },
+    {
+      "label": "See the spectrum-bars look",
+      "href": "/audio-spectrum-visualizer/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "visualizer",
+      "title": "The tool, preset for this job",
+      "body": "This is the same engine that powers the homepage, opened on the MP3-to-MP4 task with the export set to MP4. The flow is the Record & download flow you may already know: drop in your audio file, watch the preview move in sync with the music, then record the full length and download the finished video. Everything — decoding, preview and export — runs in your browser on your own device. No account, no upload, no plugin. Verify it yourself: load a track, check the preview syncs, and run a full export. The MP4 that comes out carries no watermark."
+    },
+    {
+      "id": "steps",
+      "title": "Three steps from MP3 to MP4",
+      "body": "The whole job is three moves, all on this page.",
+      "items": [
+        {
+          "title": "Add the audio file",
+          "body": "Drop your MP3 into the tool — or any other common audio format. Your browser decodes it locally, so the track never leaves your device."
+        },
+        {
+          "title": "Choose a style and aspect ratio",
+          "body": "Pick the visualizer style that fits the track, then set the frame: 16:9 for landscape, 9:16 for vertical, 1:1 for square. Every choice previews live before you commit."
+        },
+        {
+          "title": "Export the MP4",
+          "body": "Run the Record & download export. The tool renders the full track to a clean MP4 and hands you the file — start to finish inside the browser."
+        }
+      ]
+    },
+    {
+      "id": "when-useful",
+      "title": "When you need an MP3 as an MP4",
+      "body": "The job behind this page is simple: most places you want an audience only take video, and your release is audio-only. A visualizer bridges that gap. Upload the finished MP4 straight to YouTube as a full-track video. Cut a square or vertical version for a social post that plays natively in the feed. Pull a short clip for a podcast episode teaser, or a 9:16 slice for Shorts and Reels. Same track, same visual, one export per shape."
+    },
+    {
+      "id": "styles-and-export",
+      "title": "Styles and export settings",
+      "body": "The style picker in the tool covers all of this site's looks. If the spectrum-bars style is the one you want — bars rising and falling with the bass, mids and treble — that page goes deep on the look and how to read it: [Audio Spectrum Visualizer](/audio-spectrum-visualizer/). For everything else about export shapes, ratios and the Record & download flow, the guidance lives on the [homepage tool](/) — this page uses the same settings, just pre-set to MP4."
+    },
+    {
+      "id": "advantages",
+      "title": "What this page does not do to you",
+      "body": "The export carries no watermark — the video reads as yours. There is no sign-up step between you and the file. And because rendering happens on your device, your audio is never uploaded anywhere. That is the whole promise: the tool verifiably does these three things, and nothing here promises more than that."
+    },
+    {
+      "id": "start",
+      "title": "Turn your MP3 into the video",
+      "body": "The tool above is already set for the job — MP3 in, MP4 out. Scroll back up, drop in your track, and render your video.",
+      "items": [
+        {
+          "title": "Render your MP4 now",
+          "body": "Load your audio at the top of this page, preview it synced, and run the export. The finished video downloads straight from your browser."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does my audio get uploaded anywhere?",
+      "answer": "No. Decoding, previewing and rendering all happen in your browser on your device. The file never leaves your machine."
+    },
+    {
+      "question": "Can I use audio formats other than MP3?",
+      "answer": "Yes. The tool accepts MP3 and other common audio formats — drop in whatever file you have and the browser decodes it locally."
+    },
+    {
+      "question": "What file do I get at the end?",
+      "answer": "An MP4, ready to publish. If your browser cannot produce MP4, the tool falls back to WebM."
+    }
+  ]
+}

@@ -13,6 +13,7 @@ import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
 import GuidePage from "./GuidePage";
 import SpectrumPage from "./SpectrumPage";
+import Mp3ToMp4Page from "./Mp3ToMp4Page";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -34,5 +35,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": TermsPage,
   "/how-to-make-a-music-visualizer/": GuidePage,
   "/audio-spectrum-visualizer/": SpectrumPage,
+  "/mp3-to-mp4-visualizer/": Mp3ToMp4Page,
 };
 
