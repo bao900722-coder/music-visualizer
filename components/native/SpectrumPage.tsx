@@ -90,6 +90,13 @@ export default function SpectrumPage({ content }: NativeRouteProps) {
             </Section>
           );
         })}
+        <Section id="related" title="Related tool">
+          <p>
+            The same engine is also preset for the conversion job — audio in, a finished video
+            out: the <a href="/mp3-to-mp4-visualizer/">MP3 to MP4 Visualizer</a> opens it with
+            the export already set to MP4.
+          </p>
+        </Section>
         {faq.length > 0 ? (
           <Section id="faq">
             <Faq items={faq} />

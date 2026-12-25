@@ -251,6 +251,17 @@
       "navLabel": "Spectrum visualizer",
       "lastModified": "2026-12-21",
       "canonical": "/audio-spectrum-visualizer/"
+    },
+    {
+      "path": "/mp3-to-mp4-visualizer/",
+      "contentKey": "mp3-to-mp4-visualizer",
+      "role": "tool_variant",
+      "title": "MP3 to MP4 Visualizer – Free, No Watermark, In-Browser",
+      "description": "Turn an MP3 into an MP4 visualizer video in your browser. Pick a style, preview it synced to your track, export a clean MP4 with no watermark or sign-up.",
+      "index": true,
+      "navLabel": "MP3 to MP4",
+      "lastModified": "2026-12-25",
+      "canonical": "/mp3-to-mp4-visualizer/"
     }
   ],
   "nav": [
@@ -934,6 +945,10 @@
         {
           "label": "Audio spectrum visualizer",
           "href": "/audio-spectrum-visualizer/"
+        },
+        {
+          "label": "MP3 to MP4 visualizer",
+          "href": "/mp3-to-mp4-visualizer/"
         }
       ]
     },
