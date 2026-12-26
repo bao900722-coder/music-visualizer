@@ -38,12 +38,26 @@
     {
       "id": "styles-overview",
       "title": "What the styles give you",
-      "body": "A visual style is the moving layer that carries your track. Frequency bars render the spectrum live, Waveform draws the sound's own shape, and Radial pulse throws spikes and rings around a centre dot that moves with the beat — all three react to your actual song on the canvas as it plays. Because everything renders locally, you preview the exact result before you export. Most paid tools in this category put a watermark on their free exports — Specterr's free tier is 720p with a watermark ([Specterr pricing](https://specterr.com/pricing/), read 2026-12-16) and EzVisualizer asks you to sign up before the export ([EzVisualizer pricing](https://ezvisualizer.com/pricing), read 2026-12-16). Here the watermark-free export is the free product, not the upsell."
+      "body": "A visual style is the moving layer that carries your track — each one reads the same audio analysis and draws it a different way. Frequency bars render the spectrum live, Waveform draws the sound's own shape, and Radial pulse throws spikes and rings around a centre dot that moves with the beat — all three react to your actual song on the canvas as it plays, in real time, before you commit to an export. Because everything renders locally in your browser, the preview is the exact result: what you see is the file you download. Most paid tools in this category put a watermark on their free exports — Specterr's free tier is 720p with a watermark ([Specterr pricing](https://specterr.com/pricing/), read 2026-12-16) and EzVisualizer asks you to sign up before the export ([EzVisualizer pricing](https://ezvisualizer.com/pricing), read 2026-12-16). Here the watermark-free export is the free product, not the upsell.",
+      "items": [
+        {
+          "title": "Frequency bars — the spectrum, live",
+          "body": "The classic audio visualizer look: a row of bars across the canvas, one per frequency band, each rising and falling with the energy in its band as your track plays. Kick drums and bass push the left-hand bars, vocals and hi-hats light up the right, so the motion genuinely follows the arrangement — a quiet verse sits low, a full chorus fills the frame. Set it with your own colors and cover art, and it reads as a release visual, not a preset."
+        },
+        {
+          "title": "Waveform — the sound's own shape",
+          "body": "Instead of bands, the waveform style draws the amplitude of the signal itself as a continuous line, so every transient — a snare hit, a plucked note, a breath — appears as a spike at the moment it happens. It suits acoustic, vocal and lo-fi material where the contour of the sound is the character, and it stays legible on a busy cover because the drawing is one line, not a field of bars."
+        },
+        {
+          "title": "Radial pulse — beat-driven rings",
+          "body": "Spikes and rings radiate from a centre dot — your artwork — that pulses with the beat. Low frequencies drive the big outward surges, so the visual lands on every downbeat without you timing anything by hand. It is the style that works best as a square or vertical canvas: the circular motion fills 1:1 and 9:16 frames evenly, which is why it tends to be the pick for Reels, Shorts and Spotify Canvas."
+        }
+      ]
     },
     {
       "id": "music-visualizer-for-youtube",
       "title": "Music visualizer for YouTube",
-      "body": "Pick the ratio, load the track, choose a style, press Record & download — the same three steps the tool always runs, pointed at a YouTube deliverable. The export comes out as MP4 at 1080p and 30 fps, the resolution and frame rate YouTube's own upload page recommends, and the tool adds no watermark or intro card. What changes between uploads is only the frame:",
+      "body": "Pick the ratio, load the track, choose a style, press Record & download — the same three steps the tool always runs, pointed at a YouTube deliverable. The result is an audio visualizer for YouTube built from your own track's frequencies, not a stock clip looped behind the waveform, and it comes out as MP4 at 1080p and 30 fps, the resolution and frame rate YouTube's own upload page recommends, and the tool adds no watermark or intro card. What changes between uploads is only the frame:",
       "items": [
         {
           "title": "16:9 for the watch page",
@@ -66,12 +80,64 @@
           "body": "It is one reactive layer per export — no logo animation, lyrics or timeline of your own inside the tool, and the free tier tops out at 1080p 30 fps (4K 60 fps is on the paid plans). The recording is real-time, so a five-minute track takes about five minutes to export."
         }
       ]
+    },
+    {
+      "id": "vs-templates",
+      "title": "Free music visualizer online vs. template visualizers",
+      "body": "Most \"music visualizer\" sites you'll find are template tools: you drop your audio into a pre-made promo video and buy the render. This free music visualizer online works the other way round — the canvas is drawn from your track's own audio analysis in your browser, so every export is unique to the song, and the free export is the whole product, not a preview you pay to keep. The differences that matter day to day:",
+      "table": {
+        "caption": "How this visualizer compares with template-based visualizer tools",
+        "lastCheckedAt": "2026-12-16T00:00:00Z",
+        "columns": ["", "This visualizer", "Template-based visualizers"],
+        "rows": [
+          {
+            "cells": [
+              "What moves on screen",
+              "Spectrum, waveform and pulse drawn live from your track's frequencies",
+              "A fixed template animation with your audio dropped behind it"
+            ]
+          },
+          {
+            "cells": [
+              "Length and audio",
+              "Your full track, however long, decoded on your device — nothing uploaded",
+              "Often capped by the template's length; the audio goes to a render server"
+            ]
+          },
+          {
+            "cells": [
+              "Free export",
+              "1080p at 30 fps, full length, no watermark",
+              "Usually a watermarked, low-resolution preview; the clean file is paid"
+            ]
+          },
+          {
+            "cells": [
+              "Sign-up",
+              "None — choose a file and export",
+              "Account and plan required before the render"
+            ]
+          },
+          {
+            "cells": [
+              "Waiting",
+              "One play-through records the video locally, in real time",
+              "A render queue on someone else's server"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Music visualizer FAQ",
+      "body": "Short answers to what people ask before their first export. The longer versions live on the [how-to page](/how-to-make-a-music-visualizer/) and the [pricing page](/pricing/)."
     }
   ],
   "faq": [
     {
       "question": "Is this music visualizer really free?",
-      "answer": "Yes. Free use gives full-length, watermark-free 1080p 30fps MP4 exports in every aspect ratio, with no sign-up — 10 exports a month, resetting on the 1st. Paid plans raise the cap: Creator adds 4K at 60fps, the brand kit, batch export and 30 exports a month; Studio adds 200 exports a month, a client delivery licence and priority support; both include the commercial licence for monetised videos."
+      "answer": "Yes. Free use gives full-length, watermark-free 1080p 30fps MP4 exports in every aspect ratio, with no sign-up — 10 exports a month, resetting on the 1st. For a single release, the $4.99 Release Pass covers 5 exports that never expire; paid plans raise the cap further: Creator adds 4K at 60fps, the brand kit, batch export and 30 exports a month; Studio adds 200 exports a month, a client delivery licence and priority support; both include the commercial licence for monetised videos."
     },
     {
       "question": "Do I need to install anything or create an account?",
@@ -83,11 +149,11 @@
     },
     {
       "question": "What formats and resolutions do I get?",
-      "answer": "Free exports are 1080p at 30fps as MP4 (WebM as a fallback), in 16:9, 9:16 and 1:1 — one song covers YouTube, Reels, Spotify Canvas and feed posts. Paid plans export up to 4K at 60fps. The Release Pass gives 5 such exports for a one-time $4.99, and they never expire."
+      "answer": "Free exports are 1080p at 30fps as MP4 (WebM as a fallback), in 16:9, 9:16 and 1:1 — one song covers YouTube, Reels, Spotify Canvas and feed posts. Paid plans export up to 4K at 60fps. The Release Pass gives 5 such exports for a one-time $4.99, and they never expire. On quality: the canvas renders natively at 1920×1080, never upscaled, and 1080p at 30fps is full HD — sharp on the YouTube watch page at any screen size."
     },
     {
-      "question": "How many videos can I make?",
-      "answer": "The free tier allows 10 exports per month and the counter resets on the 1st. For a single release, the $4.99 Release Pass covers 5 exports that never expire; for a running schedule, Creator covers 30 a month and Studio 200."
+      "question": "Can I use the videos on YouTube and monetise them?",
+      "answer": "Yes. The export is an MP4 at 1080p 30fps — the resolution and frame rate YouTube's own upload page recommends — with no watermark and no intro card, so it drops straight onto the watch page, into Shorts or behind a lyric video, and the 1:1 and 9:16 exports fit community posts and Shorts. Monetised channels and client work are covered by the commercial licence on the paid plans."
     },
     {
       "question": "What if a result looks wrong or a style is missing?",
@@ -122,7 +188,7 @@
             "name": "Is this music visualizer really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Free use gives full-length, watermark-free 1080p 30fps MP4 exports in every aspect ratio, with no sign-up — 10 exports a month, resetting on the 1st. Paid plans raise the cap: Creator adds 4K at 60fps, the brand kit, batch export and 30 exports a month; Studio adds 200 exports a month, a client delivery licence and priority support; both include the commercial licence for monetised videos."
+              "text": "Yes. Free use gives full-length, watermark-free 1080p 30fps MP4 exports in every aspect ratio, with no sign-up — 10 exports a month, resetting on the 1st. For a single release, the $4.99 Release Pass covers 5 exports that never expire; paid plans raise the cap further: Creator adds 4K at 60fps, the brand kit, batch export and 30 exports a month; Studio adds 200 exports a month, a client delivery licence and priority support; both include the commercial licence for monetised videos."
             }
           },
           {
@@ -146,15 +212,15 @@
             "name": "What formats and resolutions do I get?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Free exports are 1080p at 30fps as MP4 (WebM as a fallback), in 16:9, 9:16 and 1:1 — one song covers YouTube, Reels, Spotify Canvas and feed posts. Paid plans export up to 4K at 60fps. The Release Pass gives 5 such exports for a one-time $4.99, and they never expire."
+              "text": "Free exports are 1080p at 30fps as MP4 (WebM as a fallback), in 16:9, 9:16 and 1:1 — one song covers YouTube, Reels, Spotify Canvas and feed posts. Paid plans export up to 4K at 60fps. The Release Pass gives 5 such exports for a one-time $4.99, and they never expire. On quality: the canvas renders natively at 1920×1080, never upscaled, and 1080p at 30fps is full HD — sharp on the YouTube watch page at any screen size."
             }
           },
           {
             "@type": "Question",
-            "name": "How many videos can I make?",
+            "name": "Can I use the videos on YouTube and monetise them?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The free tier allows 10 exports per month and the counter resets on the 1st. For a single release, the $4.99 Release Pass covers 5 exports that never expire; for a running schedule, Creator covers 30 a month and Studio 200."
+              "text": "Yes. The export is an MP4 at 1080p 30fps — the resolution and frame rate YouTube's own upload page recommends — with no watermark and no intro card, so it drops straight onto the watch page, into Shorts or behind a lyric video, and the 1:1 and 9:16 exports fit community posts and Shorts. Monetised channels and client work are covered by the commercial licence on the paid plans."
             }
           },
           {
