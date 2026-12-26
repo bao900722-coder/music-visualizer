@@ -94,7 +94,10 @@ export default function SpectrumPage({ content }: NativeRouteProps) {
           <p>
             The same engine is also preset for the conversion job — audio in, a finished video
             out: the <a href="/mp3-to-mp4-visualizer/">MP3 to MP4 Visualizer</a> opens it with
-            the export already set to MP4.
+            the export already set to MP4. To compare the drawing styles themselves — frequency
+            bars, waveform and radial pulse, switched live on one track — the{" "}
+            <a href="/music-visualizer-styles/">music visualizer styles</a> page puts all three
+            side by side above the same tool.
           </p>
         </Section>
         {faq.length > 0 ? (

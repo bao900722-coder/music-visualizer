@@ -47,7 +47,7 @@
     {
       "id": "styles-and-export",
       "title": "Styles and export settings",
-      "body": "The style picker in the tool covers all of this site's looks. If the spectrum-bars style is the one you want — bars rising and falling with the bass, mids and treble — that page goes deep on the look and how to read it: [Audio Spectrum Visualizer](/audio-spectrum-visualizer/). For everything else about export shapes, ratios and the Record & download flow, the guidance lives on the [homepage tool](/) — this page uses the same settings, just pre-set to MP4."
+      "body": "The style picker in the tool covers all of this site's looks. If the spectrum-bars style is the one you want — bars rising and falling with the bass, mids and treble — that page goes deep on the look and how to read it: [Audio Spectrum Visualizer](/audio-spectrum-visualizer/). For everything else about export shapes, ratios and the Record & download flow, the guidance lives on the [homepage tool](/) — this page uses the same settings, just pre-set to MP4. To see every style moving before you commit, the [music visualizer styles](/music-visualizer-styles/) page compares them live on the same track."
     },
     {
       "id": "advantages",
