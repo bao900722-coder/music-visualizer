@@ -262,6 +262,17 @@
       "navLabel": "MP3 to MP4",
       "lastModified": "2026-12-25",
       "canonical": "/mp3-to-mp4-visualizer/"
+    },
+    {
+      "path": "/music-visualizer-styles/",
+      "contentKey": "music-visualizer-styles",
+      "role": "tool_variant",
+      "title": "Music Visualizer Styles – Compare All 3 Live, Free",
+      "description": "See every music visualizer style side by side: frequency bars, waveform and radial pulse, previewed live on the same track, then export a watermark-free MP4.",
+      "index": true,
+      "navLabel": "Visualizer styles",
+      "lastModified": "2026-12-26",
+      "canonical": "/music-visualizer-styles/"
     }
   ],
   "nav": [
@@ -280,6 +291,10 @@
     {
       "label": "Spectrum visualizer",
       "href": "/audio-spectrum-visualizer/"
+    },
+    {
+      "label": "Visualizer styles",
+      "href": "/music-visualizer-styles/"
     }
   ],
   "navGroups": [],

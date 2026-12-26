@@ -106,6 +106,13 @@ export default function GuidePage({ content }: NativeRouteProps) {
               </Section>
             );
           })}
+          <Section id="related" title="Related page">
+            <p>
+              Once the steps are clear, see the styles move before you choose one: the{" "}
+              <a href="/music-visualizer-styles/">music visualizer styles</a> page switches
+              frequency bars, waveform and radial pulse live on one track above the tool itself.
+            </p>
+          </Section>
           {faq.length > 0 ? <Faq items={faq} /> : null}
         </div>
         <Closing

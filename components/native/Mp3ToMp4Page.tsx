@@ -54,6 +54,14 @@ export default function Mp3ToMp4Page({ content }: NativeRouteProps) {
             <Section key={sec.id} id={sec.id === "visualizer" ? "about-the-tool" : sec.id} title={sec.title} lead={sec.body} />
           );
         })}
+        <Section id="related" title="Related pages">
+          <p>
+            Picking how the video should move? The{" "}
+            <a href="/music-visualizer-styles/">music visualizer styles</a> page compares the
+            frequency-bars, waveform and radial-pulse styles live on the same track, in the same
+            tool.
+          </p>
+        </Section>
         {faq.length > 0 ? (
           <Section id="faq">
             <Faq items={faq} />

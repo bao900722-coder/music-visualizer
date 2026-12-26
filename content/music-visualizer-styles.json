@@ -1,0 +1,77 @@
+{
+  "title": "Music Visualizer Styles – Compare All 3 Live, Free",
+  "description": "See every music visualizer style side by side: frequency bars, waveform and radial pulse, previewed live on the same track, then export a watermark-free MP4.",
+  "h1": "Music Visualizer Styles: Compare Frequency Bars, Waveform & Radial Pulse Live",
+  "heroText": "This is the site's own visualizer, ready to run. Load the sample track or drop in your song, then switch between all three styles while the audio plays — what you preview is exactly what you export.",
+  "ctas": [
+    {
+      "label": "Compare the styles live",
+      "href": "/music-visualizer-styles/#visualizer",
+      "primary": true
+    },
+    {
+      "label": "Full guide to making a visualizer",
+      "href": "/how-to-make-a-music-visualizer/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "visualizer",
+      "title": "All three styles, one tool, above the fold",
+      "body": "The tool is already set up for this comparison. Load the built-in sample track, or drop in your own audio file, and press play. While the track runs, switch the style selector between frequency bars, waveform and radial pulse — the preview redraws instantly, so you can judge all three on the same few seconds of music instead of trusting screenshots. When you settle on a style, the same frame is what Record & download renders."
+    },
+    {
+      "id": "why-live-comparison",
+      "title": "Why a live comparison beats a ranking",
+      "body": "Pages that rank visualizer styles show you text or still images, and a still image of a visualizer is almost useless — the whole point is how it moves. Here, one CC-licensed sample track plays through all three styles with live switching, so you are comparing motion against motion on identical audio. Because the preview and the export run through the same engine in your browser, whatever you see in the frame is what the saved MP4 contains. No surprises after the render."
+    },
+    {
+      "id": "one-song-three-styles",
+      "title": "Three styles, one song, an honest comparison",
+      "body": "Switching styles never touches the audio. The track keeps playing, unchanged; only the way the same sound is drawn changes. That is what makes this comparison fair — every style reacts to the same kick, the same vocal, the same transient, so the differences you notice are real differences in how each style listens. If a style feels flat on your track, it is the track and the style not matching, not a quieter preview."
+    },
+    {
+      "id": "frequency-bars",
+      "title": "Frequency bars: the classic spectrum look",
+      "body": "Frequency bars draw one bar per frequency band, each rising and falling with the energy in its band — bass on one side, treble on the other. It is the classic audio spectrum look, and it moves the most on rhythmic, band-heavy tracks where you want the picture to hit in time with the drums. Choose it for spectrum-style covers and for any song whose identity is its rhythm section."
+    },
+    {
+      "id": "waveform",
+      "title": "Waveform: the signal itself, as one line",
+      "body": "The waveform style plots the amplitude of the signal itself as one continuous line, so transients — a snare crack, a plucked note — shape the drawing directly. It reads as calmer and more organic than bars, which suits vocal and melodic tracks: the line breathes with the singer and snaps on consonants rather than pulsing band by band. Try it if bars feel too busy for your material."
+    },
+    {
+      "id": "radial-pulse",
+      "title": "Radial pulse: motion radiating from your cover art",
+      "body": "Radial pulse draws spikes and rings radiating from a centre dot — your cover art — that pulse with the beat, with the low frequencies driving the surges outward. It fills the frame symmetrically and puts your artwork at the heart of the motion, which suits beat-driven tracks and vertical or Canvas framing especially well."
+    },
+    {
+      "id": "choose-style-and-ratio",
+      "title": "Choose by platform and by track",
+      "body": "Two decisions, made together. First the frame: compose at the target ratio rather than cropping afterwards — 16:9 for YouTube, 9:16 for Reels, Shorts and Spotify Canvas, 1:1 for square feed posts. Then the style, matched to what the track is mostly made of: band-heavy rhythm favours frequency bars, melody and voice favour the waveform, and a dominant beat favours the radial pulse. The style switcher and the ratio selector both preview live, so you can lock the pairing before you render."
+    },
+    {
+      "id": "export",
+      "title": "Chosen a style? Record it",
+      "body": "Pick the ratio for your platform, press Record & download, and the tool plays the track once while recording. The MP4 saves straight to your device with no watermark and no sign-up — the same flow as everywhere on this site. For a deeper walkthrough of framing, colors and cover art, the guide on [how to make a music visualizer](/how-to-make-a-music-visualizer/) covers the whole process, and the [MP3 to MP4 visualizer](/mp3-to-mp4-visualizer/) opens this same engine with export preset if you just want audio in, video out."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I compare the styles on my own song, not the sample?",
+      "answer": "Yes. Drop your own audio file into the tool and it replaces the sample track; the style switcher works identically on your music."
+    },
+    {
+      "question": "Does switching styles restart the track or change the export?",
+      "answer": "No. The audio keeps playing untouched and only the drawing changes, so you can switch mid-track without losing your place."
+    },
+    {
+      "question": "Is the exported MP4 watermark-free?",
+      "answer": "Yes. The exported file matches the preview exactly — your track, your chosen style and ratio, no watermark and no sign-up."
+    },
+    {
+      "question": "Which ratio should I pick for Spotify Canvas?",
+      "answer": "9:16. Compose the radial pulse or any style at that ratio in the tool and the recording is ready for Canvas without cropping."
+    }
+  ]
+}
