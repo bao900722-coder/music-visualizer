@@ -132,6 +132,37 @@
       ]
     },
     {
+      "id": "the-workflow",
+      "title": "The full workflow, start to finish",
+      "body": "The four steps above are the quick version. This is the same job in the order the tool actually runs it, with the choices you make at each stage.",
+      "items": [
+        {
+          "title": "Load an audio file",
+          "body": "Click Choose file — or drop a file on the panel — and pick an MP3, WAV, M4A or FLAC from your device. The tool decodes it in your browser; nothing is uploaded, so a long track loads as fast as a short one. Use Try the sample track first if you want to see the tool work before committing your own file."
+        },
+        {
+          "title": "Pick a visual style",
+          "body": "Choose Frequency bars, Waveform or Radial pulse. The preview redraws the moment you switch, with your track still loaded, so the honest way to decide is to play a few seconds under each style and keep the one that fits the music."
+        },
+        {
+          "title": "Set the aspect ratio",
+          "body": "16:9 for YouTube and landscape feeds, 9:16 for Shorts, Reels and TikTok, 1:1 for square posts. Switching the ratio keeps your track and style; only the frame changes, so it costs nothing to try a second ratio after the first export."
+        },
+        {
+          "title": "Render free at 1080p / 30 fps",
+          "body": "The free plan exports the full length of your track at 1080p and 30 fps with no watermark, ten exports a month. Watch the preview once, then run the export — the render happens on your device, and the finished MP4 is handed to you when it completes."
+        },
+        {
+          "title": "Move up to 4K / 60 fps on a paid plan",
+          "body": "Release Pass is a one-off $4.99 for five exports; Creator is $7.99/mo (or $79/year) and Studio $19.99/mo (or $199/year). On any of them the same workflow exports at 4K and 60 fps for sharper motion on big screens and smoother pans on fast music."
+        },
+        {
+          "title": "Check the finished video",
+          "body": "Play the exported MP4 end to end before you post: the picture should follow the audio the whole way, the file should read as the resolution and frame rate you chose, and the first and last seconds should hold up where platform overlays and captions sit."
+        }
+      ]
+    },
+    {
       "id": "closing",
       "title": "Make your first one now",
       "body": "You have the steps; the tool takes about two minutes to run them with you."

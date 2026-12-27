@@ -40,9 +40,36 @@
       "body": "One line about what you were making, and one about what happened. For a render problem, the file type and the style are the two details that matter; for a billing question, the date of the charge."
     },
     {
+      "id": "who-runs",
+      "title": "Who runs this site",
+      "body": "Music Visualizer is run by a small two-person team: one builds and maintains the tool, the other reads every message that comes through this form and writes the replies. There is no ticket queue and no bot — the person answering your mail is the person who can change the code or check your order."
+    },
+    {
       "id": "cannot-help",
       "title": "What we cannot help with",
       "body": "We cannot clear copyright for your music or grant permission to use someone else's track — that sits with the rights holder. We also cannot recover an exported video after you have downloaded it, because nothing is kept on our side."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How quickly will you reply?",
+      "answer": "Usually within one business day, and always within two. The form reaches the same inbox the operator reads directly, so there is no queue ahead of you — messages arrive in the order they were sent and are answered in that order. If your message arrives on a weekend or a public holiday, it is answered on the next working day."
+    },
+    {
+      "question": "I bought a plan without signing in — can you still find my order?",
+      "answer": "Yes. Guests can buy without an account: the checkout collects your email on the payment provider's own page, and your entitlement is attached to that purchase. Write from that email address (or quote the receipt) and the operator can look the order up, restore the entitlement or move it onto an account you sign into later."
+    },
+    {
+      "question": "My export failed. Should I pay again?",
+      "answer": "No — never pay twice for a failed export. A failed render keeps your file, your style choices and your last result on the page, and you can retry the export in place at no cost; the attempt only counts against your allowance when the file is actually produced. If an export fails and seems to have charged you, or a paid action will not complete, write with the file type, the style you chose and roughly when it happened."
+    },
+    {
+      "question": "Where is my audio processed?",
+      "answer": "On your own device. The tool decodes your file in your browser, records the video locally and hands you the finished MP4 — the audio is never uploaded to a server, so there is nothing on our side to lose, leak or recover. That is also why we cannot re-render an export for you: we never had the file. Details are on the [privacy page](/privacy/)."
+    },
+    {
+      "question": "Where do I ask about a refund?",
+      "answer": "Start with the [refunds page](/refund/): it states when a refund applies and how to request one. If your case is not covered there, use this form with the date of the charge and the plan you bought, and the operator will handle it directly — subscription plans can be cancelled at any time from the pricing page, and cancelling stops future charges."
     }
   ],
   "schema": {

@@ -1,5 +1,5 @@
 import { siteConfig } from "../../lib/site-config";
-import { Section, inline } from "@/components/Layout";
+import { Faq, Section, inline } from "@/components/Layout";
 import { PageIntro, SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import ContactForm from "@/components/site/ContactForm";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -48,6 +48,11 @@ export default function ContactPage({ content }: NativeRouteProps) {
                 </aside>
               ) : null}
             </div>
+            {content.faq?.length ? (
+              <Section id="common-questions" title="Common questions before you write">
+                <Faq items={content.faq} />
+              </Section>
+            ) : null}
             {rest.map((sec) => (
               <Section key={sec.id} id={sec.id} title={sec.title}>
                 <p>{inline(sec.body ?? "")}</p>
