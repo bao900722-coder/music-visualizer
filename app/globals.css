@@ -784,3 +784,21 @@ main li p { max-width: 700px; }
 
 /* A plan card's intro price: the regular price is struck beside what the buyer pays today. */
 .ss-plan-price s { text-decoration: line-through; opacity: 0.72; font-weight: 400; margin-left: 0.25em; }
+
+/* ---------- phone-320 header: whole words, no mid-word breaks ---------- */
+/* At 320px the kit's normal wrapping makes the CTA, the brand name and the
+   account button split mid-word ("Sig-/nin"). Word-level wrapping only, and
+   the secondary CTA steps aside — the hero already leads to the tool. */
+@container ss-header (width < 26rem) {
+  .ss-header-cta { display: none; }
+  .ss-header-actions,
+  .ss-header-actions > [data-shipsite-account] > [data-shipsite-google-login] {
+    overflow-wrap: normal;
+    word-break: normal;
+    max-inline-size: none;
+  }
+  .ss-header-actions > [data-shipsite-account] > [data-shipsite-google-login] {
+    white-space: normal;
+  }
+  .ss-brand { overflow-wrap: normal; }
+}
