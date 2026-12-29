@@ -38,7 +38,7 @@ export default function StylesPage({ content }: NativeRouteProps) {
           <p>
             The same engine, preset for other jobs: the{" "}
             <a href="/audio-spectrum-visualizer/">Audio Spectrum Visualizer</a> opens it already set to the spectrum
-            style, and the <a href="/mp3-to-mp4-visualizer/">MP3 to MP4 Visualizer</a> sets it to audio in, video out.
+            style, and the <a href="/mp3-to-mp4-visualizer/">mp3 to mp4 visualizer</a> sets it to audio in, video out.
           </p>
         </Section>
         {faq.length > 0 ? (

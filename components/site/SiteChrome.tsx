@@ -31,11 +31,19 @@ export function SiteHeader({ config = siteConfig, currentPath }: { config: SiteC
             href="/"
           />
         }
-        links={config.nav.map((l) => (
+        links={config.nav.slice(1, 3).map((l) => (
           <a key={l.href} href={l.href} aria-current={normalizeRoutePath(l.href) === here ? "page" : undefined}>
             {l.label}
           </a>
         ))}
+        group={{
+          label: t.menu,
+          links: config.nav.slice(3, 5).map((l) => (
+            <a key={l.href} href={l.href} aria-current={normalizeRoutePath(l.href) === here ? "page" : undefined}>
+              {l.label}
+            </a>
+          )),
+        }}
         actions={<><a className="ss-header-cta" href="/#tool">{t.headerCta}</a><AccountArea planName={planName} /></>}
         menuLabel={t.menu}
       />
