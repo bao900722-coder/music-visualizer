@@ -10,6 +10,24 @@
       "primary": false
     }
   ],
+  "faq": [
+    {
+      "question": "My export failed halfway — can you recover the video?",
+      "answer": "Nothing is queued on our side: the MP4 renders in your browser and saves straight to your device. If the download did not start, try the export again in the same tab — the render does not consume anything, so retrying costs you nothing."
+    },
+    {
+      "question": "The preview looks wrong on my device — what should I send?",
+      "answer": "Write to us from the same device and browser, and tell us the audio format, the style and the aspect ratio you picked. That combination is usually enough to reproduce the issue on our side."
+    },
+    {
+      "question": "Does the free version have a length or quality limit?",
+      "answer": "The trial export is free and watermark-free at 1080p. Paid plans change how much you can render per month, not the quality of a single export — the pricing page lists the current limits."
+    },
+    {
+      "question": "I was charged and want to cancel — where do I start?",
+      "answer": "The refunds and cancellation page explains what happens to a subscription and when a charge can be reversed; for anything it does not cover, send the date of the charge through this form and we will look at the account."
+    }
+  ],
   "sections": [
     {
       "id": "what-to-write",
@@ -43,6 +61,16 @@
       "id": "cannot-help",
       "title": "What we cannot help with",
       "body": "We cannot clear copyright for your music or grant permission to use someone else's track — that sits with the rights holder. We also cannot recover an exported video after you have downloaded it, because nothing is kept on our side."
+    },
+    {
+      "id": "support-faq",
+      "title": "Before you write: quick answers",
+      "body": "The answers most messages need, before you write."
+    },
+    {
+      "id": "response-time",
+      "title": "How fast we answer",
+      "body": "Every message from this form goes to the person who runs the tool, and most get a reply within one business day. If it is about a charge, include the date so the answer can come in the first reply."
     }
   ],
   "schema": {
